@@ -72,9 +72,10 @@ The other consecutive result comparisons add no fixed-bug rows: LiteLLM 1.105.1 
 TanStack 1.0.0 → 1.4.0 also moves `stream.missing-finish` over `anthropic` LOSSY → PASS
 ([#2042](https://github.com/TanStack/ai/pull/2042), `@tanstack/ai-anthropic` 1.1.1); wiretruth graded that gap but
 filed no issue for it, so it has no row above. TanStack 1.4.0 → 1.8.0 also moves `stream.error-midstream` over
-`gemini` WRONG → PASS: `@google/genai` 2.30.0 still drops the error event
+`gemini` WRONG → LOSSY: `@google/genai` 2.30.0 still drops the error event
 ([googleapis/js-genai#2087](https://github.com/googleapis/js-genai/issues/2087), open), and #2124 reports the
-stream that ends after it as an error. The upstream bug isn't fixed, so it has no row above.
+stream that ends after it as TanStack's own error, not Google's. The upstream bug isn't fixed, so it has no row
+above.
 
 ## Not checked yet
 
