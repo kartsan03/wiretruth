@@ -138,7 +138,7 @@ A weekly workflow runs each library's latest releases and proposes the new resul
 
 Releases are also on [PyPI](https://pypi.org/project/wiretruth/), where `pip install wiretruth` installs only the
 command. The scenarios, fixtures and shims live in the repository, so run it inside a checkout of the matching
-release tag (for example `v0.5.0`); on `main`, use `uv run`.
+release tag (for example `v0.6.0`); on `main`, use `uv run`.
 
 ## Reproduce a cell without wiretruth
 
