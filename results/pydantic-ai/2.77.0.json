@@ -7,9 +7,9 @@
     "language": "python"
   },
   "run": {
-    "at": "2026-11-29T08:58:15Z",
-    "git_sha": "711a22127fa4a9e591727dc28fa2e858c4b5cffc",
-    "ci_run": "https://github.com/kartsan03/wiretruth/actions/runs/46244281822",
+    "at": "2026-11-29T09:17:07Z",
+    "git_sha": "e5231fcdbfda7495b090cbbdcee21a12b953d0fd",
+    "ci_run": null,
     "runner": "wiretruth 0.5.0",
     "packages": {
       "annotated-types": "0.8.0",
@@ -121,7 +121,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 334.6106770000006
+        "elapsed_ms": 119.69912424683571
       },
       "request_count": 1
     },
@@ -193,7 +193,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 345.6050959999857
+        "elapsed_ms": 192.98437889665365
       },
       "request_count": 1
     },
@@ -205,7 +205,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "pydantic-ai 2.71.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. (https://ai.pydantic.dev/models/ollama/)"
+        "pydantic-ai 2.77.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. (https://ai.pydantic.dev/models/ollama/)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -216,7 +216,7 @@
           "api": "Agent.run"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "pydantic-ai 2.71.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. https://ai.pydantic.dev/models/ollama/",
+        "unsupported_reason": "pydantic-ai 2.77.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. https://ai.pydantic.dev/models/ollama/",
         "error": null,
         "finish": {
           "value": null,
@@ -254,7 +254,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 0.8359679999330183
+        "elapsed_ms": 1.663711853325367
       },
       "request_count": 0
     },
@@ -326,7 +326,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 289.1228849999834
+        "elapsed_ms": 93.42640172690153
       },
       "request_count": 1
     },
@@ -412,7 +412,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 92.72629899999174
+        "elapsed_ms": 179.23834826797247
       },
       "request_count": 1
     },
@@ -498,7 +498,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 139.8067100000162
+        "elapsed_ms": 188.16518131643534
       },
       "request_count": 1
     },
@@ -510,7 +510,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "pydantic-ai 2.71.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. (https://ai.pydantic.dev/models/ollama/)"
+        "pydantic-ai 2.77.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. (https://ai.pydantic.dev/models/ollama/)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -521,7 +521,7 @@
           "api": "Agent.run"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "pydantic-ai 2.71.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. https://ai.pydantic.dev/models/ollama/",
+        "unsupported_reason": "pydantic-ai 2.77.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. https://ai.pydantic.dev/models/ollama/",
         "error": null,
         "finish": {
           "value": null,
@@ -559,7 +559,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 0.8498580000377842
+        "elapsed_ms": 1.4266055077314377
       },
       "request_count": 0
     },
@@ -645,7 +645,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 79.91517400000703
+        "elapsed_ms": 127.91540566831827
       },
       "request_count": 1
     },
@@ -731,7 +731,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 69.62158800001816
+        "elapsed_ms": 126.65941007435322
       },
       "request_count": 1
     },
@@ -817,7 +817,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 392.84136699996
+        "elapsed_ms": 318.56632977724075
       },
       "request_count": 1
     },
@@ -895,7 +895,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 68.51892500003487
+        "elapsed_ms": 94.19950004667044
       },
       "request_count": 1
     },
@@ -961,7 +961,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 66.36216600008993
+        "elapsed_ms": 133.30725487321615
       },
       "request_count": 1
     },
@@ -973,7 +973,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "pydantic-ai 2.71.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. (https://ai.pydantic.dev/models/ollama/)"
+        "pydantic-ai 2.77.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. (https://ai.pydantic.dev/models/ollama/)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -984,7 +984,7 @@
           "api": "Agent.run"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "pydantic-ai 2.71.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. https://ai.pydantic.dev/models/ollama/",
+        "unsupported_reason": "pydantic-ai 2.77.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. https://ai.pydantic.dev/models/ollama/",
         "error": null,
         "finish": {
           "value": null,
@@ -1022,7 +1022,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 0.8684059999950478
+        "elapsed_ms": 2.806984819471836
       },
       "request_count": 0
     },
@@ -1094,7 +1094,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 51.993027000094116
+        "elapsed_ms": 115.22544454783201
       },
       "request_count": 0
     },
@@ -1166,7 +1166,7 @@
           "chunks_seen": 6
         },
         "notes": [],
-        "elapsed_ms": 117.94113899998138
+        "elapsed_ms": 138.32036592066288
       },
       "request_count": 1
     },
@@ -1238,7 +1238,7 @@
           "chunks_seen": 2
         },
         "notes": [],
-        "elapsed_ms": 90.42979700006981
+        "elapsed_ms": 196.06040138751268
       },
       "request_count": 1
     },
@@ -1250,7 +1250,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "pydantic-ai 2.71.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. (https://ai.pydantic.dev/models/ollama/)"
+        "pydantic-ai 2.77.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. (https://ai.pydantic.dev/models/ollama/)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -1261,7 +1261,7 @@
           "api": "Agent.run_stream_events"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "pydantic-ai 2.71.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. https://ai.pydantic.dev/models/ollama/",
+        "unsupported_reason": "pydantic-ai 2.77.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. https://ai.pydantic.dev/models/ollama/",
         "error": null,
         "finish": {
           "value": null,
@@ -1299,7 +1299,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 0.9181089999401593
+        "elapsed_ms": 1.4348383992910385
       },
       "request_count": 0
     },
@@ -1371,7 +1371,7 @@
           "chunks_seen": 8
         },
         "notes": [],
-        "elapsed_ms": 107.42549100007182
+        "elapsed_ms": 219.47715431451797
       },
       "request_count": 1
     },
@@ -1443,7 +1443,7 @@
           "chunks_seen": 5
         },
         "notes": [],
-        "elapsed_ms": 343.74800400007643
+        "elapsed_ms": 442.3023611307144
       },
       "request_count": 1
     },
@@ -1515,7 +1515,7 @@
           "chunks_seen": 9
         },
         "notes": [],
-        "elapsed_ms": 89.66456400003153
+        "elapsed_ms": 126.59879308193922
       },
       "request_count": 1
     },
@@ -1587,7 +1587,7 @@
           "chunks_seen": 5
         },
         "notes": [],
-        "elapsed_ms": 101.40592300001572
+        "elapsed_ms": 376.57829374074936
       },
       "request_count": 1
     },
@@ -1599,7 +1599,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "pydantic-ai 2.71.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. (https://ai.pydantic.dev/models/ollama/)"
+        "pydantic-ai 2.77.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. (https://ai.pydantic.dev/models/ollama/)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -1610,7 +1610,7 @@
           "api": "Agent.run_stream_events"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "pydantic-ai 2.71.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. https://ai.pydantic.dev/models/ollama/",
+        "unsupported_reason": "pydantic-ai 2.77.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. https://ai.pydantic.dev/models/ollama/",
         "error": null,
         "finish": {
           "value": null,
@@ -1648,7 +1648,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 0.9569170000531813
+        "elapsed_ms": 1.3981694355607033
       },
       "request_count": 0
     },
@@ -1723,7 +1723,7 @@
           "chunks_seen": 19
         },
         "notes": [],
-        "elapsed_ms": 136.50501799997983
+        "elapsed_ms": 200.45643206685781
       },
       "request_count": 1
     },
@@ -1798,7 +1798,7 @@
           "chunks_seen": 16
         },
         "notes": [],
-        "elapsed_ms": 127.63346100007311
+        "elapsed_ms": 211.98946610093117
       },
       "request_count": 1
     },
@@ -1870,7 +1870,7 @@
           "chunks_seen": 16
         },
         "notes": [],
-        "elapsed_ms": 404.37657400002536
+        "elapsed_ms": 401.1907698586583
       },
       "request_count": 1
     },
@@ -1948,7 +1948,7 @@
           "chunks_seen": 6
         },
         "notes": [],
-        "elapsed_ms": 83.66603400008898
+        "elapsed_ms": 137.20951322466135
       },
       "request_count": 1
     },
@@ -2026,7 +2026,7 @@
           "chunks_seen": 2
         },
         "notes": [],
-        "elapsed_ms": 91.24108100002104
+        "elapsed_ms": 200.72875078767538
       },
       "request_count": 1
     },
@@ -2038,7 +2038,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "pydantic-ai 2.71.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. (https://ai.pydantic.dev/models/ollama/)"
+        "pydantic-ai 2.77.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. (https://ai.pydantic.dev/models/ollama/)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -2049,7 +2049,7 @@
           "api": "Agent.run_stream_events"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "pydantic-ai 2.71.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. https://ai.pydantic.dev/models/ollama/",
+        "unsupported_reason": "pydantic-ai 2.77.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. https://ai.pydantic.dev/models/ollama/",
         "error": null,
         "finish": {
           "value": null,
@@ -2087,7 +2087,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 0.8245010000109687
+        "elapsed_ms": 1.4530261978507042
       },
       "request_count": 0
     },
@@ -2165,7 +2165,7 @@
           "chunks_seen": 9
         },
         "notes": [],
-        "elapsed_ms": 117.40743200005
+        "elapsed_ms": 279.64022383093834
       },
       "request_count": 1
     },
@@ -2243,7 +2243,7 @@
           "chunks_seen": 8
         },
         "notes": [],
-        "elapsed_ms": 105.80820100005894
+        "elapsed_ms": 129.35402058064938
       },
       "request_count": 1
     },
@@ -2321,7 +2321,7 @@
           "chunks_seen": 5
         },
         "notes": [],
-        "elapsed_ms": 328.87450200007606
+        "elapsed_ms": 466.1438949406147
       },
       "request_count": 1
     },
@@ -2393,7 +2393,7 @@
           "chunks_seen": 5
         },
         "notes": [],
-        "elapsed_ms": 79.46822499991413
+        "elapsed_ms": 103.90985663980246
       },
       "request_count": 1
     },
@@ -2465,7 +2465,7 @@
           "chunks_seen": 6
         },
         "notes": [],
-        "elapsed_ms": 102.35259900002802
+        "elapsed_ms": 184.3679826706648
       },
       "request_count": 1
     },
@@ -2477,7 +2477,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "pydantic-ai 2.71.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. (https://ai.pydantic.dev/models/ollama/)"
+        "pydantic-ai 2.77.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. (https://ai.pydantic.dev/models/ollama/)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -2488,7 +2488,7 @@
           "api": "Agent.run_stream_events"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "pydantic-ai 2.71.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. https://ai.pydantic.dev/models/ollama/",
+        "unsupported_reason": "pydantic-ai 2.77.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. https://ai.pydantic.dev/models/ollama/",
         "error": null,
         "finish": {
           "value": null,
@@ -2526,7 +2526,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 0.8724219999294291
+        "elapsed_ms": 1.0301154106855392
       },
       "request_count": 0
     },
@@ -2598,7 +2598,7 @@
           "chunks_seen": 19
         },
         "notes": [],
-        "elapsed_ms": 151.06851899997764
+        "elapsed_ms": 214.26872443407774
       },
       "request_count": 1
     },
@@ -2670,7 +2670,7 @@
           "chunks_seen": 20
         },
         "notes": [],
-        "elapsed_ms": 161.29660599995077
+        "elapsed_ms": 182.03240353614092
       },
       "request_count": 1
     },
@@ -2742,7 +2742,7 @@
           "chunks_seen": 20
         },
         "notes": [],
-        "elapsed_ms": 487.5282870000319
+        "elapsed_ms": 595.3427348285913
       },
       "request_count": 1
     },
@@ -2814,7 +2814,7 @@
           "chunks_seen": 5
         },
         "notes": [],
-        "elapsed_ms": 105.36390800007212
+        "elapsed_ms": 95.43944895267487
       },
       "request_count": 1
     },
@@ -2886,7 +2886,7 @@
           "chunks_seen": 6
         },
         "notes": [],
-        "elapsed_ms": 103.76224200001616
+        "elapsed_ms": 186.36628612875938
       },
       "request_count": 1
     },
@@ -2898,7 +2898,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "pydantic-ai 2.71.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. (https://ai.pydantic.dev/models/ollama/)"
+        "pydantic-ai 2.77.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. (https://ai.pydantic.dev/models/ollama/)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -2909,7 +2909,7 @@
           "api": "Agent.run_stream_events"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "pydantic-ai 2.71.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. https://ai.pydantic.dev/models/ollama/",
+        "unsupported_reason": "pydantic-ai 2.77.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. https://ai.pydantic.dev/models/ollama/",
         "error": null,
         "finish": {
           "value": null,
@@ -2947,7 +2947,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 0.8650419999867154
+        "elapsed_ms": 1.429063268005848
       },
       "request_count": 0
     },
@@ -3019,7 +3019,7 @@
           "chunks_seen": 19
         },
         "notes": [],
-        "elapsed_ms": 92.60013200002959
+        "elapsed_ms": 141.17201510816813
       },
       "request_count": 1
     },
@@ -3091,7 +3091,7 @@
           "chunks_seen": 20
         },
         "notes": [],
-        "elapsed_ms": 95.39182600008189
+        "elapsed_ms": 178.72390057891607
       },
       "request_count": 1
     },
@@ -3163,7 +3163,7 @@
           "chunks_seen": 20
         },
         "notes": [],
-        "elapsed_ms": 353.082069999914
+        "elapsed_ms": 507.76595156639814
       },
       "request_count": 1
     },
@@ -3248,7 +3248,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 88.0468689999816
+        "elapsed_ms": 116.81029852479696
       },
       "request_count": 1
     },
@@ -3333,7 +3333,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 105.83172600001944
+        "elapsed_ms": 194.58226673305035
       },
       "request_count": 1
     },
@@ -3345,7 +3345,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "pydantic-ai 2.71.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. (https://ai.pydantic.dev/models/ollama/)"
+        "pydantic-ai 2.77.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. (https://ai.pydantic.dev/models/ollama/)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -3356,7 +3356,7 @@
           "api": "Agent.run"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "pydantic-ai 2.71.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. https://ai.pydantic.dev/models/ollama/",
+        "unsupported_reason": "pydantic-ai 2.77.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. https://ai.pydantic.dev/models/ollama/",
         "error": null,
         "finish": {
           "value": null,
@@ -3394,7 +3394,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 0.9289050000234056
+        "elapsed_ms": 1.4716247096657753
       },
       "request_count": 0
     },
@@ -3479,7 +3479,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 73.10725499996806
+        "elapsed_ms": 145.76802216470242
       },
       "request_count": 1
     },
@@ -3564,7 +3564,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 67.71635100005824
+        "elapsed_ms": 133.041693829
       },
       "request_count": 1
     },
@@ -3649,7 +3649,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 357.52942800002074
+        "elapsed_ms": 556.357104331255
       },
       "request_count": 1
     },
@@ -3734,7 +3734,7 @@
           "chunks_seen": 13
         },
         "notes": [],
-        "elapsed_ms": 103.04639399998905
+        "elapsed_ms": 141.7854279279709
       },
       "request_count": 1
     },
@@ -3819,7 +3819,7 @@
           "chunks_seen": 9
         },
         "notes": [],
-        "elapsed_ms": 97.51733500002047
+        "elapsed_ms": 277.2598499432206
       },
       "request_count": 1
     },
@@ -3831,7 +3831,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "pydantic-ai 2.71.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. (https://ai.pydantic.dev/models/ollama/)"
+        "pydantic-ai 2.77.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. (https://ai.pydantic.dev/models/ollama/)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -3842,7 +3842,7 @@
           "api": "Agent.run_stream_events"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "pydantic-ai 2.71.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. https://ai.pydantic.dev/models/ollama/",
+        "unsupported_reason": "pydantic-ai 2.77.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. https://ai.pydantic.dev/models/ollama/",
         "error": null,
         "finish": {
           "value": null,
@@ -3880,7 +3880,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 0.839153000015358
+        "elapsed_ms": 1.0812822729349136
       },
       "request_count": 0
     },
@@ -3965,7 +3965,7 @@
           "chunks_seen": 9
         },
         "notes": [],
-        "elapsed_ms": 81.3244549999581
+        "elapsed_ms": 141.51799492537975
       },
       "request_count": 1
     },
@@ -4050,7 +4050,7 @@
           "chunks_seen": 18
         },
         "notes": [],
-        "elapsed_ms": 147.2898139999188
+        "elapsed_ms": 193.8370792195201
       },
       "request_count": 1
     },
@@ -4135,7 +4135,7 @@
           "chunks_seen": 11
         },
         "notes": [],
-        "elapsed_ms": 370.28760199996213
+        "elapsed_ms": 531.8599930033088
       },
       "request_count": 1
     },
@@ -4221,7 +4221,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 93.61111099997288
+        "elapsed_ms": 167.30464808642864
       },
       "request_count": 1
     },
@@ -4307,7 +4307,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 107.20311699992635
+        "elapsed_ms": 125.91587007045746
       },
       "request_count": 1
     },
@@ -4319,7 +4319,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "pydantic-ai 2.71.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. (https://ai.pydantic.dev/models/ollama/)"
+        "pydantic-ai 2.77.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. (https://ai.pydantic.dev/models/ollama/)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -4330,7 +4330,7 @@
           "api": "Agent.run"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "pydantic-ai 2.71.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. https://ai.pydantic.dev/models/ollama/",
+        "unsupported_reason": "pydantic-ai 2.77.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. https://ai.pydantic.dev/models/ollama/",
         "error": null,
         "finish": {
           "value": null,
@@ -4368,7 +4368,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 0.8968679999270535
+        "elapsed_ms": 1.4737825840711594
       },
       "request_count": 0
     },
@@ -4454,7 +4454,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 72.00224799998978
+        "elapsed_ms": 156.83443378657103
       },
       "request_count": 1
     },
@@ -4540,7 +4540,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 77.02433100007511
+        "elapsed_ms": 175.1869898289442
       },
       "request_count": 1
     },
@@ -4626,7 +4626,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 348.533112000041
+        "elapsed_ms": 607.2335401549935
       },
       "request_count": 1
     },
@@ -4719,7 +4719,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 101.2251390000074
+        "elapsed_ms": 337.7288095653057
       },
       "request_count": 1
     },
@@ -4812,7 +4812,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 91.75893600001928
+        "elapsed_ms": 343.6810690909624
       },
       "request_count": 1
     },
@@ -4824,7 +4824,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "pydantic-ai 2.71.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. (https://ai.pydantic.dev/models/ollama/)"
+        "pydantic-ai 2.77.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. (https://ai.pydantic.dev/models/ollama/)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -4835,7 +4835,7 @@
           "api": "Agent.run"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "pydantic-ai 2.71.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. https://ai.pydantic.dev/models/ollama/",
+        "unsupported_reason": "pydantic-ai 2.77.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. https://ai.pydantic.dev/models/ollama/",
         "error": null,
         "finish": {
           "value": null,
@@ -4873,7 +4873,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 0.8466029998999147
+        "elapsed_ms": 0.9616464376449585
       },
       "request_count": 0
     },
@@ -4966,7 +4966,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 84.57922299999154
+        "elapsed_ms": 170.6235809251666
       },
       "request_count": 1
     },
@@ -5059,7 +5059,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 109.81080900000961
+        "elapsed_ms": 185.30877400189638
       },
       "request_count": 1
     },
@@ -5152,7 +5152,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 339.5968330000869
+        "elapsed_ms": 625.0560162588954
       },
       "request_count": 1
     },
@@ -5261,7 +5261,7 @@
         "notes": [
           "retries: 1 (2 model requests)"
         ],
-        "elapsed_ms": 103.60253499993632
+        "elapsed_ms": 274.58268869668245
       },
       "request_count": 2
     },
@@ -5339,7 +5339,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 93.86853000000883
+        "elapsed_ms": 228.97348180413246
       },
       "request_count": 1
     },
@@ -5417,7 +5417,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 90.82309600000826
+        "elapsed_ms": 262.2019248083234
       },
       "request_count": 1
     },
@@ -5429,7 +5429,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "pydantic-ai 2.71.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. (https://ai.pydantic.dev/models/ollama/)"
+        "pydantic-ai 2.77.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. (https://ai.pydantic.dev/models/ollama/)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -5440,7 +5440,7 @@
           "api": "Agent.run"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "pydantic-ai 2.71.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. https://ai.pydantic.dev/models/ollama/",
+        "unsupported_reason": "pydantic-ai 2.77.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. https://ai.pydantic.dev/models/ollama/",
         "error": null,
         "finish": {
           "value": null,
@@ -5478,7 +5478,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 0.7823889999372113
+        "elapsed_ms": 1.1355439200997353
       },
       "request_count": 0
     },
@@ -5556,7 +5556,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 73.08287400007885
+        "elapsed_ms": 152.74113789200783
       },
       "request_count": 1
     },
@@ -5634,7 +5634,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 83.36793000000853
+        "elapsed_ms": 137.08087522536516
       },
       "request_count": 1
     },
@@ -5712,7 +5712,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 325.4162890000316
+        "elapsed_ms": 440.1007490232587
       },
       "request_count": 1
     },
@@ -5790,7 +5790,7 @@
           "chunks_seen": 9
         },
         "notes": [],
-        "elapsed_ms": 101.13518100001784
+        "elapsed_ms": 117.10434313863516
       },
       "request_count": 1
     },
@@ -5868,7 +5868,7 @@
           "chunks_seen": 6
         },
         "notes": [],
-        "elapsed_ms": 94.88078900005803
+        "elapsed_ms": 195.581229403615
       },
       "request_count": 1
     },
@@ -5880,7 +5880,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "pydantic-ai 2.71.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. (https://ai.pydantic.dev/models/ollama/)"
+        "pydantic-ai 2.77.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. (https://ai.pydantic.dev/models/ollama/)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -5891,7 +5891,7 @@
           "api": "Agent.run_stream_events"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "pydantic-ai 2.71.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. https://ai.pydantic.dev/models/ollama/",
+        "unsupported_reason": "pydantic-ai 2.77.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. https://ai.pydantic.dev/models/ollama/",
         "error": null,
         "finish": {
           "value": null,
@@ -5929,7 +5929,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 0.833803999967131
+        "elapsed_ms": 0.9582005441188812
       },
       "request_count": 0
     },
@@ -6009,7 +6009,7 @@
           "chunks_seen": 19
         },
         "notes": [],
-        "elapsed_ms": 151.82983500005776
+        "elapsed_ms": 211.49690821766853
       },
       "request_count": 1
     },
@@ -6089,7 +6089,7 @@
           "chunks_seen": 16
         },
         "notes": [],
-        "elapsed_ms": 137.18565900001067
+        "elapsed_ms": 214.19784519821405
       },
       "request_count": 1
     },
@@ -6167,7 +6167,7 @@
           "chunks_seen": 16
         },
         "notes": [],
-        "elapsed_ms": 410.8613860000787
+        "elapsed_ms": 501.0541742667556
       },
       "request_count": 1
     },
@@ -6245,7 +6245,7 @@
           "chunks_seen": 6
         },
         "notes": [],
-        "elapsed_ms": 103.84240099995168
+        "elapsed_ms": 246.3850500062108
       },
       "request_count": 1
     },
@@ -6323,7 +6323,7 @@
           "chunks_seen": 16
         },
         "notes": [],
-        "elapsed_ms": 157.1827329998996
+        "elapsed_ms": 212.08181977272034
       },
       "request_count": 1
     },
@@ -6405,7 +6405,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 84.08397100004095
+        "elapsed_ms": 239.50628004968166
       },
       "request_count": 1
     },
@@ -6493,7 +6493,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 75.40530799997214
+        "elapsed_ms": 157.2893802076578
       },
       "request_count": 1
     },
@@ -6581,7 +6581,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 369.7304149999354
+        "elapsed_ms": 691.4885863661766
       },
       "request_count": 1
     },
@@ -6669,7 +6669,7 @@
           "chunks_seen": 9
         },
         "notes": [],
-        "elapsed_ms": 110.83287799999653
+        "elapsed_ms": 193.54977924376726
       },
       "request_count": 1
     },
@@ -6757,7 +6757,7 @@
           "chunks_seen": 11
         },
         "notes": [],
-        "elapsed_ms": 124.55521499998667
+        "elapsed_ms": 188.78362979739904
       },
       "request_count": 1
     },
@@ -6845,7 +6845,7 @@
           "chunks_seen": 11
         },
         "notes": [],
-        "elapsed_ms": 386.6625540000541
+        "elapsed_ms": 759.329023770988
       },
       "request_count": 1
     },
@@ -6917,7 +6917,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 91.95908799995323
+        "elapsed_ms": 227.25335974246264
       },
       "request_count": 1
     },
@@ -6989,7 +6989,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 83.81502200006707
+        "elapsed_ms": 154.3919388204813
       },
       "request_count": 1
     },
@@ -7061,7 +7061,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 322.8669750000108
+        "elapsed_ms": 497.3110603168607
       },
       "request_count": 1
     },
@@ -7133,7 +7133,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 90.40954699992199
+        "elapsed_ms": 180.72863575071096
       },
       "request_count": 1
     },
@@ -7205,7 +7205,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 98.26006900004813
+        "elapsed_ms": 222.57830388844013
       },
       "request_count": 1
     },
@@ -7277,7 +7277,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 82.38475400003153
+        "elapsed_ms": 113.62345982342958
       },
       "request_count": 1
     },
@@ -7349,7 +7349,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 361.65741899992554
+        "elapsed_ms": 425.8640557527542
       },
       "request_count": 1
     },
@@ -7415,7 +7415,7 @@
           "chunks_seen": 5
         },
         "notes": [],
-        "elapsed_ms": 77.36632799992549
+        "elapsed_ms": 129.25282679498196
       },
       "request_count": 1
     },
@@ -7481,7 +7481,7 @@
           "chunks_seen": 7
         },
         "notes": [],
-        "elapsed_ms": 94.65715400006047
+        "elapsed_ms": 203.3896753564477
       },
       "request_count": 1
     },
@@ -7493,7 +7493,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "pydantic-ai 2.71.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. (https://ai.pydantic.dev/models/ollama/)"
+        "pydantic-ai 2.77.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. (https://ai.pydantic.dev/models/ollama/)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -7504,7 +7504,7 @@
           "api": "Agent.run_stream_events"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "pydantic-ai 2.71.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. https://ai.pydantic.dev/models/ollama/",
+        "unsupported_reason": "pydantic-ai 2.77.0 implements OllamaModel via OpenAI-compatible Chat Completions only; there is no native /api/chat client. https://ai.pydantic.dev/models/ollama/",
         "error": null,
         "finish": {
           "value": null,
@@ -7542,7 +7542,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 0.9769170000026861
+        "elapsed_ms": 1.681104302406311
       },
       "request_count": 0
     },
@@ -7608,7 +7608,7 @@
           "chunks_seen": 25
         },
         "notes": [],
-        "elapsed_ms": 188.7329649999856
+        "elapsed_ms": 210.48178989440203
       },
       "request_count": 1
     },
@@ -7674,7 +7674,7 @@
           "chunks_seen": 18
         },
         "notes": [],
-        "elapsed_ms": 142.98858299991934
+        "elapsed_ms": 166.49773065000772
       },
       "request_count": 1
     }

@@ -7,9 +7,9 @@
     "language": "python"
   },
   "run": {
-    "at": "2026-11-29T08:56:48Z",
-    "git_sha": "313bcc2d00b7513797a2062d3c0d6d6023c230a5",
-    "ci_run": "https://github.com/kartsan03/wiretruth/actions/runs/46244281822",
+    "at": "2026-11-29T09:20:02Z",
+    "git_sha": "e5231fcdbfda7495b090cbbdcee21a12b953d0fd",
+    "ci_run": null,
     "runner": "wiretruth 0.5.0",
     "packages": {
       "annotated-types": "0.8.0",
@@ -37,7 +37,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -48,7 +48,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -86,7 +86,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 1.3065849999520651
+        "elapsed_ms": 2.256631851196289
       },
       "request_count": 0
     },
@@ -98,7 +98,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -109,7 +109,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -147,7 +147,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 1.3515420000658196
+        "elapsed_ms": 1.5639141201972961
       },
       "request_count": 0
     },
@@ -159,7 +159,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -170,7 +170,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -208,7 +208,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 1.3374209999028608
+        "elapsed_ms": 2.3430297151207924
       },
       "request_count": 0
     },
@@ -280,7 +280,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 139.12277999997968
+        "elapsed_ms": 98.80540985614061
       },
       "request_count": 1
     },
@@ -292,7 +292,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -303,7 +303,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -341,7 +341,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 1.5053900000339127
+        "elapsed_ms": 1.573014073073864
       },
       "request_count": 0
     },
@@ -353,7 +353,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -364,7 +364,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -402,7 +402,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 1.5388489999850208
+        "elapsed_ms": 2.303346060216427
       },
       "request_count": 0
     },
@@ -414,7 +414,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -425,7 +425,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -463,7 +463,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 1.5050199999677716
+        "elapsed_ms": 2.393067814409733
       },
       "request_count": 0
     },
@@ -547,7 +547,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 52.38007599996308
+        "elapsed_ms": 100.16725305467844
       },
       "request_count": 1
     },
@@ -631,7 +631,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 58.84979500001464
+        "elapsed_ms": 77.76476163417101
       },
       "request_count": 1
     },
@@ -715,7 +715,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 166.41981999998734
+        "elapsed_ms": 208.98872800171375
       },
       "request_count": 1
     },
@@ -795,7 +795,7 @@
         "notes": [
           "The SDK sends the token-limit field the caller passes; this shim passes max_completion_tokens."
         ],
-        "elapsed_ms": 59.91196399997989
+        "elapsed_ms": 153.63823994994164
       },
       "request_count": 1
     },
@@ -863,7 +863,7 @@
         "notes": [
           "The SDK sends the token-limit field the caller passes; this shim passes max_tokens."
         ],
-        "elapsed_ms": 57.37869600000067
+        "elapsed_ms": 69.68704238533974
       },
       "request_count": 1
     },
@@ -875,7 +875,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -886,7 +886,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -924,7 +924,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 1.5275830000973656
+        "elapsed_ms": 2.3430390283465385
       },
       "request_count": 0
     },
@@ -996,7 +996,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 56.22176800000034
+        "elapsed_ms": 102.47376281768084
       },
       "request_count": 1
     },
@@ -1008,7 +1008,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -1019,7 +1019,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -1057,7 +1057,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 1.5013739999858444
+        "elapsed_ms": 2.4370206519961357
       },
       "request_count": 0
     },
@@ -1069,7 +1069,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -1080,7 +1080,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -1118,7 +1118,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 1.1168440000801638
+        "elapsed_ms": 2.3697679862380028
       },
       "request_count": 0
     },
@@ -1130,7 +1130,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -1141,7 +1141,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -1179,7 +1179,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 1.5633659999139127
+        "elapsed_ms": 2.271922305226326
       },
       "request_count": 0
     },
@@ -1251,7 +1251,7 @@
           "chunks_seen": 8
         },
         "notes": [],
-        "elapsed_ms": 96.19931199995335
+        "elapsed_ms": 108.47238451242447
       },
       "request_count": 1
     },
@@ -1323,7 +1323,7 @@
           "chunks_seen": 9
         },
         "notes": [],
-        "elapsed_ms": 142.97949299998436
+        "elapsed_ms": 494.14078798145056
       },
       "request_count": 1
     },
@@ -1335,7 +1335,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -1346,7 +1346,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -1384,7 +1384,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 1.3664239999116035
+        "elapsed_ms": 1.6530109569430351
       },
       "request_count": 0
     },
@@ -1396,7 +1396,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -1407,7 +1407,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -1445,7 +1445,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 1.5596700000060082
+        "elapsed_ms": 2.417023293673992
       },
       "request_count": 0
     },
@@ -1457,7 +1457,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -1468,7 +1468,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -1506,7 +1506,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 1.4919400000508176
+        "elapsed_ms": 1.5326468273997307
       },
       "request_count": 0
     },
@@ -1580,7 +1580,7 @@
           "chunks_seen": 16
         },
         "notes": [],
-        "elapsed_ms": 131.38843800004452
+        "elapsed_ms": 197.25601933896542
       },
       "request_count": 1
     },
@@ -1654,7 +1654,7 @@
           "chunks_seen": 14
         },
         "notes": [],
-        "elapsed_ms": 121.86867599996276
+        "elapsed_ms": 149.40280839800835
       },
       "request_count": 1
     },
@@ -1726,7 +1726,7 @@
           "chunks_seen": 20
         },
         "notes": [],
-        "elapsed_ms": 198.9959649999946
+        "elapsed_ms": 280.70359118282795
       },
       "request_count": 1
     },
@@ -1738,7 +1738,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -1749,7 +1749,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -1787,7 +1787,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 1.076785000009295
+        "elapsed_ms": 1.8791919574141502
       },
       "request_count": 0
     },
@@ -1799,7 +1799,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -1810,7 +1810,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -1848,7 +1848,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 1.5569160000268312
+        "elapsed_ms": 2.2808099165558815
       },
       "request_count": 0
     },
@@ -1860,7 +1860,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -1871,7 +1871,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -1909,7 +1909,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 1.4724200000273413
+        "elapsed_ms": 2.283964306116104
       },
       "request_count": 0
     },
@@ -1987,7 +1987,7 @@
           "chunks_seen": 8
         },
         "notes": [],
-        "elapsed_ms": 86.3601959999869
+        "elapsed_ms": 111.89599707722664
       },
       "request_count": 1
     },
@@ -2065,7 +2065,7 @@
           "chunks_seen": 8
         },
         "notes": [],
-        "elapsed_ms": 84.53807700004745
+        "elapsed_ms": 132.30723980814219
       },
       "request_count": 1
     },
@@ -2143,7 +2143,7 @@
           "chunks_seen": 8
         },
         "notes": [],
-        "elapsed_ms": 146.98404699993262
+        "elapsed_ms": 273.046663030982
       },
       "request_count": 1
     },
@@ -2155,7 +2155,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -2166,7 +2166,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -2204,7 +2204,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 1.490578000016285
+        "elapsed_ms": 2.3495564237236977
       },
       "request_count": 0
     },
@@ -2216,7 +2216,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -2227,7 +2227,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -2265,7 +2265,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 1.3816970000561923
+        "elapsed_ms": 2.368311397731304
       },
       "request_count": 0
     },
@@ -2277,7 +2277,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -2288,7 +2288,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -2326,7 +2326,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 1.4080150000381764
+        "elapsed_ms": 1.5122247859835625
       },
       "request_count": 0
     },
@@ -2398,7 +2398,7 @@
           "chunks_seen": 17
         },
         "notes": [],
-        "elapsed_ms": 142.68567099998108
+        "elapsed_ms": 181.32711853832006
       },
       "request_count": 1
     },
@@ -2470,7 +2470,7 @@
           "chunks_seen": 19
         },
         "notes": [],
-        "elapsed_ms": 135.22049499999866
+        "elapsed_ms": 172.731495462358
       },
       "request_count": 1
     },
@@ -2542,7 +2542,7 @@
           "chunks_seen": 25
         },
         "notes": [],
-        "elapsed_ms": 213.05208700005096
+        "elapsed_ms": 306.56282510608435
       },
       "request_count": 1
     },
@@ -2554,7 +2554,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -2565,7 +2565,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -2603,7 +2603,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 1.5298859999575143
+        "elapsed_ms": 2.1121641620993614
       },
       "request_count": 0
     },
@@ -2615,7 +2615,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -2626,7 +2626,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -2664,7 +2664,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 1.3757880000184741
+        "elapsed_ms": 1.6562091186642647
       },
       "request_count": 0
     },
@@ -2676,7 +2676,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -2687,7 +2687,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -2725,7 +2725,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 1.3829880000457706
+        "elapsed_ms": 1.6793226823210716
       },
       "request_count": 0
     },
@@ -2797,7 +2797,7 @@
           "chunks_seen": 17
         },
         "notes": [],
-        "elapsed_ms": 76.0384839999233
+        "elapsed_ms": 109.44461915642023
       },
       "request_count": 1
     },
@@ -2869,7 +2869,7 @@
           "chunks_seen": 19
         },
         "notes": [],
-        "elapsed_ms": 66.68283400006203
+        "elapsed_ms": 109.93535723537207
       },
       "request_count": 1
     },
@@ -2941,7 +2941,7 @@
           "chunks_seen": 25
         },
         "notes": [],
-        "elapsed_ms": 136.56430599996838
+        "elapsed_ms": 254.07295860350132
       },
       "request_count": 1
     },
@@ -2953,7 +2953,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -2964,7 +2964,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -3002,7 +3002,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 1.5391189999718335
+        "elapsed_ms": 3.484537824988365
       },
       "request_count": 0
     },
@@ -3014,7 +3014,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -3025,7 +3025,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -3063,7 +3063,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 1.5421739999510464
+        "elapsed_ms": 1.6609542071819305
       },
       "request_count": 0
     },
@@ -3075,7 +3075,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -3086,7 +3086,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -3124,7 +3124,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 1.509596000005331
+        "elapsed_ms": 2.1038250997662544
       },
       "request_count": 0
     },
@@ -3209,7 +3209,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 56.63271099990652
+        "elapsed_ms": 92.52176340669394
       },
       "request_count": 1
     },
@@ -3294,7 +3294,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 52.62900200000331
+        "elapsed_ms": 76.58238895237446
       },
       "request_count": 1
     },
@@ -3379,7 +3379,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 174.83235899999272
+        "elapsed_ms": 369.6026410907507
       },
       "request_count": 1
     },
@@ -3391,7 +3391,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -3402,7 +3402,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -3440,7 +3440,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 1.3798340000903409
+        "elapsed_ms": 2.3433929309248924
       },
       "request_count": 0
     },
@@ -3452,7 +3452,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -3463,7 +3463,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -3501,7 +3501,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 1.3592630000403005
+        "elapsed_ms": 7.65727274119854
       },
       "request_count": 0
     },
@@ -3513,7 +3513,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -3524,7 +3524,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -3562,7 +3562,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 1.3790620000690978
+        "elapsed_ms": 2.3417240008711815
       },
       "request_count": 0
     },
@@ -3647,7 +3647,7 @@
           "chunks_seen": 3
         },
         "notes": [],
-        "elapsed_ms": 69.84589399996821
+        "elapsed_ms": 117.12754983454943
       },
       "request_count": 1
     },
@@ -3732,7 +3732,7 @@
           "chunks_seen": 13
         },
         "notes": [],
-        "elapsed_ms": 124.55995300001632
+        "elapsed_ms": 160.4620162397623
       },
       "request_count": 1
     },
@@ -3817,7 +3817,7 @@
           "chunks_seen": 11
         },
         "notes": [],
-        "elapsed_ms": 145.04254199994193
+        "elapsed_ms": 301.8102264031768
       },
       "request_count": 1
     },
@@ -3829,7 +3829,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -3840,7 +3840,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -3878,7 +3878,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 1.5785269999923912
+        "elapsed_ms": 5.568045191466808
       },
       "request_count": 0
     },
@@ -3890,7 +3890,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -3901,7 +3901,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -3939,7 +3939,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 1.846335000095678
+        "elapsed_ms": 2.380644902586937
       },
       "request_count": 0
     },
@@ -3951,7 +3951,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -3962,7 +3962,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -4000,7 +4000,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 1.3766189999842027
+        "elapsed_ms": 7.758753374218941
       },
       "request_count": 0
     },
@@ -4078,7 +4078,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 59.92860100002417
+        "elapsed_ms": 125.8069109171629
       },
       "request_count": 1
     },
@@ -4156,7 +4156,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 50.7643299999927
+        "elapsed_ms": 136.12110167741776
       },
       "request_count": 1
     },
@@ -4234,7 +4234,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 134.1095850000329
+        "elapsed_ms": 264.8032745346427
       },
       "request_count": 1
     },
@@ -4246,7 +4246,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -4257,7 +4257,7 @@
           "api": "OpenAI.chat.completions.parse"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -4295,7 +4295,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 1.5564660000109143
+        "elapsed_ms": 2.437494695186615
       },
       "request_count": 0
     },
@@ -4307,7 +4307,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -4318,7 +4318,7 @@
           "api": "OpenAI.chat.completions.parse"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -4356,7 +4356,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 1.5883230000781623
+        "elapsed_ms": 2.8180060908198357
       },
       "request_count": 0
     },
@@ -4368,7 +4368,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -4379,7 +4379,7 @@
           "api": "OpenAI.chat.completions.parse"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -4417,7 +4417,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 1.5406920000486934
+        "elapsed_ms": 1.490296795964241
       },
       "request_count": 0
     },
@@ -4507,7 +4507,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 66.53767900002094
+        "elapsed_ms": 107.45571926236153
       },
       "request_count": 1
     },
@@ -4597,7 +4597,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 65.04457799996999
+        "elapsed_ms": 112.0708892121911
       },
       "request_count": 1
     },
@@ -4691,7 +4691,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 167.32119599998896
+        "elapsed_ms": 257.34588596969843
       },
       "request_count": 1
     },
@@ -4703,7 +4703,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -4714,7 +4714,7 @@
           "api": "OpenAI.chat.completions.parse"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -4752,7 +4752,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 1.5592490000244652
+        "elapsed_ms": 2.371709793806076
       },
       "request_count": 0
     },
@@ -4764,7 +4764,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -4775,7 +4775,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -4813,7 +4813,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 1.5758739999682803
+        "elapsed_ms": 2.315460704267025
       },
       "request_count": 0
     },
@@ -4825,7 +4825,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -4836,7 +4836,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -4874,7 +4874,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 1.5058099999123442
+        "elapsed_ms": 1.6620513051748276
       },
       "request_count": 0
     },
@@ -4886,7 +4886,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -4897,7 +4897,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -4935,7 +4935,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 1.3677759999382033
+        "elapsed_ms": 2.2075138986110687
       },
       "request_count": 0
     },
@@ -5013,7 +5013,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 45.69090600000436
+        "elapsed_ms": 100.80823116004467
       },
       "request_count": 1
     },
@@ -5091,7 +5091,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 59.659252999949786
+        "elapsed_ms": 98.25547225773335
       },
       "request_count": 1
     },
@@ -5169,7 +5169,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 154.88620999997238
+        "elapsed_ms": 293.5065235942602
       },
       "request_count": 1
     },
@@ -5181,7 +5181,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -5192,7 +5192,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -5230,7 +5230,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 1.5700750000178232
+        "elapsed_ms": 2.440899610519409
       },
       "request_count": 0
     },
@@ -5242,7 +5242,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -5253,7 +5253,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -5291,7 +5291,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 1.4420749999999316
+        "elapsed_ms": 2.475624904036522
       },
       "request_count": 0
     },
@@ -5303,7 +5303,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -5314,7 +5314,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -5352,7 +5352,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 1.52483800002301
+        "elapsed_ms": 2.425520680844784
       },
       "request_count": 0
     },
@@ -5430,7 +5430,7 @@
           "chunks_seen": 17
         },
         "notes": [],
-        "elapsed_ms": 141.04694399998152
+        "elapsed_ms": 181.21560383588076
       },
       "request_count": 1
     },
@@ -5508,7 +5508,7 @@
           "chunks_seen": 15
         },
         "notes": [],
-        "elapsed_ms": 131.7292250000719
+        "elapsed_ms": 171.07189446687698
       },
       "request_count": 1
     },
@@ -5586,7 +5586,7 @@
           "chunks_seen": 21
         },
         "notes": [],
-        "elapsed_ms": 182.27410499991947
+        "elapsed_ms": 288.4743306785822
       },
       "request_count": 1
     },
@@ -5598,7 +5598,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -5609,7 +5609,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -5647,7 +5647,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 1.3644000000567758
+        "elapsed_ms": 1.6512339934706688
       },
       "request_count": 0
     },
@@ -5725,7 +5725,7 @@
           "chunks_seen": 16
         },
         "notes": [],
-        "elapsed_ms": 139.44123600003877
+        "elapsed_ms": 178.91452834010124
       },
       "request_count": 1
     },
@@ -5737,7 +5737,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -5748,7 +5748,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -5786,7 +5786,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 1.4967170000090846
+        "elapsed_ms": 1.7642723396420479
       },
       "request_count": 0
     },
@@ -5866,7 +5866,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 43.20826999992278
+        "elapsed_ms": 129.66363038867712
       },
       "request_count": 1
     },
@@ -5946,7 +5946,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 174.69455499997366
+        "elapsed_ms": 199.0934731438756
       },
       "request_count": 1
     },
@@ -5958,7 +5958,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -5969,7 +5969,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -6007,7 +6007,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 1.3911500000176602
+        "elapsed_ms": 2.3952387273311615
       },
       "request_count": 0
     },
@@ -6087,7 +6087,7 @@
           "chunks_seen": 10
         },
         "notes": [],
-        "elapsed_ms": 103.46155199999885
+        "elapsed_ms": 148.52187409996986
       },
       "request_count": 1
     },
@@ -6167,7 +6167,7 @@
           "chunks_seen": 14
         },
         "notes": [],
-        "elapsed_ms": 149.48307800000293
+        "elapsed_ms": 249.49272349476814
       },
       "request_count": 1
     },
@@ -6179,7 +6179,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -6190,7 +6190,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -6228,7 +6228,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 1.3771790000873807
+        "elapsed_ms": 2.3422790691256523
       },
       "request_count": 0
     },
@@ -6300,7 +6300,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 52.78192699995543
+        "elapsed_ms": 101.07780620455742
       },
       "request_count": 1
     },
@@ -6372,7 +6372,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 143.094417000043
+        "elapsed_ms": 242.59971361607313
       },
       "request_count": 1
     },
@@ -6384,7 +6384,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -6395,7 +6395,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -6433,7 +6433,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 1.5398100000538761
+        "elapsed_ms": 1.8149632960557938
       },
       "request_count": 0
     },
@@ -6445,7 +6445,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -6456,7 +6456,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -6494,7 +6494,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 1.5989279999075734
+        "elapsed_ms": 2.38924752920866
       },
       "request_count": 0
     },
@@ -6566,7 +6566,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 57.18438700000661
+        "elapsed_ms": 102.66726464033127
       },
       "request_count": 1
     },
@@ -6638,7 +6638,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 145.35648700007187
+        "elapsed_ms": 230.45458178967237
       },
       "request_count": 1
     },
@@ -6650,7 +6650,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -6661,7 +6661,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -6699,7 +6699,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 1.4871030000449537
+        "elapsed_ms": 6.759447976946831
       },
       "request_count": 0
     },
@@ -6711,7 +6711,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -6722,7 +6722,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -6760,7 +6760,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 1.5325899998970272
+        "elapsed_ms": 2.3660901933908463
       },
       "request_count": 0
     },
@@ -6772,7 +6772,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage)"
+        "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. (https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -6783,7 +6783,7 @@
           "api": "OpenAI.chat.completions.create"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.57.0/README.md#usage",
+        "unsupported_reason": "The SDK provides OpenAI API clients; it has no native Anthropic, Gemini or Ollama wire API client. https://github.com/openai/openai-python/blob/v3.60.0/README.md#usage",
         "error": null,
         "finish": {
           "value": null,
@@ -6821,7 +6821,7 @@
           "chunks_seen": 0
         },
         "notes": [],
-        "elapsed_ms": 1.493572000072163
+        "elapsed_ms": 1.54859758913517
       },
       "request_count": 0
     },
@@ -6887,7 +6887,7 @@
           "chunks_seen": 24
         },
         "notes": [],
-        "elapsed_ms": 157.66456400001516
+        "elapsed_ms": 210.25219280272722
       },
       "request_count": 1
     },
@@ -6953,7 +6953,7 @@
           "chunks_seen": 18
         },
         "notes": [],
-        "elapsed_ms": 126.95888000007471
+        "elapsed_ms": 152.25276164710522
       },
       "request_count": 1
     }
