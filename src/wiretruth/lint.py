@@ -269,6 +269,20 @@ def lint(root: Path) -> Report:
             if scenario is not None and fixture.provider not in scenario.providers:
                 message = f"{fixture.provider!r} is not in the providers of {fixture.scenario!r}"
                 problem(path, "$.provider", message)
+            if (
+                scenario is not None
+                and any(
+                    requirement.args.get("match_truth_message") is True
+                    and (requirement.providers is None or fixture.provider in requirement.providers)
+                    for requirement in scenario.requirements
+                )
+                and (fixture.truth.error is None or not fixture.truth.error.message.strip())
+            ):
+                message = (
+                    f"{fixture.scenario!r} matches the provider's error message, "
+                    "but this fixture has none"
+                )
+                problem(path, "$.truth.error.message", message)
         if fixture.derived_from is not None and fixture.derived_from.fixture not in fixtures:
             message = f"no fixture {fixture.derived_from.fixture!r} in {suite / 'fixtures'}"
             problem(path, "$.derived_from.fixture", message)

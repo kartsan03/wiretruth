@@ -22,6 +22,7 @@ from wiretruth.formats import (
     Surface,
     ToolCall,
     Truth,
+    TruthError,
     Usage,
     build_exchange,
     load_fixture,
@@ -636,6 +637,62 @@ def test_error_categories(categories: list[str], status: Status) -> None:
 def test_returned_error_object_counts_as_an_error(args: JsonObject, status: Status) -> None:
     obs = replace(raised("api"), outcome="returned")
     assert CHECKS["outcome_is_error"](obs, TRUTH, (), args).status == status
+
+
+PROVIDER_ERROR = TruthError("Overloaded", None, "overloaded_error", None)
+
+
+def provider_error(message: str, category: ErrorCategory = "api", **changes: object) -> Observation:
+    error = ObservedError("sample.APIError", message, category, None, None)
+    return replace(OBS, **{"outcome": "raised", "error": error, **changes})
+
+
+@pytest.mark.parametrize(
+    "obs,truth_error,status",
+    [
+        (provider_error("Overloaded"), PROVIDER_ERROR, "SATISFIED"),
+        (provider_error("upstream said: overloaded (529)"), PROVIDER_ERROR, "SATISFIED"),
+        (provider_error("Overloaded", "other"), PROVIDER_ERROR, "SATISFIED"),
+        (provider_error("Overloaded", outcome="returned"), PROVIDER_ERROR, "SATISFIED"),
+        (
+            provider_error("Overloaded"),
+            TruthError("  Overloaded\n", None, None, None),
+            "SATISFIED",
+        ),
+        (provider_error("Stream ended without a finish reason"), PROVIDER_ERROR, "NOT_OBSERVABLE"),
+        (replace(OBS, outcome="raised"), PROVIDER_ERROR, "NOT_OBSERVABLE"),
+        (provider_error("Overloaded"), None, "NOT_OBSERVABLE"),
+        (provider_error("Overloaded"), TruthError(" ", None, None, None), "NOT_OBSERVABLE"),
+        (OBS, PROVIDER_ERROR, "CONTRADICTED"),
+    ],
+)
+def test_error_check_can_require_the_provider_message(
+    obs: Observation, truth_error: TruthError | None, status: Status
+) -> None:
+    truth = replace(TRUTH, error=truth_error)
+    result = CHECKS["outcome_is_error"](obs, truth, (), {"match_truth_message": True})
+    assert result.status == status
+    assert "truth.error.message=" in result.evidence
+
+
+def test_error_check_message_matching_also_needs_a_listed_category() -> None:
+    truth = replace(TRUTH, error=PROVIDER_ERROR)
+    args: JsonObject = {"match_truth_message": True, "categories": ["rate_limit"]}
+    result = CHECKS["outcome_is_error"](provider_error("Overloaded"), truth, (), args)
+    assert result.status == "NOT_OBSERVABLE"
+
+
+def test_error_check_without_message_matching_accepts_any_error() -> None:
+    truth = replace(TRUTH, error=PROVIDER_ERROR)
+    obs = provider_error("Stream ended without a finish reason")
+    for args in ({}, {"match_truth_message": False}):
+        assert CHECKS["outcome_is_error"](obs, truth, (), args).status == "SATISFIED"
+
+
+@pytest.mark.parametrize("value", [1, "true", None])
+def test_error_check_rejects_a_non_boolean_match_argument(value: JsonValue) -> None:
+    with pytest.raises(ValueError, match="match_truth_message must be true or false"):
+        CHECKS["outcome_is_error"](OBS, TRUTH, (), {"match_truth_message": value})
 
 
 @pytest.mark.parametrize("error", [None, raised("api").error])

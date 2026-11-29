@@ -136,6 +136,36 @@ def test_unknown_requirement_checks_are_reported(root: Path) -> None:
     ]
 
 
+@pytest.mark.parametrize(
+    "providers,flagged", [(None, True), (["openai-chat"], True), (["gemini"], False)]
+)
+def test_matching_the_provider_error_needs_a_truth_message(
+    root: Path, providers: list[str] | None, flagged: bool
+) -> None:
+    path = root / "suite" / "scenarios" / "truncation" / "text-stream.json"
+    scenario = json.loads(path.read_text())
+    requirement: JsonObject = dict(
+        id="error-reported",
+        level="MUST",
+        check="outcome_is_error",
+        args={"match_truth_message": True},
+        text="The caller receives the provider's error.",
+    )
+    if providers is not None:
+        requirement["providers"] = providers
+    scenario["requirements"] = [*scenario["requirements"], requirement]
+    _write(path, scenario)
+    message = (
+        "$.truth.error.message: 'truncation.text-stream' matches the provider's error message, "
+        "but this fixture has none"
+    )
+    expected = [
+        f"suite/fixtures/openai-chat/truncation.text-stream.json: {message}",
+        f"suite/fixtures/openai-chat/truncation.text-stream@2026-10-01.json: {message}",
+    ]
+    assert _lines(root) == (expected if flagged else [])
+
+
 def test_fixture_cross_checks(root: Path) -> None:
     fixtures = root / "suite" / "fixtures" / "openai-chat"
     (fixtures / "truncation.text-stream.json").rename(fixtures / "truncation.text.json")

@@ -404,21 +404,38 @@ def outcome_is_error(
     """A raised outcome or returned error object must have a listed category, if requested.
 
     An unlisted category is NOT_OBSERVABLE: it reported an error with the wrong cause.
-    A returned outcome with only a primary error finish is also NOT_OBSERVABLE,
+    With match_truth_message, the error message must also contain the trimmed
+    truth.error.message, ignoring case; an error without it is NOT_OBSERVABLE for the same
+    reason. A returned outcome with only a primary error finish is also NOT_OBSERVABLE,
     rather than silent success. Unsupported outcomes remain NOT_OBSERVABLE.
     """
-    _keys(args, optional=("categories",))
+    _keys(args, optional=("categories", "match_truth_message"))
     categories = (
         _list_arg(args, "categories", get_args(ErrorCategory)) if "categories" in args else None
     )
+    match_message = args.get("match_truth_message", False)
+    if not isinstance(match_message, bool):
+        raise ValueError("match_truth_message must be true or false")
     category = obs.error.category if obs.error else None
     evidence = (
         f"outcome={obs.outcome}; error.category={_show(category)}; {_finish_evidence(obs, truth)}"
     )
     if categories is not None:
         evidence += f"; required categories={_show(categories)}"
-    if (obs.outcome == "raised" or (obs.outcome == "returned" and obs.error is not None)) and (
-        categories is None or category in categories
+    message_found = True
+    if match_message:
+        expected = truth.error.message.strip() if truth.error is not None else ""
+        message_found = bool(
+            expected and obs.error and expected.casefold() in obs.error.message.casefold()
+        )
+        evidence += (
+            f"; truth.error.message={_show(expected or None)}; "
+            f"error.message contains it={_show(message_found)}"
+        )
+    if (
+        (obs.outcome == "raised" or (obs.outcome == "returned" and obs.error is not None))
+        and (categories is None or category in categories)
+        and message_found
     ):
         return CheckResult("SATISFIED", evidence)
     if obs.outcome == "returned" and obs.error is None and _primary_finish(obs) != "error":

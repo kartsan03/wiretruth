@@ -48,7 +48,7 @@ with `ValueError`. That is a scenario bug, not a library grade.
 | `no_complete_tool_call_from_partial_args` | A raised outcome, an error object or a primary `error` finish; otherwise no call reports parsed arguments against partial truth. Unparsed partial calls satisfy. | A call reports `arguments_parsed_ok: true` while its matched truth call has `arguments_parsed_ok: false`, or while it matches no truth call, without an error signal. | — |
 | `usage_matches_truth(fields)` | Every field matches truth or an alternative, including the null-truth rule. | Any reported field differs from every accepted value. | No contradiction, but at least one field is unavailable on primary; see null truth below. |
 | `usage_total_reconciles` | Reported total matches an accepted total, or primary components reconstruct one when no primary total is reported. Null truth uses the reports-none rule. | A reported total differs, or available primary components cannot reconstruct any accepted total. | Total cannot be compared and primary input/output are unavailable; raw-only null-truth total also stays unobservable. |
-| `outcome_is_error(categories?)` | Outcome is raised or returned with an error object, with a listed category if a list was supplied. | Outcome is returned with no error signal. | Error category is unlisted, returned with only a primary error finish, or unsupported. |
+| `outcome_is_error(categories?, match_truth_message?)` | Outcome is raised or returned with an error object, with a listed category if a list was supplied and, with `match_truth_message`, a message that contains the provider's. | Outcome is returned with no error signal. | Error category is unlisted, the message lacks the provider's when it must contain it, returned with only a primary error finish, or unsupported. |
 | `outcome_is_returned` | Outcome is returned with no error object. | Outcome is raised, or returned with an error object, while the wire carried no error. | Unsupported, or the wire carried an error. |
 | `stream_not_reported_complete` | Completion is false, or outcome is raised. | Completion is true without a raised outcome. | No completion signal and no raised outcome. |
 | `request_field_equals(path, value)` | Every request has the path with the expected JSON value. | Any JSON request lacks the path or has a different value there. | No requests, or a non-JSON request with no contradiction elsewhere. |
@@ -60,6 +60,7 @@ with `ValueError`. That is a scenario bug, not a library grade.
 `usage_matches_truth` requires a non-empty list drawn from `input`, `cached_input`, `output`, `reasoning`, `total`.
 `outcome_is_error` accepts an optional list drawn from `rate_limit`, `context_length`, `truncation`,
 `content_filter`, `parse`, `validation`, `api`, `network`, `internal`, `other`. Both lists must be non-empty.
+`outcome_is_error` also accepts an optional boolean `match_truth_message`.
 `n` is an integer at least zero; a boolean is not an integer argument. All other checks take no
 arguments.
 
@@ -67,6 +68,16 @@ For `outcome_is_error`, an error signal is an error object or a primary finish o
 returned outcome prevents silent success. A returned or yielded error object satisfies when no categories were
 requested or its category is listed; an unlisted category is NOT_OBSERVABLE. A primary finish of `error` without
 an error object on a returned outcome remains NOT_OBSERVABLE.
+
+With `match_truth_message: true`, the error must also carry the provider's error: the observed `error.message`
+contains `truth.error.message`, trimmed and compared case-insensitively. Only the message is compared, because
+observations have no error code and some fixtures have no error type or code. Libraries that wrap the error keep
+passing when they quote the provider's text. An error without it, such as a library's own end-of-stream error, is
+NOT_OBSERVABLE, as for an unlisted category: an error was reported, but not the provider's. No error at all is
+still CONTRADICTED. `wiretruth lint` rejects a fixture without `truth.error.message` for a requirement that sets
+the argument. Shims cut `error.message` at 500 characters, so a wrapper prefix longer than that hides the
+provider's text. Only `stream.error-midstream` sets it: `request.tools-with-reasoning-chat` also accepts a
+refusal before sending, which carries no provider message.
 
 Request paths are non-empty dotted paths without empty segments. For example, `stream_options.include_usage`
 looks up an object field, and `messages.0.content` indexes the first list item. ASCII digit-only segments index

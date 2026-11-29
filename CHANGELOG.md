@@ -16,6 +16,11 @@ finding).
   a full 100-cell run of an older release, and the per-library API coverage moved to a link to `shims/README.md`.
 - README: the spantruth entry links the joint page on dropped streams, which shows wiretruth and spantruth results
   for the same responses (#82).
+- `stream.error-midstream` now requires the provider's error, as its requirement text says, not just any error
+  (#107). `outcome_is_error` takes an optional `match_truth_message` argument: the error message must contain the
+  fixture's `truth.error.message`, trimmed and ignoring case. An error without it is LOSSY, as for an unlisted
+  category. Libraries that wrap the error pass when they quote the provider's text. `wiretruth lint` rejects a
+  fixture without `truth.error.message` for a requirement that sets the argument.
 - `docs/validation.md`: three more fixed bugs found by wiretruth, any-llm
   [#1637](https://github.com/mozilla-ai/any-llm/issues/1637) and pydantic-ai
   [#10382](https://github.com/pydantic/pydantic-ai/issues/10382) and
@@ -48,6 +53,12 @@ finding).
   `openai-chat` LOSSY → PASS ([upstream](https://github.com/pydantic/pydantic-ai/issues/14120));
   `truncation.tool-call-args-stream` over `openai-responses` LOSSY → PASS
   ([upstream](https://github.com/pydantic/pydantic-ai/issues/14120)).
+- tanstack-ai 1.8.0: 51 PASS, 1 LOSSY and 48 UNSUPPORTED of 100 cells
+  ([results/tanstack-ai/1.8.0.json](results/tanstack-ai/1.8.0.json)), regraded with the stricter
+  `stream.error-midstream` check: the `gemini` cell moves PASS → LOSSY. The caller gets TanStack's own
+  end-of-stream error, not Google's: `@google/genai` still drops the provider's error event
+  ([upstream](https://github.com/googleapis/js-genai/issues/2087)). Every other library's newest results keep their
+  grades under the new check.
 - vercel-ai 7.0.184: 84 PASS and 16 UNSUPPORTED of 100 cells
   ([results/vercel-ai/7.0.184.json](results/vercel-ai/7.0.184.json)). No grade changes from 7.0.179.
 
