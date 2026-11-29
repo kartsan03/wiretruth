@@ -16,6 +16,10 @@ finding).
   a full 100-cell run of an older release, and the per-library API coverage moved to a link to `shims/README.md`.
 - README: the spantruth entry links the joint page on dropped streams, which shows wiretruth and spantruth results
   for the same responses (#82).
+- `docs/validation.md`: three more fixed bugs found by wiretruth, any-llm
+  [#1637](https://github.com/mozilla-ai/any-llm/issues/1637) and pydantic-ai
+  [#10382](https://github.com/pydantic/pydantic-ai/issues/10382) and
+  [#14120](https://github.com/pydantic/pydantic-ai/issues/14120), with their before and after results.
 
 ### Results
 - any-llm 1.55.0: 92 PASS, 1 LOSSY, 6 WRONG and 1 UNSUPPORTED of 100 cells

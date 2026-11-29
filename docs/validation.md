@@ -18,6 +18,9 @@ be later than the first release containing the fix.
 | pydantic-ai [#7816](https://github.com/pydantic/pydantic-ai/issues/7816): unfamiliar finish values rejected; fixed by [#11119](https://github.com/pydantic/pydantic-ai/pull/11119) | reported by others, confirmed by wiretruth | `finish.unknown-value`: `openai-chat`, `ollama-openai` | 2.56.0 → WRONG | 2.61.0 → LOSSY | [before](../results/pydantic-ai/2.56.0.json), [after](../results/pydantic-ai/2.61.0.json) |
 | pydantic-ai [#12399](https://github.com/pydantic/pydantic-ai/issues/12399): truncated structured output fails after retries with a generic error; fixed by [#12407](https://github.com/pydantic/pydantic-ai/pull/12407) | reported by others, confirmed by wiretruth | `truncation.structured-output`: `anthropic`, `gemini`, `ollama-openai`, `openai-chat`, `openai-responses` | 2.61.0 → LOSSY | 2.68.0 → PASS | [before](../results/pydantic-ai/2.61.0.json), [after](../results/pydantic-ai/2.68.0.json) |
 | pydantic-ai on Ollama [#7125](https://github.com/ollama/ollama/issues/7125): Ollama's OpenAI-compatible endpoint ignores `max_completion_tokens`, the only limit field `OllamaModel` sent; fixed in pydantic-ai by [#12552](https://github.com/pydantic/pydantic-ai/pull/12552) in 2.69.0, which sends `max_tokens` | reported by others, confirmed by wiretruth | `request.max-tokens-ollama-openai`: `ollama-openai` | 2.68.0 → WRONG | 2.71.0 → PASS | [before](../results/pydantic-ai/2.68.0.json), [after](../results/pydantic-ai/2.71.0.json) |
+| any-llm [#1637](https://github.com/mozilla-ai/any-llm/issues/1637): a stream that ends before its terminal signal returns normally; fixed by [#1661](https://github.com/mozilla-ai/any-llm/pull/1661) (Ollama) and [#1666](https://github.com/mozilla-ai/any-llm/pull/1666) (OpenAI Chat) in 1.54.0, and [#1673](https://github.com/mozilla-ai/any-llm/pull/1673) (Gemini) and [#1675](https://github.com/mozilla-ai/any-llm/pull/1675) (Anthropic) in 1.55.0 | wiretruth | `stream.missing-finish`: `anthropic`, `gemini`, `ollama`, `ollama-openai`, `openai-chat` | 1.53.1 → LOSSY | 1.55.0 → PASS | [before](../results/any-llm/1.53.1.json), [after](../results/any-llm/1.55.0.json) |
+| pydantic-ai [#10382](https://github.com/pydantic/pydantic-ai/issues/10382): a stream that ends before the provider's terminal event is reported as complete; fixed by [#14086](https://github.com/pydantic/pydantic-ai/pull/14086) in 2.77.0 | wiretruth | `stream.missing-finish`: `anthropic`, `gemini`, `openai-responses` | 2.71.0 → WRONG | 2.77.0 → PASS | [before](../results/pydantic-ai/2.71.0.json), [after](../results/pydantic-ai/2.77.0.json) |
+| pydantic-ai [#14120](https://github.com/pydantic/pydantic-ai/issues/14120): an external (deferred) tool call cut off by the token limit ends in a retry error, not `IncompleteToolCall`; fixed by [#14125](https://github.com/pydantic/pydantic-ai/pull/14125) in 2.73.0 | wiretruth | `truncation.tool-call-args`: `openai-chat`, `openai-responses`; `truncation.tool-call-args-stream`: `anthropic`, `openai-chat`, `openai-responses` | 2.71.0 → LOSSY | 2.77.0 → PASS | [before](../results/pydantic-ai/2.71.0.json), [after](../results/pydantic-ai/2.77.0.json) |
 
 pydantic-ai keeps the response and the original value in `provider_details`, but exposes no finish reason.
 That is LOSSY, not PASS. wiretruth's later report was closed as a duplicate of #7816.
@@ -61,11 +64,30 @@ Replaying fixtures recorded on today's models is fine: the wire shape is what ma
   2026-10-11), [ollama-openai](../suite/fixtures/ollama-openai/truncation.structured-output.json) (`qwen3.5:0.8b`,
   recorded 2026-10-12), [gemini](../suite/fixtures/gemini/truncation.structured-output.json)
   (`gemini-3.5-flash-lite`, recorded 2026-10-13) and [anthropic](../suite/fixtures/anthropic/truncation.structured-output.json)
-  (`claude-sonnet-5-5`, documented). The forced-tool and tool-call truncation cells stay LOSSY in 2.71.0.
+  (`claude-sonnet-5-5`, documented). The forced-tool cell stays LOSSY in 2.77.0; the tool-call truncation cells
+  are the #14120 row.
 - **pydantic-ai on Ollama #7125:** `ollama-openai`
   [request.max-tokens-ollama-openai](../suite/fixtures/ollama-openai/request.max-tokens-ollama-openai.json)
   (`qwen3.5:0.8b`, recorded 2026-10-12). The check reads the request, so the cell passes on the field pydantic-ai
   sends; Ollama itself still ignores `max_completion_tokens` (its fix, #18604, is open).
+- **any-llm #1637:** [stream.missing-finish](../suite/fixtures/openai-chat/stream.missing-finish.json) over
+  `openai-chat` (`gpt-6-luna`, derived), [anthropic](../suite/fixtures/anthropic/stream.missing-finish.json)
+  (`claude-sonnet-5-5`, derived from documented), [gemini](../suite/fixtures/gemini/stream.missing-finish.json)
+  (`gemini-3.5-flash-lite`, derived), and [ollama](../suite/fixtures/ollama/stream.missing-finish.json) and
+  [ollama-openai](../suite/fixtures/ollama-openai/stream.missing-finish.json) (both `qwen3.5:0.8b`, derived). The
+  issue is still open upstream.
+- **pydantic-ai #10382:** [stream.missing-finish](../suite/fixtures/anthropic/stream.missing-finish.json) over
+  `anthropic` (`claude-sonnet-5-5`, derived from documented), [gemini](../suite/fixtures/gemini/stream.missing-finish.json)
+  (`gemini-3.5-flash-lite`, derived) and [openai-responses](../suite/fixtures/openai-responses/stream.missing-finish.json)
+  (`gpt-6-luna`, derived). The `openai-chat` and `ollama-openai` cells stay WRONG: pydantic-ai keeps the Chat
+  Completions clean-EOF `stop` on purpose ([#6610](https://github.com/pydantic/pydantic-ai/issues/6610), opt-in
+  strict detection in [#7096](https://github.com/pydantic/pydantic-ai/pull/7096)).
+- **pydantic-ai #14120:** [truncation.tool-call-args](../suite/fixtures/openai-chat/truncation.tool-call-args.json)
+  over `openai-chat` and [openai-responses](../suite/fixtures/openai-responses/truncation.tool-call-args.json), and
+  [truncation.tool-call-args-stream](../suite/fixtures/openai-chat/truncation.tool-call-args-stream.json) over
+  `openai-chat` and [openai-responses](../suite/fixtures/openai-responses/truncation.tool-call-args-stream.json) (all
+  `gpt-6-luna`, recorded 2026-10-11), and [anthropic](../suite/fixtures/anthropic/truncation.tool-call-args-stream.json)
+  (`claude-sonnet-5-5`, documented). The weekly run went from 2.71.0 to 2.77.0, so 2.73.0 itself was not tested.
 
 The other consecutive result comparisons add no fixed-bug rows: LiteLLM 1.105.1 → 1.105.5 and any-llm
 1.38.0 → 1.40.2 have unchanged grades. The Vercel comparisons change only the cells listed above.
