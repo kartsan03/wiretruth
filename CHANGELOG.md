@@ -16,6 +16,40 @@ finding).
   a full 100-cell run of an older release, and the per-library API coverage moved to a link to `shims/README.md`.
 - README: the spantruth entry links the joint page on dropped streams, which shows wiretruth and spantruth results
   for the same responses (#82).
+- `docs/validation.md`: three more fixed bugs found by wiretruth, any-llm
+  [#1637](https://github.com/mozilla-ai/any-llm/issues/1637) and pydantic-ai
+  [#10382](https://github.com/pydantic/pydantic-ai/issues/10382) and
+  [#14120](https://github.com/pydantic/pydantic-ai/issues/14120), with their before and after results.
+
+### Results
+- any-llm 1.55.0: 92 PASS, 1 LOSSY, 6 WRONG and 1 UNSUPPORTED of 100 cells
+  ([results/any-llm/1.55.0.json](results/any-llm/1.55.0.json)). Grade changes from 1.53.1: `stream.missing-finish`
+  over `anthropic` LOSSY → PASS ([upstream](https://github.com/mozilla-ai/any-llm/issues/1637));
+  `stream.missing-finish` over `gemini` LOSSY → PASS
+  ([upstream](https://github.com/mozilla-ai/any-llm/issues/1637)); `stream.missing-finish` over `ollama` LOSSY →
+  PASS ([upstream](https://github.com/mozilla-ai/any-llm/issues/1637)); `stream.missing-finish` over `ollama-openai`
+  LOSSY → PASS ([upstream](https://github.com/mozilla-ai/any-llm/issues/1637)); `stream.missing-finish` over
+  `openai-chat` LOSSY → PASS ([upstream](https://github.com/mozilla-ai/any-llm/issues/1637)).
+- litellm 1.111.1: 90 PASS, 9 WRONG and 1 UNSUPPORTED of 100 cells
+  ([results/litellm/1.111.1.json](results/litellm/1.111.1.json)). No grade changes from 1.110.2.
+- openai-python 3.60.0: 47 PASS, 3 LOSSY and 50 UNSUPPORTED of 100 cells
+  ([results/openai-python/3.60.0.json](results/openai-python/3.60.0.json)). No grade changes from 3.57.0.
+- pydantic-ai 2.77.0: 77 PASS, 6 LOSSY, 2 WRONG and 15 UNSUPPORTED of 100 cells
+  ([results/pydantic-ai/2.77.0.json](results/pydantic-ai/2.77.0.json)). Grade changes from 2.71.0:
+  `stream.missing-finish` over `anthropic` WRONG → PASS
+  ([upstream](https://github.com/pydantic/pydantic-ai/issues/10382)); `stream.missing-finish` over `gemini` WRONG →
+  PASS ([upstream](https://github.com/pydantic/pydantic-ai/issues/10382)); `stream.missing-finish` over
+  `openai-responses` WRONG → PASS ([upstream](https://github.com/pydantic/pydantic-ai/issues/10382));
+  `truncation.tool-call-args` over `openai-chat` LOSSY → PASS
+  ([upstream](https://github.com/pydantic/pydantic-ai/issues/14120)); `truncation.tool-call-args` over
+  `openai-responses` LOSSY → PASS ([upstream](https://github.com/pydantic/pydantic-ai/issues/14120));
+  `truncation.tool-call-args-stream` over `anthropic` LOSSY → PASS
+  ([upstream](https://github.com/pydantic/pydantic-ai/issues/14120)); `truncation.tool-call-args-stream` over
+  `openai-chat` LOSSY → PASS ([upstream](https://github.com/pydantic/pydantic-ai/issues/14120));
+  `truncation.tool-call-args-stream` over `openai-responses` LOSSY → PASS
+  ([upstream](https://github.com/pydantic/pydantic-ai/issues/14120)).
+- vercel-ai 7.0.184: 84 PASS and 16 UNSUPPORTED of 100 cells
+  ([results/vercel-ai/7.0.184.json](results/vercel-ai/7.0.184.json)). No grade changes from 7.0.179.
 
 ## [0.5.0] - 2026-11-21
 
