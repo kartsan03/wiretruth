@@ -11,6 +11,15 @@ finding).
 
 ## [Unreleased]
 
+
+### Results
+- any-llm 1.55.1: 92 PASS, 1 LOSSY, 6 WRONG and 1 UNSUPPORTED of 100 cells
+  ([results/any-llm/1.55.1.json](results/any-llm/1.55.1.json)). No grade changes from 1.55.0.
+- tanstack-ai 1.10.1: 51 PASS, 1 LOSSY and 48 UNSUPPORTED of 100 cells
+  ([results/tanstack-ai/1.10.1.json](results/tanstack-ai/1.10.1.json)). No grade changes from 1.8.0.
+- vercel-ai 7.0.185: 84 PASS and 16 UNSUPPORTED of 100 cells
+  ([results/vercel-ai/7.0.185.json](results/vercel-ai/7.0.185.json)). No grade changes from 7.0.184.
+
 ## [0.6.0] - 2026-11-29
 
 ### Changed
