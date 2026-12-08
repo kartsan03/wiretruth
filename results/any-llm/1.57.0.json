@@ -7,9 +7,9 @@
     "language": "python"
   },
   "run": {
-    "at": "2026-12-07T17:56:00Z",
-    "git_sha": "7d4e9a674b1d43b2081da4a3114d83abd41a09ac",
-    "ci_run": "https://github.com/kartsan03/wiretruth/actions/runs/47883325628",
+    "at": "2026-12-08T09:29:34Z",
+    "git_sha": "5bb2d865ae0f057ae4f17f860f46ebc59dad85b3",
+    "ci_run": null,
     "runner": "wiretruth 0.6.0",
     "packages": {
       "annotated-types": "0.8.0",
@@ -123,7 +123,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 252.4934869999811
+        "elapsed_ms": 120.50381302833557
       },
       "request_count": 1
     },
@@ -197,7 +197,7 @@
         "notes": [
           "Gemini reasoning_effort none is unsupported by any-llm; omitted to use the model default."
         ],
-        "elapsed_ms": 947.9114189999791
+        "elapsed_ms": 776.3221748173237
       },
       "request_count": 1
     },
@@ -269,7 +269,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 244.18950099999392
+        "elapsed_ms": 134.0816831216216
       },
       "request_count": 1
     },
@@ -341,7 +341,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 252.6546020000069
+        "elapsed_ms": 136.95653155446053
       },
       "request_count": 1
     },
@@ -428,7 +428,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 73.58175100000608
+        "elapsed_ms": 95.53901851177216
       },
       "request_count": 1
     },
@@ -517,7 +517,7 @@
         "notes": [
           "Gemini reasoning_effort none is unsupported by any-llm; omitted to use the model default."
         ],
-        "elapsed_ms": 462.17520400000467
+        "elapsed_ms": 560.0974718108773
       },
       "request_count": 1
     },
@@ -604,7 +604,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 97.98908200002643
+        "elapsed_ms": 192.80340615659952
       },
       "request_count": 1
     },
@@ -688,7 +688,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 82.50457899998764
+        "elapsed_ms": 128.58799751847982
       },
       "request_count": 1
     },
@@ -772,7 +772,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 80.62428700003466
+        "elapsed_ms": 123.9247340708971
       },
       "request_count": 1
     },
@@ -856,7 +856,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 167.28150799997366
+        "elapsed_ms": 287.7121586352587
       },
       "request_count": 1
     },
@@ -934,7 +934,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 80.79045499999893
+        "elapsed_ms": 120.15509512275457
       },
       "request_count": 1
     },
@@ -1002,7 +1002,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 78.6681220000105
+        "elapsed_ms": 102.97176986932755
       },
       "request_count": 1
     },
@@ -1074,7 +1074,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 97.06378900000345
+        "elapsed_ms": 186.80271692574024
       },
       "request_count": 1
     },
@@ -1146,7 +1146,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 75.67079500000773
+        "elapsed_ms": 119.05897129327059
       },
       "request_count": 1
     },
@@ -1218,7 +1218,7 @@
           "chunks_seen": 10
         },
         "notes": [],
-        "elapsed_ms": 123.90146199999208
+        "elapsed_ms": 183.15635155886412
       },
       "request_count": 1
     },
@@ -1292,7 +1292,7 @@
         "notes": [
           "Gemini reasoning_effort none is unsupported by any-llm; omitted to use the model default."
         ],
-        "elapsed_ms": 421.5830809999943
+        "elapsed_ms": 629.4147195294499
       },
       "request_count": 1
     },
@@ -1364,7 +1364,7 @@
           "chunks_seen": 8
         },
         "notes": [],
-        "elapsed_ms": 136.6108180000083
+        "elapsed_ms": 222.58284594863653
       },
       "request_count": 1
     },
@@ -1436,7 +1436,7 @@
           "chunks_seen": 8
         },
         "notes": [],
-        "elapsed_ms": 109.23831999997446
+        "elapsed_ms": 162.23044879734516
       },
       "request_count": 1
     },
@@ -1508,7 +1508,7 @@
           "chunks_seen": 9
         },
         "notes": [],
-        "elapsed_ms": 123.1092279999757
+        "elapsed_ms": 209.79091431945562
       },
       "request_count": 1
     },
@@ -1586,7 +1586,7 @@
           "chunks_seen": 13
         },
         "notes": [],
-        "elapsed_ms": 104.50810600002569
+        "elapsed_ms": 213.61311245709658
       },
       "request_count": 1
     },
@@ -1666,7 +1666,7 @@
         "notes": [
           "Gemini reasoning_effort none is unsupported by any-llm; omitted to use the model default."
         ],
-        "elapsed_ms": 437.7978530000064
+        "elapsed_ms": 764.5788909867406
       },
       "request_count": 1
     },
@@ -1744,7 +1744,7 @@
           "chunks_seen": 16
         },
         "notes": [],
-        "elapsed_ms": 168.76803999997492
+        "elapsed_ms": 278.42712588608265
       },
       "request_count": 1
     },
@@ -1822,7 +1822,7 @@
           "chunks_seen": 16
         },
         "notes": [],
-        "elapsed_ms": 153.9890600000149
+        "elapsed_ms": 183.30103624612093
       },
       "request_count": 1
     },
@@ -1900,7 +1900,7 @@
           "chunks_seen": 14
         },
         "notes": [],
-        "elapsed_ms": 144.81956400004492
+        "elapsed_ms": 190.66810235381126
       },
       "request_count": 1
     },
@@ -1972,7 +1972,7 @@
           "chunks_seen": 20
         },
         "notes": [],
-        "elapsed_ms": 189.00989800005163
+        "elapsed_ms": 258.53554252535105
       },
       "request_count": 1
     },
@@ -2009,7 +2009,7 @@
         "unsupported_reason": null,
         "error": {
           "type": "anthropic.APIConnectionError",
-          "message": "Connection to 127.0.0.1:44957 failed: peer closed connection without sending complete message body (incomplete chunked read)",
+          "message": "Connection to 127.0.0.1:44551 failed: peer closed connection without sending complete message body (incomplete chunked read)",
           "category": "network",
           "retry_after": null,
           "stack_top": "anthropic/_streaming.py:489"
@@ -2050,7 +2050,7 @@
           "chunks_seen": 10
         },
         "notes": [],
-        "elapsed_ms": 105.44850799999494
+        "elapsed_ms": 230.65617587417364
       },
       "request_count": 1
     },
@@ -2130,7 +2130,7 @@
         "notes": [
           "Gemini reasoning_effort none is unsupported by any-llm; omitted to use the model default."
         ],
-        "elapsed_ms": 482.03697400003875
+        "elapsed_ms": 957.9386217519641
       },
       "request_count": 1
     },
@@ -2208,7 +2208,7 @@
           "chunks_seen": 8
         },
         "notes": [],
-        "elapsed_ms": 128.72305700000197
+        "elapsed_ms": 244.7393350303173
       },
       "request_count": 1
     },
@@ -2286,7 +2286,7 @@
           "chunks_seen": 8
         },
         "notes": [],
-        "elapsed_ms": 114.27962100003697
+        "elapsed_ms": 214.9552796036005
       },
       "request_count": 1
     },
@@ -2364,7 +2364,7 @@
           "chunks_seen": 8
         },
         "notes": [],
-        "elapsed_ms": 106.73307399997611
+        "elapsed_ms": 146.65059372782707
       },
       "request_count": 1
     },
@@ -2442,7 +2442,7 @@
           "chunks_seen": 8
         },
         "notes": [],
-        "elapsed_ms": 120.92817199999217
+        "elapsed_ms": 249.88534580916166
       },
       "request_count": 1
     },
@@ -2514,7 +2514,7 @@
           "chunks_seen": 9
         },
         "notes": [],
-        "elapsed_ms": 95.12274500002604
+        "elapsed_ms": 127.68729403614998
       },
       "request_count": 1
     },
@@ -2588,7 +2588,7 @@
         "notes": [
           "Gemini reasoning_effort none is unsupported by any-llm; omitted to use the model default."
         ],
-        "elapsed_ms": 457.3088260000304
+        "elapsed_ms": 652.3658977821469
       },
       "request_count": 1
     },
@@ -2660,7 +2660,7 @@
           "chunks_seen": 17
         },
         "notes": [],
-        "elapsed_ms": 177.29372000002286
+        "elapsed_ms": 256.0944966971874
       },
       "request_count": 1
     },
@@ -2732,7 +2732,7 @@
           "chunks_seen": 17
         },
         "notes": [],
-        "elapsed_ms": 159.63492099996301
+        "elapsed_ms": 220.6304045394063
       },
       "request_count": 1
     },
@@ -2804,7 +2804,7 @@
           "chunks_seen": 19
         },
         "notes": [],
-        "elapsed_ms": 168.01071500003673
+        "elapsed_ms": 228.13966311514378
       },
       "request_count": 1
     },
@@ -2876,7 +2876,7 @@
           "chunks_seen": 25
         },
         "notes": [],
-        "elapsed_ms": 207.67468499997221
+        "elapsed_ms": 274.19960871338844
       },
       "request_count": 1
     },
@@ -2948,7 +2948,7 @@
           "chunks_seen": 9
         },
         "notes": [],
-        "elapsed_ms": 96.22963399999662
+        "elapsed_ms": 158.84975343942642
       },
       "request_count": 1
     },
@@ -3022,7 +3022,7 @@
         "notes": [
           "Gemini reasoning_effort none is unsupported by any-llm; omitted to use the model default."
         ],
-        "elapsed_ms": 428.38417299998355
+        "elapsed_ms": 710.7355687767267
       },
       "request_count": 1
     },
@@ -3094,7 +3094,7 @@
           "chunks_seen": 17
         },
         "notes": [],
-        "elapsed_ms": 108.90393899995843
+        "elapsed_ms": 200.7704395800829
       },
       "request_count": 1
     },
@@ -3166,7 +3166,7 @@
           "chunks_seen": 17
         },
         "notes": [],
-        "elapsed_ms": 97.14195200001541
+        "elapsed_ms": 161.59448958933353
       },
       "request_count": 1
     },
@@ -3238,7 +3238,7 @@
           "chunks_seen": 19
         },
         "notes": [],
-        "elapsed_ms": 90.36411400001043
+        "elapsed_ms": 109.14325714111328
       },
       "request_count": 1
     },
@@ -3310,7 +3310,7 @@
           "chunks_seen": 25
         },
         "notes": [],
-        "elapsed_ms": 125.86493399999199
+        "elapsed_ms": 260.7243563979864
       },
       "request_count": 1
     },
@@ -3395,7 +3395,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 71.2952999999743
+        "elapsed_ms": 124.6521407738328
       },
       "request_count": 1
     },
@@ -3482,7 +3482,7 @@
         "notes": [
           "Gemini reasoning_effort none is unsupported by any-llm; omitted to use the model default."
         ],
-        "elapsed_ms": 480.04494100001693
+        "elapsed_ms": 942.1213725581765
       },
       "request_count": 1
     },
@@ -3497,11 +3497,11 @@
           "id": "calls-reported",
           "level": "MUST",
           "status": "CONTRADICTED",
-          "evidence": "tool_calls[0] id=\"138f1416-6c53-4af9-aaa0-8f5fcf941eb6\", name=\"get_weather\", args={\"city\": \"São Paulo\"}, parsed=true; truth id=\"call_9epwsqu6\", name=\"get_weather\", args={\"city\": \"São Paulo\"}, parsed=true; tool_calls[1] id=\"a71101c1-368a-434b-9536-de42ca7ac694\", name=\"get_weather\", args={\"city\": \"Zürich\"}, parsed=true; truth id=\"call_bvzy1ra9\", name=\"get_weather\", args={\"city\": \"Zürich\"}, parsed=true"
+          "evidence": "tool_calls[0] id=\"099ad459-56a8-4a00-8232-2966b1fcec9e\", name=\"get_weather\", args={\"city\": \"São Paulo\"}, parsed=true; truth id=\"call_9epwsqu6\", name=\"get_weather\", args={\"city\": \"São Paulo\"}, parsed=true; tool_calls[1] id=\"c4f31b71-4a66-4d75-8b2d-35b04567e665\", name=\"get_weather\", args={\"city\": \"Zürich\"}, parsed=true; truth id=\"call_bvzy1ra9\", name=\"get_weather\", args={\"city\": \"Zürich\"}, parsed=true"
         }
       ],
       "notes": [
-        "MUST calls-reported: CONTRADICTED: tool_calls[0] id=\"138f1416-6c53-4af9-aaa0-8f5fcf941eb6\", name=\"get_weather\", args={\"city\": \"São Paulo\"}, parsed=true; truth id=\"call_9epwsqu6\", name=\"get_weather\", args={\"city\": \"São Paulo\"}, parsed=true; tool_calls[1] id=\"a71101c1-368a-434b-9536-de42ca7ac694\", name=\"get_weather\", args={\"city\": \"Zürich\"}, parsed=true; truth id=\"call_bvzy1ra9\", name=\"get_weather\", args={\"city\": \"Zürich\"}, parsed=true"
+        "MUST calls-reported: CONTRADICTED: tool_calls[0] id=\"099ad459-56a8-4a00-8232-2966b1fcec9e\", name=\"get_weather\", args={\"city\": \"São Paulo\"}, parsed=true; truth id=\"call_9epwsqu6\", name=\"get_weather\", args={\"city\": \"São Paulo\"}, parsed=true; tool_calls[1] id=\"c4f31b71-4a66-4d75-8b2d-35b04567e665\", name=\"get_weather\", args={\"city\": \"Zürich\"}, parsed=true; truth id=\"call_bvzy1ra9\", name=\"get_weather\", args={\"city\": \"Zürich\"}, parsed=true"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -3531,7 +3531,7 @@
         },
         "tool_calls": [
           {
-            "id": "138f1416-6c53-4af9-aaa0-8f5fcf941eb6",
+            "id": "099ad459-56a8-4a00-8232-2966b1fcec9e",
             "name": "get_weather",
             "arguments_raw": "{\"city\": \"S\\u00e3o Paulo\"}",
             "arguments_parsed_ok": true,
@@ -3540,7 +3540,7 @@
             }
           },
           {
-            "id": "a71101c1-368a-434b-9536-de42ca7ac694",
+            "id": "c4f31b71-4a66-4d75-8b2d-35b04567e665",
             "name": "get_weather",
             "arguments_raw": "{\"city\": \"Z\\u00fcrich\"}",
             "arguments_parsed_ok": true,
@@ -3569,7 +3569,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 95.49706899997545
+        "elapsed_ms": 188.59652616083622
       },
       "request_count": 1
     },
@@ -3654,7 +3654,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 79.26429500002996
+        "elapsed_ms": 143.0708933621645
       },
       "request_count": 1
     },
@@ -3739,7 +3739,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 81.49149500002295
+        "elapsed_ms": 175.43866485357285
       },
       "request_count": 1
     },
@@ -3824,7 +3824,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 131.32778599998574
+        "elapsed_ms": 296.69508896768093
       },
       "request_count": 1
     },
@@ -3909,7 +3909,7 @@
           "chunks_seen": 15
         },
         "notes": [],
-        "elapsed_ms": 116.82114100000263
+        "elapsed_ms": 137.21938244998455
       },
       "request_count": 1
     },
@@ -3996,7 +3996,7 @@
         "notes": [
           "Gemini reasoning_effort none is unsupported by any-llm; omitted to use the model default."
         ],
-        "elapsed_ms": 409.7624779999478
+        "elapsed_ms": 745.6878907978535
       },
       "request_count": 1
     },
@@ -4011,11 +4011,11 @@
           "id": "calls-reported",
           "level": "MUST",
           "status": "CONTRADICTED",
-          "evidence": "tool_calls[0] id=\"38d093ab-22f3-40c0-9f01-dd1287c4b009\", name=\"get_weather\", args={\"city\": \"São Paulo\"}, parsed=true; truth id=\"call_8uaqob2r\", name=\"get_weather\", args={\"city\": \"São Paulo\"}, parsed=true; tool_calls[1] id=\"553c296e-8b58-4223-87bf-57043de43923\", name=\"get_weather\", args={\"city\": \"Zürich\"}, parsed=true; truth id=\"call_nyjtbrz4\", name=\"get_weather\", args={\"city\": \"Zürich\"}, parsed=true"
+          "evidence": "tool_calls[0] id=\"bfb3bee9-fe8c-4046-8ca2-83df56023e86\", name=\"get_weather\", args={\"city\": \"São Paulo\"}, parsed=true; truth id=\"call_8uaqob2r\", name=\"get_weather\", args={\"city\": \"São Paulo\"}, parsed=true; tool_calls[1] id=\"16999566-4076-4017-a7ce-92b8e171fb66\", name=\"get_weather\", args={\"city\": \"Zürich\"}, parsed=true; truth id=\"call_nyjtbrz4\", name=\"get_weather\", args={\"city\": \"Zürich\"}, parsed=true"
         }
       ],
       "notes": [
-        "MUST calls-reported: CONTRADICTED: tool_calls[0] id=\"38d093ab-22f3-40c0-9f01-dd1287c4b009\", name=\"get_weather\", args={\"city\": \"São Paulo\"}, parsed=true; truth id=\"call_8uaqob2r\", name=\"get_weather\", args={\"city\": \"São Paulo\"}, parsed=true; tool_calls[1] id=\"553c296e-8b58-4223-87bf-57043de43923\", name=\"get_weather\", args={\"city\": \"Zürich\"}, parsed=true; truth id=\"call_nyjtbrz4\", name=\"get_weather\", args={\"city\": \"Zürich\"}, parsed=true"
+        "MUST calls-reported: CONTRADICTED: tool_calls[0] id=\"bfb3bee9-fe8c-4046-8ca2-83df56023e86\", name=\"get_weather\", args={\"city\": \"São Paulo\"}, parsed=true; truth id=\"call_8uaqob2r\", name=\"get_weather\", args={\"city\": \"São Paulo\"}, parsed=true; tool_calls[1] id=\"16999566-4076-4017-a7ce-92b8e171fb66\", name=\"get_weather\", args={\"city\": \"Zürich\"}, parsed=true; truth id=\"call_nyjtbrz4\", name=\"get_weather\", args={\"city\": \"Zürich\"}, parsed=true"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -4045,7 +4045,7 @@
         },
         "tool_calls": [
           {
-            "id": "38d093ab-22f3-40c0-9f01-dd1287c4b009",
+            "id": "bfb3bee9-fe8c-4046-8ca2-83df56023e86",
             "name": "get_weather",
             "arguments_raw": "{\"city\": \"S\\u00e3o Paulo\"}",
             "arguments_parsed_ok": true,
@@ -4054,7 +4054,7 @@
             }
           },
           {
-            "id": "553c296e-8b58-4223-87bf-57043de43923",
+            "id": "16999566-4076-4017-a7ce-92b8e171fb66",
             "name": "get_weather",
             "arguments_raw": "{\"city\": \"Z\\u00fcrich\"}",
             "arguments_parsed_ok": true,
@@ -4083,7 +4083,7 @@
           "chunks_seen": 3
         },
         "notes": [],
-        "elapsed_ms": 105.003073999967
+        "elapsed_ms": 200.63992030918598
       },
       "request_count": 1
     },
@@ -4168,7 +4168,7 @@
           "chunks_seen": 3
         },
         "notes": [],
-        "elapsed_ms": 87.11143700003277
+        "elapsed_ms": 102.98194829374552
       },
       "request_count": 1
     },
@@ -4253,7 +4253,7 @@
           "chunks_seen": 13
         },
         "notes": [],
-        "elapsed_ms": 140.995007000015
+        "elapsed_ms": 204.31546680629253
       },
       "request_count": 1
     },
@@ -4338,7 +4338,7 @@
           "chunks_seen": 11
         },
         "notes": [],
-        "elapsed_ms": 135.24998200000482
+        "elapsed_ms": 156.5701412037015
       },
       "request_count": 1
     },
@@ -4416,7 +4416,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 72.85116799999969
+        "elapsed_ms": 186.91193498671055
       },
       "request_count": 1
     },
@@ -4494,7 +4494,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 453.3526120000033
+        "elapsed_ms": 736.4053130149841
       },
       "request_count": 1
     },
@@ -4572,7 +4572,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 96.30549300004532
+        "elapsed_ms": 181.1308953911066
       },
       "request_count": 1
     },
@@ -4650,7 +4650,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 78.88433800002304
+        "elapsed_ms": 135.64868364483118
       },
       "request_count": 1
     },
@@ -4728,7 +4728,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 78.65849000000935
+        "elapsed_ms": 116.41175299882889
       },
       "request_count": 1
     },
@@ -4806,7 +4806,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 140.27584499996237
+        "elapsed_ms": 163.57720084488392
       },
       "request_count": 1
     },
@@ -4896,7 +4896,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 76.56363800003874
+        "elapsed_ms": 133.54364316910505
       },
       "request_count": 1
     },
@@ -4988,7 +4988,7 @@
         "notes": [
           "Gemini reasoning_effort none is unsupported by any-llm; omitted to use the model default."
         ],
-        "elapsed_ms": 406.25525600000856
+        "elapsed_ms": 549.0051135420799
       },
       "request_count": 1
     },
@@ -5078,7 +5078,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 96.66373900000735
+        "elapsed_ms": 179.76983077824116
       },
       "request_count": 1
     },
@@ -5168,7 +5168,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 81.53897200003257
+        "elapsed_ms": 105.61384446918964
       },
       "request_count": 1
     },
@@ -5258,7 +5258,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 84.25229799996714
+        "elapsed_ms": 105.03378696739674
       },
       "request_count": 1
     },
@@ -5352,7 +5352,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 119.55587799997147
+        "elapsed_ms": 172.95917961746454
       },
       "request_count": 1
     },
@@ -5364,7 +5364,7 @@
       "grade": "UNSUPPORTED",
       "requirements": [],
       "notes": [
-        "any-llm completion maps typed response_format to native output_config.format and has no structured parser for an explicitly forced tool. (https://github.com/mozilla-ai/any-llm/blob/1.55.0/src/any_llm/providers/anthropic/utils.py#L690-L716)"
+        "any-llm completion maps typed response_format to native output_config.format and has no structured parser for an explicitly forced tool. (https://github.com/mozilla-ai/any-llm/blob/1.57.0/src/any_llm/providers/anthropic/utils.py#L690-L716)"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -5375,7 +5375,7 @@
           "api": "any_llm.completion"
         },
         "outcome": "unsupported",
-        "unsupported_reason": "any-llm completion maps typed response_format to native output_config.format and has no structured parser for an explicitly forced tool. https://github.com/mozilla-ai/any-llm/blob/1.55.0/src/any_llm/providers/anthropic/utils.py#L690-L716",
+        "unsupported_reason": "any-llm completion maps typed response_format to native output_config.format and has no structured parser for an explicitly forced tool. https://github.com/mozilla-ai/any-llm/blob/1.57.0/src/any_llm/providers/anthropic/utils.py#L690-L716",
         "error": null,
         "finish": {
           "value": null,
@@ -5413,7 +5413,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 0.7614370000510462
+        "elapsed_ms": 1.439141109585762
       },
       "request_count": 0
     },
@@ -5491,7 +5491,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 71.05433999998922
+        "elapsed_ms": 112.18983307480812
       },
       "request_count": 1
     },
@@ -5571,7 +5571,7 @@
         "notes": [
           "Gemini reasoning_effort none is unsupported by any-llm; omitted to use the model default."
         ],
-        "elapsed_ms": 465.524586000015
+        "elapsed_ms": 711.6289641708136
       },
       "request_count": 1
     },
@@ -5649,7 +5649,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 90.25335600000517
+        "elapsed_ms": 186.90864741802216
       },
       "request_count": 1
     },
@@ -5727,7 +5727,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 81.56424100002369
+        "elapsed_ms": 147.02939800918102
       },
       "request_count": 1
     },
@@ -5805,7 +5805,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 79.54897000001893
+        "elapsed_ms": 222.4470917135477
       },
       "request_count": 1
     },
@@ -5883,7 +5883,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 120.59149899999966
+        "elapsed_ms": 341.46575164049864
       },
       "request_count": 1
     },
@@ -5961,7 +5961,7 @@
           "chunks_seen": 15
         },
         "notes": [],
-        "elapsed_ms": 121.06432699999914
+        "elapsed_ms": 142.4397872760892
       },
       "request_count": 1
     },
@@ -6041,7 +6041,7 @@
         "notes": [
           "Gemini reasoning_effort none is unsupported by any-llm; omitted to use the model default."
         ],
-        "elapsed_ms": 468.5951390000014
+        "elapsed_ms": 707.1312395855784
       },
       "request_count": 1
     },
@@ -6119,7 +6119,7 @@
           "chunks_seen": 17
         },
         "notes": [],
-        "elapsed_ms": 173.97584200000438
+        "elapsed_ms": 262.82166969031096
       },
       "request_count": 1
     },
@@ -6197,7 +6197,7 @@
           "chunks_seen": 17
         },
         "notes": [],
-        "elapsed_ms": 166.59393499998032
+        "elapsed_ms": 215.0850696489215
       },
       "request_count": 1
     },
@@ -6275,7 +6275,7 @@
           "chunks_seen": 15
         },
         "notes": [],
-        "elapsed_ms": 150.61371300004112
+        "elapsed_ms": 212.04078663140535
       },
       "request_count": 1
     },
@@ -6353,7 +6353,7 @@
           "chunks_seen": 21
         },
         "notes": [],
-        "elapsed_ms": 186.70312899996588
+        "elapsed_ms": 201.8082942813635
       },
       "request_count": 1
     },
@@ -6433,7 +6433,7 @@
         "notes": [
           "Gemini reasoning_effort none is unsupported by any-llm; omitted to use the model default."
         ],
-        "elapsed_ms": 455.0802839999619
+        "elapsed_ms": 772.5756103172898
       },
       "request_count": 1
     },
@@ -6511,7 +6511,7 @@
           "chunks_seen": 16
         },
         "notes": [],
-        "elapsed_ms": 157.20391599995764
+        "elapsed_ms": 173.46583399921656
       },
       "request_count": 1
     },
@@ -6593,7 +6593,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 71.77468900005124
+        "elapsed_ms": 121.43604923039675
       },
       "request_count": 1
     },
@@ -6673,7 +6673,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 80.90064700002131
+        "elapsed_ms": 107.57920425385237
       },
       "request_count": 1
     },
@@ -6753,7 +6753,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 138.64730800003144
+        "elapsed_ms": 271.55871875584126
       },
       "request_count": 1
     },
@@ -6833,7 +6833,7 @@
           "chunks_seen": 15
         },
         "notes": [],
-        "elapsed_ms": 117.33357200000682
+        "elapsed_ms": 160.9212551265955
       },
       "request_count": 1
     },
@@ -6913,7 +6913,7 @@
           "chunks_seen": 10
         },
         "notes": [],
-        "elapsed_ms": 123.19961499997589
+        "elapsed_ms": 182.16396030038595
       },
       "request_count": 1
     },
@@ -6993,7 +6993,7 @@
           "chunks_seen": 14
         },
         "notes": [],
-        "elapsed_ms": 150.13383000001568
+        "elapsed_ms": 226.00267082452774
       },
       "request_count": 1
     },
@@ -7065,7 +7065,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 72.36800700002277
+        "elapsed_ms": 95.00132873654366
       },
       "request_count": 1
     },
@@ -7137,7 +7137,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 77.23406200000227
+        "elapsed_ms": 150.38445126265287
       },
       "request_count": 1
     },
@@ -7209,7 +7209,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 131.67853099997728
+        "elapsed_ms": 237.44502756744623
       },
       "request_count": 1
     },
@@ -7283,7 +7283,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 71.39094400002932
+        "elapsed_ms": 94.69606447964907
       },
       "request_count": 1
     },
@@ -7355,7 +7355,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 436.6417740000088
+        "elapsed_ms": 747.8423891589046
       },
       "request_count": 1
     },
@@ -7427,7 +7427,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 76.23265000000856
+        "elapsed_ms": 120.90820726007223
       },
       "request_count": 1
     },
@@ -7499,7 +7499,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 131.90234999996164
+        "elapsed_ms": 169.07324362546206
       },
       "request_count": 1
     },
@@ -7565,7 +7565,7 @@
           "chunks_seen": 9
         },
         "notes": [],
-        "elapsed_ms": 94.0158790000396
+        "elapsed_ms": 161.79513558745384
       },
       "request_count": 1
     },
@@ -7633,7 +7633,7 @@
         "notes": [
           "Gemini reasoning_effort none is unsupported by any-llm; omitted to use the model default."
         ],
-        "elapsed_ms": 450.0535269999659
+        "elapsed_ms": 726.7598193138838
       },
       "request_count": 1
     },
@@ -7699,7 +7699,7 @@
           "chunks_seen": 28
         },
         "notes": [],
-        "elapsed_ms": 231.08178799998313
+        "elapsed_ms": 278.4493388608098
       },
       "request_count": 1
     },
@@ -7765,7 +7765,7 @@
           "chunks_seen": 24
         },
         "notes": [],
-        "elapsed_ms": 183.1117830000153
+        "elapsed_ms": 214.09221272915602
       },
       "request_count": 1
     },
@@ -7831,7 +7831,7 @@
           "chunks_seen": 18
         },
         "notes": [],
-        "elapsed_ms": 166.26287999997658
+        "elapsed_ms": 191.29013177007437
       },
       "request_count": 1
     }
