@@ -13,7 +13,7 @@ be later than the first release containing the fix.
 | Vercel AI SDK [#23449](https://github.com/vercel/ai/issues/23449): incomplete stream reported as finished; fixed by [#23814](https://github.com/vercel/ai/pull/23814) | wiretruth | `stream.missing-finish`: `openai-chat`, `openai-responses`, `anthropic`, `gemini` | `ai` 7.0.146 → WRONG | `ai` 7.0.153 → PASS | [before](../results/vercel-ai/7.0.146.json), [after](../results/vercel-ai/7.0.153.json) |
 | TanStack AI [#1853](https://github.com/TanStack/ai/issues/1853): truncated tool call loses the length finish and triggers retries; fixed by [#1874](https://github.com/TanStack/ai/pull/1874) | wiretruth | `truncation.tool-call-args-stream`: `openai-chat` | 0.71.0 → WRONG | 1.0.0 → PASS | [before](../results/tanstack-ai/0.71.0.json), [after](../results/tanstack-ai/1.0.0.json) |
 | TanStack AI [#1852](https://github.com/TanStack/ai/issues/1852): native Ollama stream cut by the token limit finishes as `stop`; fixed by [#2077](https://github.com/TanStack/ai/pull/2077) in `@tanstack/ai-ollama` 1.1.1 | wiretruth | `truncation.text-stream`: `ollama` | 1.0.0 → WRONG | 1.4.0 → PASS | [before](../results/tanstack-ai/1.0.0.json), [after](../results/tanstack-ai/1.4.0.json) |
-| LiteLLM [#46542](https://github.com/BerriAI/litellm/issues/46542): a stream that ends without a finish reason is reported as `stop`; fixed by [#47665](https://github.com/BerriAI/litellm/pull/47665), which doesn't link the issue (the link is inferred from the changed behaviour; the issue stays open for `gemini`) | wiretruth | `stream.missing-finish`: `anthropic`, `ollama`, `ollama-openai`, `openai-chat` | 1.105.5 → WRONG | 1.109.0 → PASS | [before](../results/litellm/1.105.5.json), [after](../results/litellm/1.109.0.json) |
+| LiteLLM [#46542](https://github.com/BerriAI/litellm/issues/46542): a stream that ends without a finish reason is reported as `stop`; fixed by [#47665](https://github.com/BerriAI/litellm/pull/47665) in 1.109.0 and, for `gemini`, by [#53187](https://github.com/BerriAI/litellm/pull/53187) in 1.112.0. Neither PR links the issue; the maintainer named both when closing it | wiretruth | `stream.missing-finish`: `anthropic`, `gemini`, `ollama`, `ollama-openai`, `openai-chat` | 1.105.5 → WRONG | 1.109.0 → PASS (`gemini`: 1.112.2 → PASS) | [before](../results/litellm/1.105.5.json), [after](../results/litellm/1.109.0.json), [`gemini` after](../results/litellm/1.112.2.json) |
 | TanStack AI [#2130](https://github.com/TanStack/ai/issues/2130): Gemini stream without a finish reason has no terminal event; fixed by [#2124](https://github.com/TanStack/ai/pull/2124) in `@tanstack/ai-gemini` 1.2.3, which doesn't link the issue | wiretruth | `stream.missing-finish`: `gemini` | 1.4.0 → LOSSY | 1.8.0 → PASS | [before](../results/tanstack-ai/1.4.0.json), [after](../results/tanstack-ai/1.8.0.json) |
 | pydantic-ai [#7816](https://github.com/pydantic/pydantic-ai/issues/7816): unfamiliar finish values rejected; fixed by [#11119](https://github.com/pydantic/pydantic-ai/pull/11119) | reported by others, confirmed by wiretruth | `finish.unknown-value`: `openai-chat`, `ollama-openai` | 2.56.0 → WRONG | 2.61.0 → LOSSY | [before](../results/pydantic-ai/2.56.0.json), [after](../results/pydantic-ai/2.61.0.json) |
 | pydantic-ai [#12399](https://github.com/pydantic/pydantic-ai/issues/12399): truncated structured output fails after retries with a generic error; fixed by [#12407](https://github.com/pydantic/pydantic-ai/pull/12407) | reported by others, confirmed by wiretruth | `truncation.structured-output`: `anthropic`, `gemini`, `ollama-openai`, `openai-chat`, `openai-responses` | 2.61.0 → LOSSY | 2.68.0 → PASS | [before](../results/pydantic-ai/2.61.0.json), [after](../results/pydantic-ai/2.68.0.json) |
@@ -55,16 +55,18 @@ Replaying fixtures recorded on today's models is fine: the wire shape is what ma
   (`gemini-3.5-flash-lite`, derived).
 - **LiteLLM #46542:** [stream.missing-finish](../suite/fixtures/openai-chat/stream.missing-finish.json) over
   `openai-chat` (`gpt-6-luna`, derived), [anthropic](../suite/fixtures/anthropic/stream.missing-finish.json)
-  (`claude-sonnet-5-5`, derived from documented), and [ollama](../suite/fixtures/ollama/stream.missing-finish.json)
-  and [ollama-openai](../suite/fixtures/ollama-openai/stream.missing-finish.json) (both `qwen3.5:0.8b`, derived).
-  The `gemini` cell stays WRONG in 1.109.0.
+  (`claude-sonnet-5-5`, derived from documented), [gemini](../suite/fixtures/gemini/stream.missing-finish.json)
+  (`gemini-3.5-flash-lite`, derived), and [ollama](../suite/fixtures/ollama/stream.missing-finish.json) and
+  [ollama-openai](../suite/fixtures/ollama-openai/stream.missing-finish.json) (both `qwen3.5:0.8b`, derived). The
+  `gemini` cell stayed WRONG through 1.111.1. The weekly run went from 1.111.1 to 1.112.2, so 1.112.0 itself was not
+  tested.
 - **pydantic-ai #12399:** [truncation.structured-output](../suite/fixtures/openai-chat/truncation.structured-output.json)
   over `openai-chat` (`gpt-6-luna`, recorded 2026-11-10),
   [openai-responses](../suite/fixtures/openai-responses/truncation.structured-output.json) (`gpt-6-luna`, recorded
   2026-10-11), [ollama-openai](../suite/fixtures/ollama-openai/truncation.structured-output.json) (`qwen3.5:0.8b`,
   recorded 2026-10-12), [gemini](../suite/fixtures/gemini/truncation.structured-output.json)
   (`gemini-3.5-flash-lite`, recorded 2026-10-13) and [anthropic](../suite/fixtures/anthropic/truncation.structured-output.json)
-  (`claude-sonnet-5-5`, documented). The forced-tool cell stays LOSSY in 2.77.0; the tool-call truncation cells
+  (`claude-sonnet-5-5`, documented). The forced-tool cell stays LOSSY in 2.79.0; the tool-call truncation cells
   are the #14120 row.
 - **pydantic-ai on Ollama #7125:** `ollama-openai`
   [request.max-tokens-ollama-openai](../suite/fixtures/ollama-openai/request.max-tokens-ollama-openai.json)
