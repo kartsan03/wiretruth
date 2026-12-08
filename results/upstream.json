@@ -19,7 +19,7 @@
     "status": "reported",
     "fixed_in": null,
     "opened": "2026-05-18",
-    "notes": "Existing upstream issue, not opened by wiretruth. Ollama sends an id on each tool call, but the ollama Python client (0.6.3, latest) has no field for it, so any-llm's native provider generates UUIDs instead (providers/ollama/utils.py)."
+    "notes": "Existing upstream issue, not opened by wiretruth. Ollama sends an id on each tool call, but the ollama Python client (0.6.5, latest) has no field for it, so any-llm's native provider generates UUIDs instead (providers/ollama/utils.py)."
   },
   {
     "library": "any-llm",
@@ -173,7 +173,7 @@
     "status": "released",
     "fixed_in": "1.109.0",
     "opened": "2026-10-14",
-    "notes": "A stream that ends cleanly without any finish reason is reported with finish_reason stop. CustomStreamWrapper.finish_reason_handler falls back to stop when no finish reason was received (https://github.com/BerriAI/litellm/blob/v1.105.1/litellm/litellm_core_utils/streaming_handler.py#L1715-L1727). The Responses path keeps the missing finish and passes. Fixed by #47665, which doesn't link the issue: from 1.109.0 such a stream raises MidStreamFallbackError (\"Stream ended before a finish_reason was received\"). Gemini is still affected (next entry)."
+    "notes": "A stream that ends cleanly without any finish reason is reported with finish_reason stop. CustomStreamWrapper.finish_reason_handler falls back to stop when no finish reason was received (https://github.com/BerriAI/litellm/blob/v1.105.1/litellm/litellm_core_utils/streaming_handler.py#L1715-L1727). The Responses path keeps the missing finish and passes. Fixed by #47665, which doesn't link the issue: from 1.109.0 such a stream raises MidStreamFallbackError (\"Stream ended before a finish_reason was received\"). Gemini was fixed later, by #53187 (next entry)."
   },
   {
     "library": "litellm",
@@ -181,10 +181,10 @@
     "providers": ["gemini"],
     "issue": "https://github.com/BerriAI/litellm/issues/46542",
     "pr": "https://github.com/BerriAI/litellm/pull/53187",
-    "status": "fix-merged",
-    "fixed_in": null,
+    "status": "released",
+    "fixed_in": "1.112.0",
     "opened": "2026-10-14",
-    "notes": "Still reported as stop in 1.109.0. The Gemini stream parser gives every chunk without finishReason finish_reason stop (_check_finish_reason falls back to stop: https://github.com/BerriAI/litellm/blob/v1.109.0/litellm/llms/vertex_ai/gemini/vertex_and_google_ai_studio_gemini.py#L2477-L2490), so the wrapper sees a finish reason on every chunk and the end-of-stream check from #47665 never runs. https://github.com/BerriAI/litellm/pull/53187 (merged on main 2026-11-21, doesn't link the issue) fails a Gemini stream cut before its finish reason; it is not in 1.110.2 or 1.111.1 (both tested, still stop)."
+    "notes": "Still reported as stop in 1.109.0. The Gemini stream parser gives every chunk without finishReason finish_reason stop (_check_finish_reason falls back to stop: https://github.com/BerriAI/litellm/blob/v1.109.0/litellm/llms/vertex_ai/gemini/vertex_and_google_ai_studio_gemini.py#L2477-L2490), so the wrapper sees a finish reason on every chunk and the end-of-stream check from #47665 never runs. Still stop in 1.110.2 and 1.111.1. Fixed by https://github.com/BerriAI/litellm/pull/53187 (merged 2026-11-21, first in 1.112.0; it doesn't link the issue, but the maintainer who closed the issue as completed on 2026-11-21 named it with #47665): such a stream now raises MidStreamFallbackError (\"Stream ended before a finish_reason was received\"). PASS in the 1.112.2 results (the weekly run went from 1.111.1 to 1.112.2, so 1.112.0 and 1.112.1 were not tested)."
   },
   {
     "library": "litellm",

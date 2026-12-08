@@ -33,11 +33,11 @@ the same bytes:
 
 | Library | What the caller gets | Grade |
 |---|---|---|
-| [LiteLLM](https://github.com/kartsan03/wiretruth/blob/main/results/litellm/1.111.1.json) | Returns the response with `incomplete_details.reason: "max_output_tokens"`, the cut-off JSON as text and the token usage, and parses none of it. | ✓ PASS |
-| [pydantic-ai](https://github.com/kartsan03/wiretruth/blob/main/results/pydantic-ai/2.77.0.json) | Raises `OutputTokenLimitExceeded`, which names the token limit. The cut-off text and the usage are only in the messages that `capture_run_messages()` keeps. | ✓ PASS |
-| [Vercel AI SDK](https://github.com/kartsan03/wiretruth/blob/main/results/vercel-ai/7.0.184.json) | Raises `NoObjectGeneratedError` with `finishReason: "length"` and the token usage. | ✓ PASS |
-| [any-llm](https://github.com/kartsan03/wiretruth/blob/main/results/any-llm/1.55.0.json) | Raises pydantic's `ValidationError` ("Invalid JSON: EOF while parsing a string"), with no finish reason and no usage. | ~ LOSSY |
-| [OpenAI Python SDK](https://github.com/kartsan03/wiretruth/blob/main/results/openai-python/3.60.0.json) | `responses.parse()` raises pydantic's `ValidationError` ("Invalid JSON: EOF while parsing a string"), with no finish reason and no usage. | ~ LOSSY |
+| [LiteLLM](https://github.com/kartsan03/wiretruth/blob/main/results/litellm/1.112.2.json) | Returns the response with `incomplete_details.reason: "max_output_tokens"`, the cut-off JSON as text and the token usage, and parses none of it. | ✓ PASS |
+| [pydantic-ai](https://github.com/kartsan03/wiretruth/blob/main/results/pydantic-ai/2.79.0.json) | Raises `OutputTokenLimitExceeded`, which names the token limit. The cut-off text and the usage are only in the messages that `capture_run_messages()` keeps. | ✓ PASS |
+| [Vercel AI SDK](https://github.com/kartsan03/wiretruth/blob/main/results/vercel-ai/7.1.1.json) | Raises `NoObjectGeneratedError` with `finishReason: "length"` and the token usage. | ✓ PASS |
+| [any-llm](https://github.com/kartsan03/wiretruth/blob/main/results/any-llm/1.57.0.json) | Raises pydantic's `ValidationError` ("Invalid JSON: EOF while parsing a string"), with no finish reason and no usage. | ~ LOSSY |
+| [OpenAI Python SDK](https://github.com/kartsan03/wiretruth/blob/main/results/openai-python/3.65.0.json) | `responses.parse()` raises pydantic's `ValidationError` ("Invalid JSON: EOF while parsing a string"), with no finish reason and no usage. | ~ LOSSY |
 
 The last two rows are one known bug: any-llm calls the OpenAI SDK's `responses.parse()`, which parses the text
 without checking the response status ([openai/openai-python#2486](https://github.com/openai/openai-python/issues/2486),
@@ -96,7 +96,7 @@ uv run wiretruth run --lib any-llm --provider openai-responses
 ```
 
 This prints any-llm's `openai-responses` cells (full results in
-[`results/any-llm/1.55.0.json`](https://github.com/kartsan03/wiretruth/blob/main/results/any-llm/1.55.0.json)):
+[`results/any-llm/1.57.0.json`](https://github.com/kartsan03/wiretruth/blob/main/results/any-llm/1.57.0.json)):
 
 ```text
 scenario                          openai-responses
@@ -122,8 +122,8 @@ truncation.structured-output openai-responses
   SHOULD text-reported: NOT_OBSERVABLE: text.value=null (absent); truth.text="{\"islands\":[{\"name\":\"Κρήτη\",\"sea\":\"Κρητικό Πέ"
   SHOULD usage-reported: NOT_OBSERVABLE: usage.input=null (absent); truth.usage.input=68; usage.output=null (absent); truth.usage.output=24
 
-any-llm 1.55.0: 16 cells, 15 PASS, 1 LOSSY
-stderr: .wiretruth/runs/20261129T092017.362516Z
+any-llm 1.57.0: 16 cells, 15 PASS, 1 LOSSY
+stderr: .wiretruth/runs/20261208T092231.556141Z
 ```
 
 That LOSSY row is the same cell shown in the Why table above.
