@@ -227,7 +227,7 @@ def pr_body(
             "## Not updated by this job",
             "",
             "Version numbers in manifest notes and version-anchored documentation links, "
-            "`results/upstream.json` statuses, `docs/validation.md` and `docs/img/matrix.png`.",
+            "`results/upstream.json` statuses and `docs/validation.md`.",
             "",
         ]
     )

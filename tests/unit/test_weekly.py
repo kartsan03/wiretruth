@@ -268,10 +268,10 @@ def test_pr_body_lists_pins_skip_drift_blocked_and_actions_run(update):
         "[Actions run](https://example.com/actions/runs/1)",
         "version-anchored documentation links",
         "`docs/validation.md`",
-        "`docs/img/matrix.png`",
         "`results/upstream.json` statuses",
     ):
         assert expected in body
+    assert "matrix.png" not in body
     assert "Closes" not in body
 
 

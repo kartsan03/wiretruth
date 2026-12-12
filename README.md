@@ -1,24 +1,18 @@
 # wiretruth
 
-wiretruth replays real LLM provider responses through LLM SDKs and checks whether each SDK reports what actually
-happened.
+**Your model ran out of tokens. Did your SDK tell you?**
 
-**Does your LLM SDK tell you the truth?**
+Some SDKs preserve the reason a JSON response stopped halfway through. Others surface a parsing error
+that leaves you guessing whether to raise the token limit. wiretruth replays the same provider response
+through different SDKs so you can compare what reaches your application.
+
+[Explore the results](https://kartsan03.github.io/wiretruth/) ·
+[Compare truncated responses](https://kartsan03.github.io/wiretruth/scenarios/truncation.structured-output.html) ·
+[Reproduce a cell](#reproduce-a-cell-without-wiretruth)
 
 [![CI](https://github.com/kartsan03/wiretruth/actions/workflows/ci.yml/badge.svg)](https://github.com/kartsan03/wiretruth/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/wiretruth?label=PyPI)](https://pypi.org/project/wiretruth/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/kartsan03/wiretruth/blob/main/LICENSE)
-
-[![Pass counts per library on the wiretruth results site](https://raw.githubusercontent.com/kartsan03/wiretruth/main/docs/img/matrix.png)](https://kartsan03.github.io/wiretruth/)
-
-wiretruth tests any-llm, LiteLLM, pydantic-ai, the Vercel AI SDK, TanStack AI and the OpenAI Python SDK across six
-APIs: OpenAI Chat Completions and Responses, Ollama's native and OpenAI-compatible endpoints, Gemini GenerateContent
-and Anthropic Messages. That is 24 scenarios and 100 cells per library, shown in the
-[results matrix](https://kartsan03.github.io/wiretruth/) (rebuilt from
-[`results/`](https://github.com/kartsan03/wiretruth/tree/main/results) on every push to `main`). Some libraries don't
-speak every API, so those cells are UNSUPPORTED;
-[shims/README.md](https://github.com/kartsan03/wiretruth/blob/main/shims/README.md) lists each shim's coverage.
-Anthropic responses are transcribed from Anthropic's documentation, not recorded (see Fixture provenance below).
 
 ## Why
 
@@ -47,6 +41,26 @@ The table is a snapshot: each library name links to the results file its row com
 [scenario page](https://kartsan03.github.io/wiretruth/scenarios/truncation.structured-output.html) shows the current
 grades. TanStack AI isn't listed: its structured output streams on this API, so this non-streamed fixture is
 UNSUPPORTED there.
+
+## Reading the matrix
+
+wiretruth tests any-llm, LiteLLM, pydantic-ai, the Vercel AI SDK, TanStack AI and the OpenAI Python SDK across six
+APIs: OpenAI Chat Completions and Responses, Ollama's native and OpenAI-compatible endpoints, Gemini GenerateContent
+and Anthropic Messages. That is 24 scenarios and 100 cells per library, shown in the
+[results matrix](https://kartsan03.github.io/wiretruth/) (rebuilt from
+[`results/`](https://github.com/kartsan03/wiretruth/tree/main/results) on every push to `main`). Some libraries don't
+speak every API, so those cells are UNSUPPORTED;
+[shims/README.md](https://github.com/kartsan03/wiretruth/blob/main/shims/README.md) lists each shim's coverage.
+Anthropic responses are transcribed from Anthropic's documentation, not recorded (see Fixture provenance below).
+
+Check which cells apply before comparing pass counts. For example, the
+[OpenAI Python 3.65.0 run](https://github.com/kartsan03/wiretruth/blob/main/results/openai-python/3.65.0.json)
+covers 50 of 100 cells. Of those 50, 47 pass and 3 lose information (LOSSY). The other 50 are UNSUPPORTED.
+For a direct comparison, pick a scenario and provider that both libraries support.
+
+The [weekly workflow](https://github.com/kartsan03/wiretruth/actions/workflows/weekly.yml) checks for new
+SDK releases and replays existing fixtures. It proposes updates for review. The matrix shows merged results,
+so a successful run can precede publication. Provider recordings are refreshed separately.
 
 ## What it checks
 
@@ -133,8 +147,6 @@ That LOSSY row is the same cell shown in the Why table above.
 - Pass `--scenario` with ids or globs, such as `--scenario 'tools.*'`, to run a subset.
 - `uv run wiretruth run --shim shims/reference` runs the built-in reference client, which must pass every cell.
 - `uv run wiretruth site` builds the matrix into `_site/`.
-
-A weekly workflow runs each library's latest releases and proposes the new results as a pull request.
 
 Releases are also on [PyPI](https://pypi.org/project/wiretruth/), where `pip install wiretruth` installs only the
 command. The scenarios, fixtures and shims live in the repository, so run it inside a checkout of the matching

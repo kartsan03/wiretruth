@@ -12,6 +12,8 @@ finding).
 ## [Unreleased]
 
 ### Changed
+- The README opens with a truncation example, explains coverage and links directly to the live matrix.
+  Weekly results PRs no longer request a screenshot refresh.
 - `docs/validation.md`: the LiteLLM [#46542](https://github.com/BerriAI/litellm/issues/46542) row now includes
   the `gemini` cell, fixed by [#53187](https://github.com/BerriAI/litellm/pull/53187) in 1.112.0 (PASS in the
   1.112.2 results).
