@@ -2,7 +2,7 @@
   "format": "wiretruth.shim/v1",
   "name": "any-llm",
   "language": "python",
-  "packages": {"any-llm-sdk": "1.57.0", "openai": "3.65.0", "ollama": "0.6.5", "google-genai": "2.34.0", "anthropic": "2.17.0"},
+  "packages": {"any-llm-sdk": "1.59.1", "openai": "3.69.1", "ollama": "0.6.5", "google-genai": "2.34.0", "anthropic": "2.21.0"},
   "primary_package": "any-llm-sdk",
   "entry": ["python", "shim.py"],
   "providers": {
