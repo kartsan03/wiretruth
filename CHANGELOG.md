@@ -19,6 +19,16 @@ finding).
   1.112.2 results).
 
 ### Results
+- any-llm 1.59.1: 92 PASS, 1 LOSSY, 6 WRONG and 1 UNSUPPORTED of 100 cells
+  ([results/any-llm/1.59.1.json](results/any-llm/1.59.1.json)). No grade changes from 1.57.0.
+- litellm 1.113.4: 91 PASS, 8 WRONG and 1 UNSUPPORTED of 100 cells
+  ([results/litellm/1.113.4.json](results/litellm/1.113.4.json)). No grade changes from 1.112.2.
+- openai-python 3.69.1: 47 PASS, 3 LOSSY and 50 UNSUPPORTED of 100 cells
+  ([results/openai-python/3.69.1.json](results/openai-python/3.69.1.json)). No grade changes from 3.65.0.
+- pydantic-ai 2.81.0: 77 PASS, 6 LOSSY, 2 WRONG and 15 UNSUPPORTED of 100 cells
+  ([results/pydantic-ai/2.81.0.json](results/pydantic-ai/2.81.0.json)). No grade changes from 2.79.0.
+- vercel-ai 7.1.5: 84 PASS and 16 UNSUPPORTED of 100 cells
+  ([results/vercel-ai/7.1.5.json](results/vercel-ai/7.1.5.json)). No grade changes from 7.1.1.
 - any-llm 1.57.0: 92 PASS, 1 LOSSY, 6 WRONG and 1 UNSUPPORTED of 100 cells
   ([results/any-llm/1.57.0.json](results/any-llm/1.57.0.json)). No grade changes from 1.55.0.
 - litellm 1.112.2: 91 PASS, 8 WRONG and 1 UNSUPPORTED of 100 cells
