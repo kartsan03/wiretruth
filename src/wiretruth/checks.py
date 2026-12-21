@@ -538,8 +538,8 @@ def request_field_any_equals(
     """Every logged request must have the value at one of several dotted paths, and no other value.
 
     For a provider that reads the same setting from more than one field. A JSON body with none of
-    the paths, or with a different value at any of them, contradicts. No requests or non-JSON
-    bodies are NOT_OBSERVABLE.
+    the paths, or with a different value (``null`` included) at any of them, contradicts. No
+    requests or non-JSON bodies are NOT_OBSERVABLE.
     """
     _keys(args, ("paths", "value"))
     paths = _paths_arg(args)

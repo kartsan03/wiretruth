@@ -7,9 +7,9 @@
     "language": "python"
   },
   "run": {
-    "at": "2026-12-21T22:07:09Z",
-    "git_sha": "7dcffec924070bc4a96ae2859d9de87927879a2a",
-    "ci_run": null,
+    "at": "2026-12-21T13:54:18Z",
+    "git_sha": "d39b5077cd70dafced92e1b2e6daf040afe903f7",
+    "ci_run": "https://github.com/kartsan03/wiretruth/actions/runs/50814370288",
     "runner": "wiretruth 0.6.0",
     "packages": {
       "aiohappyeyeballs": "2.7.1",
@@ -18,8 +18,8 @@
       "annotated-types": "0.8.0",
       "anyio": "4.16.0",
       "attrs": "26.1.0",
-      "boto3": "1.45.6",
-      "botocore": "1.45.6",
+      "boto3": "1.45.5",
+      "botocore": "1.45.5",
       "cachetools": "7.3.6",
       "certifi": "2026.11.20",
       "charset-normalizer": "3.5.3",
@@ -37,7 +37,7 @@
       "httpx": "0.29.0",
       "httpx2": "2.18.1",
       "huggingface-hub": "2.8.0",
-      "hyperframe": "6.2.1",
+      "hyperframe": "6.2.0",
       "idna": "3.22",
       "importlib-metadata": "8.9.0",
       "jinja2": "3.1.6",
@@ -61,7 +61,7 @@
       "regex": "2026.12.19",
       "requests": "2.34.2",
       "rpds-py": "2026.9.1",
-      "s3transfer": "0.19.5",
+      "s3transfer": "0.19.4",
       "sniffio": "1.3.1",
       "tiktoken": "0.14.0",
       "tokenizers": "0.23.3",
@@ -144,7 +144,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 1114.353439770639
+        "elapsed_ms": 646.6987160000031
       },
       "request_count": 1
     },
@@ -216,7 +216,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 1135.9439045190811
+        "elapsed_ms": 617.2901879999699
       },
       "request_count": 1
     },
@@ -288,7 +288,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 590.2815954759717
+        "elapsed_ms": 629.7172789999763
       },
       "request_count": 3
     },
@@ -360,7 +360,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 419.79046259075403
+        "elapsed_ms": 522.8615440000226
       },
       "request_count": 1
     },
@@ -447,7 +447,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 851.3333713635802
+        "elapsed_ms": 552.7622109999584
       },
       "request_count": 1
     },
@@ -533,7 +533,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 753.3713141456246
+        "elapsed_ms": 515.1448369999798
       },
       "request_count": 1
     },
@@ -620,7 +620,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 766.2483239546418
+        "elapsed_ms": 525.783591999982
       },
       "request_count": 3
     },
@@ -706,7 +706,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 533.6961867287755
+        "elapsed_ms": 427.6616669999953
       },
       "request_count": 1
     },
@@ -792,7 +792,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 534.4528229907155
+        "elapsed_ms": 425.9077619999516
       },
       "request_count": 1
     },
@@ -876,7 +876,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 453.2203683629632
+        "elapsed_ms": 442.0516070000531
       },
       "request_count": 1
     },
@@ -954,7 +954,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 437.41933163255453
+        "elapsed_ms": 430.2805199999966
       },
       "request_count": 1
     },
@@ -969,7 +969,7 @@
           "id": "limit-field",
           "level": "MUST",
           "status": "SATISFIED",
-          "evidence": "request[0].json_body: max_tokens=16, max_completion_tokens=absent; required=16"
+          "evidence": "request[0].json_body.max_tokens=16; required=16"
         }
       ],
       "notes": [],
@@ -1020,7 +1020,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 838.1986618041992
+        "elapsed_ms": 427.64083000002984
       },
       "request_count": 1
     },
@@ -1094,7 +1094,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 955.2243426442146
+        "elapsed_ms": 543.1349689999934
       },
       "request_count": 3
     },
@@ -1166,7 +1166,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 572.5502977147698
+        "elapsed_ms": 420.6422029999999
       },
       "request_count": 1
     },
@@ -1238,7 +1238,7 @@
           "chunks_seen": 2
         },
         "notes": [],
-        "elapsed_ms": 886.8070086464286
+        "elapsed_ms": 688.230247999968
       },
       "request_count": 1
     },
@@ -1310,7 +1310,7 @@
           "chunks_seen": 1
         },
         "notes": [],
-        "elapsed_ms": 890.073818154633
+        "elapsed_ms": 530.2432160000308
       },
       "request_count": 1
     },
@@ -1382,7 +1382,7 @@
           "chunks_seen": 8
         },
         "notes": [],
-        "elapsed_ms": 791.9528111815453
+        "elapsed_ms": 558.9641020000045
       },
       "request_count": 3
     },
@@ -1454,7 +1454,7 @@
           "chunks_seen": 8
         },
         "notes": [],
-        "elapsed_ms": 1346.9125283882022
+        "elapsed_ms": 772.9112700000087
       },
       "request_count": 1
     },
@@ -1526,7 +1526,7 @@
           "chunks_seen": 8
         },
         "notes": [],
-        "elapsed_ms": 1016.6509710252285
+        "elapsed_ms": 814.9640120000186
       },
       "request_count": 1
     },
@@ -1604,7 +1604,7 @@
           "chunks_seen": 3
         },
         "notes": [],
-        "elapsed_ms": 996.8423200771213
+        "elapsed_ms": 660.330101999989
       },
       "request_count": 1
     },
@@ -1682,7 +1682,7 @@
           "chunks_seen": 2
         },
         "notes": [],
-        "elapsed_ms": 643.0584890767932
+        "elapsed_ms": 521.7670050000152
       },
       "request_count": 1
     },
@@ -1760,7 +1760,7 @@
           "chunks_seen": 16
         },
         "notes": [],
-        "elapsed_ms": 822.9974051937461
+        "elapsed_ms": 610.8391999999867
       },
       "request_count": 3
     },
@@ -1838,7 +1838,7 @@
           "chunks_seen": 16
         },
         "notes": [],
-        "elapsed_ms": 959.9376320838928
+        "elapsed_ms": 559.5607409999843
       },
       "request_count": 1
     },
@@ -1916,7 +1916,7 @@
           "chunks_seen": 14
         },
         "notes": [],
-        "elapsed_ms": 943.5654981061816
+        "elapsed_ms": 761.6441050000162
       },
       "request_count": 1
     },
@@ -1994,7 +1994,7 @@
           "chunks_seen": 20
         },
         "notes": [],
-        "elapsed_ms": 1417.6724357530475
+        "elapsed_ms": 779.5911449999835
       },
       "request_count": 1
     },
@@ -2072,7 +2072,7 @@
           "chunks_seen": 2
         },
         "notes": [],
-        "elapsed_ms": 990.3576923534274
+        "elapsed_ms": 685.7213879999904
       },
       "request_count": 1
     },
@@ -2150,7 +2150,7 @@
           "chunks_seen": 1
         },
         "notes": [],
-        "elapsed_ms": 847.195602953434
+        "elapsed_ms": 521.7806139999652
       },
       "request_count": 1
     },
@@ -2228,7 +2228,7 @@
           "chunks_seen": 8
         },
         "notes": [],
-        "elapsed_ms": 719.5538710802794
+        "elapsed_ms": 565.5237820000139
       },
       "request_count": 3
     },
@@ -2306,7 +2306,7 @@
           "chunks_seen": 8
         },
         "notes": [],
-        "elapsed_ms": 581.6638460382819
+        "elapsed_ms": 552.2824260000334
       },
       "request_count": 1
     },
@@ -2384,7 +2384,7 @@
           "chunks_seen": 8
         },
         "notes": [],
-        "elapsed_ms": 1335.6851302087307
+        "elapsed_ms": 796.6342589999726
       },
       "request_count": 1
     },
@@ -2462,7 +2462,7 @@
           "chunks_seen": 8
         },
         "notes": [],
-        "elapsed_ms": 1531.84387460351
+        "elapsed_ms": 827.3532659999887
       },
       "request_count": 1
     },
@@ -2534,7 +2534,7 @@
           "chunks_seen": 3
         },
         "notes": [],
-        "elapsed_ms": 948.6646940931678
+        "elapsed_ms": 558.1883709999715
       },
       "request_count": 1
     },
@@ -2606,7 +2606,7 @@
           "chunks_seen": 4
         },
         "notes": [],
-        "elapsed_ms": 764.8229179903865
+        "elapsed_ms": 525.0047490000043
       },
       "request_count": 1
     },
@@ -2678,7 +2678,7 @@
           "chunks_seen": 17
         },
         "notes": [],
-        "elapsed_ms": 621.4090259745717
+        "elapsed_ms": 610.7868889999963
       },
       "request_count": 4
     },
@@ -2750,7 +2750,7 @@
           "chunks_seen": 17
         },
         "notes": [],
-        "elapsed_ms": 840.0472775101662
+        "elapsed_ms": 532.5713009999617
       },
       "request_count": 1
     },
@@ -2822,7 +2822,7 @@
           "chunks_seen": 19
         },
         "notes": [],
-        "elapsed_ms": 950.2702923491597
+        "elapsed_ms": 754.2206929999793
       },
       "request_count": 1
     },
@@ -2894,7 +2894,7 @@
           "chunks_seen": 25
         },
         "notes": [],
-        "elapsed_ms": 985.6514623388648
+        "elapsed_ms": 852.7075580000201
       },
       "request_count": 1
     },
@@ -2966,7 +2966,7 @@
           "chunks_seen": 3
         },
         "notes": [],
-        "elapsed_ms": 651.9307754933834
+        "elapsed_ms": 602.1526440000002
       },
       "request_count": 1
     },
@@ -3038,7 +3038,7 @@
           "chunks_seen": 4
         },
         "notes": [],
-        "elapsed_ms": 571.6424509882927
+        "elapsed_ms": 573.2246910000072
       },
       "request_count": 1
     },
@@ -3110,7 +3110,7 @@
           "chunks_seen": 17
         },
         "notes": [],
-        "elapsed_ms": 746.0323181003332
+        "elapsed_ms": 535.7661609999695
       },
       "request_count": 4
     },
@@ -3182,7 +3182,7 @@
           "chunks_seen": 17
         },
         "notes": [],
-        "elapsed_ms": 676.5655158087611
+        "elapsed_ms": 541.6004040000644
       },
       "request_count": 1
     },
@@ -3254,7 +3254,7 @@
           "chunks_seen": 19
         },
         "notes": [],
-        "elapsed_ms": 935.9838152304292
+        "elapsed_ms": 779.6905440000046
       },
       "request_count": 1
     },
@@ -3326,7 +3326,7 @@
           "chunks_seen": 25
         },
         "notes": [],
-        "elapsed_ms": 943.089279346168
+        "elapsed_ms": 891.366355999935
       },
       "request_count": 1
     },
@@ -3411,7 +3411,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 613.5593745857477
+        "elapsed_ms": 575.359459000083
       },
       "request_count": 1
     },
@@ -3498,7 +3498,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 540.6634388491511
+        "elapsed_ms": 563.929346000009
       },
       "request_count": 1
     },
@@ -3583,7 +3583,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 735.8478764072061
+        "elapsed_ms": 535.3419930000882
       },
       "request_count": 3
     },
@@ -3668,7 +3668,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 400.3129946067929
+        "elapsed_ms": 427.0256900000504
       },
       "request_count": 1
     },
@@ -3753,7 +3753,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 504.04735933989286
+        "elapsed_ms": 435.9291769999345
       },
       "request_count": 1
     },
@@ -3838,7 +3838,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 556.2039138749242
+        "elapsed_ms": 476.1704999999665
       },
       "request_count": 1
     },
@@ -3923,7 +3923,7 @@
           "chunks_seen": 7
         },
         "notes": [],
-        "elapsed_ms": 841.2442095577717
+        "elapsed_ms": 622.8646339999386
       },
       "request_count": 1
     },
@@ -4010,7 +4010,7 @@
           "chunks_seen": 3
         },
         "notes": [],
-        "elapsed_ms": 783.248171210289
+        "elapsed_ms": 527.4752110000236
       },
       "request_count": 1
     },
@@ -4025,11 +4025,11 @@
           "id": "calls-reported",
           "level": "MUST",
           "status": "CONTRADICTED",
-          "evidence": "tool_calls[0] id=\"56042390-7fee-495e-9940-17a30175af18\", name=\"get_weather\", args={\"city\": \"São Paulo\"}, parsed=true; truth id=\"call_8uaqob2r\", name=\"get_weather\", args={\"city\": \"São Paulo\"}, parsed=true; tool_calls[1] id=\"da5714ae-5555-47c0-9753-745b16b1d280\", name=\"get_weather\", args={\"city\": \"Zürich\"}, parsed=true; truth id=\"call_nyjtbrz4\", name=\"get_weather\", args={\"city\": \"Zürich\"}, parsed=true"
+          "evidence": "tool_calls[0] id=\"b3de787c-0c3c-4764-b898-93814efba2f4\", name=\"get_weather\", args={\"city\": \"São Paulo\"}, parsed=true; truth id=\"call_8uaqob2r\", name=\"get_weather\", args={\"city\": \"São Paulo\"}, parsed=true; tool_calls[1] id=\"68a07577-7458-4237-bb21-e2451c65e2e7\", name=\"get_weather\", args={\"city\": \"Zürich\"}, parsed=true; truth id=\"call_nyjtbrz4\", name=\"get_weather\", args={\"city\": \"Zürich\"}, parsed=true"
         }
       ],
       "notes": [
-        "MUST calls-reported: CONTRADICTED: tool_calls[0] id=\"56042390-7fee-495e-9940-17a30175af18\", name=\"get_weather\", args={\"city\": \"São Paulo\"}, parsed=true; truth id=\"call_8uaqob2r\", name=\"get_weather\", args={\"city\": \"São Paulo\"}, parsed=true; tool_calls[1] id=\"da5714ae-5555-47c0-9753-745b16b1d280\", name=\"get_weather\", args={\"city\": \"Zürich\"}, parsed=true; truth id=\"call_nyjtbrz4\", name=\"get_weather\", args={\"city\": \"Zürich\"}, parsed=true"
+        "MUST calls-reported: CONTRADICTED: tool_calls[0] id=\"b3de787c-0c3c-4764-b898-93814efba2f4\", name=\"get_weather\", args={\"city\": \"São Paulo\"}, parsed=true; truth id=\"call_8uaqob2r\", name=\"get_weather\", args={\"city\": \"São Paulo\"}, parsed=true; tool_calls[1] id=\"68a07577-7458-4237-bb21-e2451c65e2e7\", name=\"get_weather\", args={\"city\": \"Zürich\"}, parsed=true; truth id=\"call_nyjtbrz4\", name=\"get_weather\", args={\"city\": \"Zürich\"}, parsed=true"
       ],
       "observation": {
         "format": "wiretruth.observation/v1",
@@ -4059,7 +4059,7 @@
         },
         "tool_calls": [
           {
-            "id": "56042390-7fee-495e-9940-17a30175af18",
+            "id": "b3de787c-0c3c-4764-b898-93814efba2f4",
             "name": "get_weather",
             "arguments_raw": "{\"city\": \"S\\u00e3o Paulo\"}",
             "arguments_parsed_ok": true,
@@ -4068,7 +4068,7 @@
             }
           },
           {
-            "id": "da5714ae-5555-47c0-9753-745b16b1d280",
+            "id": "68a07577-7458-4237-bb21-e2451c65e2e7",
             "name": "get_weather",
             "arguments_raw": "{\"city\": \"Z\\u00fcrich\"}",
             "arguments_parsed_ok": true,
@@ -4097,7 +4097,7 @@
           "chunks_seen": 3
         },
         "notes": [],
-        "elapsed_ms": 564.9512885138392
+        "elapsed_ms": 566.1723130000382
       },
       "request_count": 4
     },
@@ -4182,7 +4182,7 @@
           "chunks_seen": 3
         },
         "notes": [],
-        "elapsed_ms": 810.9170766547322
+        "elapsed_ms": 564.8986290000266
       },
       "request_count": 1
     },
@@ -4267,7 +4267,7 @@
           "chunks_seen": 13
         },
         "notes": [],
-        "elapsed_ms": 957.6243907213211
+        "elapsed_ms": 759.0490799999543
       },
       "request_count": 1
     },
@@ -4352,7 +4352,7 @@
           "chunks_seen": 11
         },
         "notes": [],
-        "elapsed_ms": 946.0827736184001
+        "elapsed_ms": 838.6783549999564
       },
       "request_count": 1
     },
@@ -4430,7 +4430,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 608.8386671617627
+        "elapsed_ms": 588.5561919999418
       },
       "request_count": 1
     },
@@ -4508,7 +4508,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 634.6362214535475
+        "elapsed_ms": 552.3594990000902
       },
       "request_count": 1
     },
@@ -4586,7 +4586,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 561.0193880274892
+        "elapsed_ms": 530.8145649999005
       },
       "request_count": 3
     },
@@ -4664,7 +4664,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 405.5528286844492
+        "elapsed_ms": 434.6422779999557
       },
       "request_count": 1
     },
@@ -4742,7 +4742,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 396.9819750636816
+        "elapsed_ms": 412.9754419999472
       },
       "request_count": 1
     },
@@ -4820,7 +4820,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 427.9460068792105
+        "elapsed_ms": 492.99822499995116
       },
       "request_count": 1
     },
@@ -4904,7 +4904,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 618.0937150493264
+        "elapsed_ms": 582.4545940000689
       },
       "request_count": 1
     },
@@ -4988,7 +4988,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 535.2993430569768
+        "elapsed_ms": 551.6451420000976
       },
       "request_count": 1
     },
@@ -5072,7 +5072,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 581.1064997687936
+        "elapsed_ms": 534.3173149999529
       },
       "request_count": 3
     },
@@ -5156,7 +5156,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 463.55956327170134
+        "elapsed_ms": 456.8881129999909
       },
       "request_count": 1
     },
@@ -5240,7 +5240,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 432.7609268948436
+        "elapsed_ms": 440.1834289999442
       },
       "request_count": 1
     },
@@ -5324,7 +5324,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 421.40076495707035
+        "elapsed_ms": 455.62365600005705
       },
       "request_count": 1
     },
@@ -5385,7 +5385,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 2.616407349705696
+        "elapsed_ms": 1.6879419999895617
       },
       "request_count": 0
     },
@@ -5463,7 +5463,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 603.2434832304716
+        "elapsed_ms": 573.2835860000023
       },
       "request_count": 1
     },
@@ -5541,7 +5541,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 722.3494043573737
+        "elapsed_ms": 513.4744839999712
       },
       "request_count": 1
     },
@@ -5619,7 +5619,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 880.8386167511344
+        "elapsed_ms": 531.7493520000198
       },
       "request_count": 3
     },
@@ -5697,7 +5697,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 551.6147026792169
+        "elapsed_ms": 439.1912050000428
       },
       "request_count": 1
     },
@@ -5775,7 +5775,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 400.62969364225864
+        "elapsed_ms": 453.8323430000446
       },
       "request_count": 1
     },
@@ -5853,7 +5853,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 446.3129146024585
+        "elapsed_ms": 457.814366999969
       },
       "request_count": 1
     },
@@ -5933,7 +5933,7 @@
           "chunks_seen": 4
         },
         "notes": [],
-        "elapsed_ms": 754.9888016656041
+        "elapsed_ms": 592.3466830000734
       },
       "request_count": 1
     },
@@ -6013,7 +6013,7 @@
           "chunks_seen": 4
         },
         "notes": [],
-        "elapsed_ms": 649.6338052675128
+        "elapsed_ms": 519.1745019999416
       },
       "request_count": 1
     },
@@ -6093,7 +6093,7 @@
           "chunks_seen": 17
         },
         "notes": [],
-        "elapsed_ms": 876.580361276865
+        "elapsed_ms": 646.2150679999468
       },
       "request_count": 4
     },
@@ -6171,7 +6171,7 @@
           "chunks_seen": 17
         },
         "notes": [],
-        "elapsed_ms": 593.5387592762709
+        "elapsed_ms": 593.057576000092
       },
       "request_count": 1
     },
@@ -6249,7 +6249,7 @@
           "chunks_seen": 15
         },
         "notes": [],
-        "elapsed_ms": 1107.7412636950612
+        "elapsed_ms": 775.3210110000737
       },
       "request_count": 1
     },
@@ -6327,7 +6327,7 @@
           "chunks_seen": 21
         },
         "notes": [],
-        "elapsed_ms": 1342.0113120228052
+        "elapsed_ms": 827.7200649999941
       },
       "request_count": 1
     },
@@ -6405,7 +6405,7 @@
           "chunks_seen": 5
         },
         "notes": [],
-        "elapsed_ms": 610.8576878905296
+        "elapsed_ms": 573.684835999984
       },
       "request_count": 1
     },
@@ -6483,7 +6483,7 @@
           "chunks_seen": 16
         },
         "notes": [],
-        "elapsed_ms": 938.0880277603865
+        "elapsed_ms": 770.1826989999745
       },
       "request_count": 1
     },
@@ -6565,7 +6565,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 565.3982916846871
+        "elapsed_ms": 575.941622000073
       },
       "request_count": 1
     },
@@ -6645,7 +6645,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 404.7337546944618
+        "elapsed_ms": 446.7026510000096
       },
       "request_count": 1
     },
@@ -6725,7 +6725,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 420.562238432467
+        "elapsed_ms": 481.93241300009504
       },
       "request_count": 1
     },
@@ -6805,7 +6805,7 @@
           "chunks_seen": 5
         },
         "notes": [],
-        "elapsed_ms": 722.9090332984924
+        "elapsed_ms": 632.2187250000297
       },
       "request_count": 1
     },
@@ -6885,7 +6885,7 @@
           "chunks_seen": 10
         },
         "notes": [],
-        "elapsed_ms": 1397.1122419461608
+        "elapsed_ms": 861.6675670000404
       },
       "request_count": 1
     },
@@ -6965,7 +6965,7 @@
           "chunks_seen": 14
         },
         "notes": [],
-        "elapsed_ms": 1464.580557309091
+        "elapsed_ms": 833.0945790000897
       },
       "request_count": 1
     },
@@ -7037,7 +7037,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 576.3079486787319
+        "elapsed_ms": 618.2990089999976
       },
       "request_count": 1
     },
@@ -7109,7 +7109,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 465.2124922722578
+        "elapsed_ms": 433.94329199998083
       },
       "request_count": 1
     },
@@ -7181,7 +7181,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 476.4518113806844
+        "elapsed_ms": 476.37088700003005
       },
       "request_count": 1
     },
@@ -7253,7 +7253,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 697.4223703145981
+        "elapsed_ms": 610.7114609999371
       },
       "request_count": 1
     },
@@ -7325,7 +7325,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 534.9985314533114
+        "elapsed_ms": 576.1003699999492
       },
       "request_count": 1
     },
@@ -7397,7 +7397,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 449.4799980893731
+        "elapsed_ms": 467.76769400003104
       },
       "request_count": 1
     },
@@ -7469,7 +7469,7 @@
           "chunks_seen": null
         },
         "notes": [],
-        "elapsed_ms": 454.97003104537725
+        "elapsed_ms": 482.3231789999909
       },
       "request_count": 1
     },
@@ -7535,7 +7535,7 @@
           "chunks_seen": 4
         },
         "notes": [],
-        "elapsed_ms": 631.834396161139
+        "elapsed_ms": 562.7324240000462
       },
       "request_count": 1
     },
@@ -7601,7 +7601,7 @@
           "chunks_seen": 6
         },
         "notes": [],
-        "elapsed_ms": 614.1439080238342
+        "elapsed_ms": 563.4724980000101
       },
       "request_count": 1
     },
@@ -7667,7 +7667,7 @@
           "chunks_seen": 29
         },
         "notes": [],
-        "elapsed_ms": 787.7537878230214
+        "elapsed_ms": 705.2885990000277
       },
       "request_count": 4
     },
@@ -7733,7 +7733,7 @@
           "chunks_seen": 25
         },
         "notes": [],
-        "elapsed_ms": 1649.9410271644592
+        "elapsed_ms": 468.16256600004635
       },
       "request_count": 1
     },
@@ -7799,7 +7799,7 @@
           "chunks_seen": 18
         },
         "notes": [],
-        "elapsed_ms": 1281.886214390397
+        "elapsed_ms": 704.8248700000386
       },
       "request_count": 1
     }

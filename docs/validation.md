@@ -72,7 +72,9 @@ Replaying fixtures recorded on today's models is fine: the wire shape is what ma
   [request.max-tokens-ollama-openai](../suite/fixtures/ollama-openai/request.max-tokens-ollama-openai.json)
   (`qwen3.5:0.8b`, recorded 2026-10-12). The check reads the request, so the cell passes on the field pydantic-ai
   sends. Ollama itself applies `max_completion_tokens` since v0.40.23
-  ([#20513](https://github.com/ollama/ollama/pull/20513)), and the scenario has accepted either field since then.
+  ([#20513](https://github.com/ollama/ollama/pull/20513)), and the scenario has accepted either field since 2026-12-21.
+  The 2.68.0 WRONG comes from the earlier scenario, which accepted only `max_tokens`. The current one accepts the
+  field 2.68.0 sent.
 - **any-llm #1637:** [stream.missing-finish](../suite/fixtures/openai-chat/stream.missing-finish.json) over
   `openai-chat` (`gpt-6-luna`, derived), [anthropic](../suite/fixtures/anthropic/stream.missing-finish.json)
   (`claude-sonnet-5-5`, derived from documented), [gemini](../suite/fixtures/gemini/stream.missing-finish.json)
