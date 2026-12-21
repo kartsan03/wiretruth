@@ -1,0 +1,38 @@
+name: upstream
+
+# Compares results/upstream.json with the linked issues and pull requests, every week and after a
+# change to the results on main. The weekly run only opens a PR, so its results count once merged.
+# Read-only: the job summary lists what a person should check, and nothing is edited or posted.
+
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  push:
+    branches: [main]
+    paths: ["results/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upstream
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.12.21"
+          enable-cache: false
+      - run: uv sync --locked
+      - name: Compare upstream reports with the results
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: uv run --no-sync python -m wiretruth.upstream

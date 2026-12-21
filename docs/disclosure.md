@@ -60,3 +60,8 @@ project's issue and its notes say so. All fields are described in [File formats]
 | `wontfix` | The maintainers decided not to change the behavior. |
 | `disputed` | The finding is disputed and the dispute is still open. |
 | `documented-behavior` | The maintainers say the behavior is intended and documented. The cell keeps its grade. |
+
+A weekly job compares the entries with the linked issues and pull requests and lists what to check in its
+summary. It changes nothing. A closed issue or a merged fix isn't enough for `released`: the fix must be in a
+release. The job proposes `released` when a tested release passes all the affected cells, and asks for a check when a
+fix is merged but a cell still fails.
