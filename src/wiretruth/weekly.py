@@ -22,6 +22,12 @@ from wiretruth.runner import GLYPHS
 
 # google-genai 3.x sends Gemini requests replay cannot match, so every Gemini cell is HARNESS.
 HOLDS = {"google-genai": "<3"}
+# A rendered grade change that ends in a pass, as written by grade_changes.
+FIXED = re.compile(r"` (?:LOSSY|WRONG|CRASH|HANG) → PASS\b")
+SOURCE_LINK = re.compile(
+    r"https://github\.com/(?P<repo>[\w.-]+/[\w.-]+)/blob/(?P<ref>[\w.+-]+)/"
+    r"(?P<path>[\w./@+-]*\w)(?:#(?P<anchor>[\w-]+))?"
+)
 
 
 @dataclass(frozen=True)
@@ -37,6 +43,7 @@ class Update:
     pins: tuple[str, ...]
     changes: tuple[str, ...]
     red: tuple[str, ...]
+    stale_links: tuple[str, ...] = ()
 
 
 def replace_pins(text: str, old: Mapping[str, str], new: Mapping[str, str]) -> str:
@@ -46,6 +53,75 @@ def replace_pins(text: str, old: Mapping[str, str], new: Mapping[str, str]) -> s
             raise ValueError(f"expected exactly one occurrence of {pin}")
         text = text.replace(pin, f'"{name}": "{new[name]}"')
     return text
+
+
+def heading_anchors(markdown: str) -> set[str]:
+    """Return GitHub's anchors for the ``#`` headings of a Markdown file."""
+    anchors: set[str] = set()
+    counts: Counter[str] = Counter()
+    for title in re.findall(r"^#{1,6}[ \t]+(.+?)[ \t]*$", markdown, re.MULTILINE):
+        anchor = re.sub(r"[^\w\- ]", "", title.lower()).replace(" ", "-")
+        anchors.add(f"{anchor}-{counts[anchor]}" if counts[anchor] else anchor)
+        counts[anchor] += 1
+    return anchors
+
+
+def move_lines(anchor: str, old: str, new: str) -> str | None:
+    """Return the line anchor of the same text in ``new``, if it occurs exactly once."""
+    match = re.fullmatch(r"L(\d+)(?:-L(\d+))?", anchor)
+    if match is None:
+        return None
+    first = int(match[1])
+    size = int(match[2] or first) - first + 1
+    block, lines = old.splitlines()[first - 1 : first - 1 + size], new.splitlines()
+    if first < 1 or size < 1 or len(block) != size or not any(line.strip() for line in block):
+        return None
+    found = [i + 1 for i in range(len(lines) - size + 1) if lines[i : i + size] == block]
+    if len(found) != 1:
+        return None
+    return f"L{found[0]}" + (f"-L{found[0] + size - 1}" if match[2] else "")
+
+
+def update_links(text: str, old: str, new: str) -> tuple[str, tuple[str, ...]]:
+    """Point source links pinned to release ``old`` at ``new`` where the target still exists.
+
+    A linked line range moves only with identical text. Every other link stays on the old
+    release, where it's still correct, and is returned for review with the reason.
+    """
+    stale: dict[str, None] = {}
+    sources: dict[str, str | None] = {}
+
+    def source(repo: str, ref: str, path: str) -> str | None:
+        url = f"https://raw.githubusercontent.com/{repo}/{ref}/{path}"
+        if url not in sources:
+            try:
+                sources[url] = fetch_text(url)
+            except (OSError, ValueError):
+                sources[url] = None
+        return sources[url]
+
+    def replace(match: re.Match[str]) -> str:
+        repo, ref, path, anchor = match.group("repo", "ref", "path", "anchor")
+        if ref not in (old, f"v{old}"):
+            return match[0]
+        new_ref = ref.removesuffix(old) + new
+        target = source(repo, new_ref, path)
+        moved = anchor
+        reason = f"can't read the file at {new_ref}" if target is None else None
+        if target is not None and anchor is not None:
+            if re.fullmatch(r"L\d+(-L\d+)?", anchor):
+                before = source(repo, ref, path)
+                moved = None if before is None else move_lines(anchor, before, target)
+                reason = None if moved else f"the linked lines changed in {new_ref}"
+            elif anchor not in heading_anchors(target):
+                reason = f"no such heading at {new_ref}"
+        if reason:
+            stale[f"{match[0]} ({reason})"] = None
+            return match[0]
+        url = f"https://github.com/{repo}/blob/{new_ref}/{path}"
+        return url + (f"#{moved}" if moved else "")
+
+    return SOURCE_LINK.sub(replace, text), tuple(stale)
 
 
 def normalize(name: str) -> str:
@@ -187,46 +263,69 @@ def pr_body(
     summary = "Weekly library release results"
     if run_url:
         summary += f" ([Actions run]({run_url}))"
-    lines = [summary + ".", "", "## Versions", ""]
-    for update in updates:
-        lines.append(
-            f"- {update.after.name}: {update.before.version} → {update.after.version}; "
-            + "; ".join(update.pins)
-        )
-    lines.extend(f"- {name}: up to date" for name in up_to_date)
-    if not updates and not up_to_date:
-        lines.append("none")
-    lines.extend(["", "## Grade changes", ""])
-    for update in updates:
-        lines.append(f"- {update.after.name}: " + ("; ".join(update.changes) or "none"))
-    if not updates:
-        lines.append("none")
-    lines.extend(["", "## New WRONG / CRASH / HANG cells without an upstream report", ""])
     red = [f"- {update.after.name}: {cell}" for update in updates for cell in update.red]
-    lines.extend(red or ["none"])
+    review = [
+        f"- {update.after.name}: {change}"
+        for update in updates
+        for change in update.changes
+        if not FIXED.search(change)
+    ]
+    review.extend(f"{cell}, no upstream report" for cell in red)
+    review.extend(f"- {item}" for item in skipped)
+    for name, check in checks.items():
+        if check.status != "matches":
+            review.append(f"- {name}: committed pins: {check.status}")
+            review.extend(f"  - {line}" for line in check.details)
+    review.extend(
+        f"- {update.after.name}: link not updated: {link}"
+        for update in updates
+        for link in update.stale_links
+    )
     if red:
-        lines.extend(
+        review.extend(
             [
                 "",
                 "The PR is labelled `blocked` until each cell has an entry in "
                 "`results/upstream.json`.",
             ]
         )
-    lines.extend(["", "## Skipped releases", "", *(f"- {item}" for item in skipped)])
-    if not skipped:
-        lines.append("none")
-    lines.extend(["", "## Committed pins", ""])
-    for name, check in checks.items():
-        lines.append(f"- {name}: {check.status}")
-        lines.extend(f"  - {line}" for line in check.details)
-    if not checks:
-        lines.append("none")
+    versions = {
+        update.after.name: f"- {update.after.name}: {update.before.version} → "
+        f"{update.after.version}; " + "; ".join(update.pins)
+        for update in updates
+    }
+    sections = {
+        "Needs review": review,
+        "Fixed cells": [
+            f"- {update.after.name}: {change}"
+            for update in updates
+            for change in update.changes
+            if FIXED.search(change)
+        ],
+        "Upgrades with grade changes": [
+            versions[update.after.name] for update in updates if update.changes
+        ],
+        "Upgrades without grade changes": [
+            versions[update.after.name] for update in updates if not update.changes
+        ],
+        "Up to date": [f"- {name}" for name in up_to_date],
+        "Package drift with the same grades": [
+            f"- {name}: {line}"
+            for name, check in checks.items()
+            if check.status == "matches"
+            for line in check.details
+        ],
+    }
+    lines = [summary + "."]
+    for heading, items in sections.items():
+        if items or heading in {"Needs review", "Fixed cells"}:
+            lines.extend(["", f"## {heading}", "", *(items or ["none"])])
     lines.extend(
         [
             "",
             "## Not updated by this job",
             "",
-            "Version numbers in manifest notes and version-anchored documentation links, "
+            "Prose in manifest notes, links in `shim.py`, the README's results links, "
             "`results/upstream.json` statuses and `docs/validation.md`.",
             "",
         ]
@@ -310,6 +409,11 @@ def check_pins(root: Path, name: str) -> PinCheck:
     return PinCheck("matches" if run.returncode == 0 else "differs", details)
 
 
+def fetch_text(url: str) -> str:
+    with urlopen(url, timeout=30) as response:
+        return cast(bytes, response.read()).decode()
+
+
 def release_metadata(name: str, language: str) -> JsonObject:
     url = (
         f"https://pypi.org/pypi/{quote(name, safe='')}/json"
@@ -369,7 +473,13 @@ def bump(root: Path, name: str, upstream: Sequence[JsonObject]) -> Update | str 
             results.results_path(root, name, manifest.packages[manifest.primary_package])
         )
         path = results.results_path(root, name, pins[manifest.primary_package])
-        manifest_path.write_text(replace_pins(manifest_path.read_text(), manifest.packages, pins))
+        # Before the run: results copy the notes and links of the manifest.
+        text, stale_links = update_links(
+            replace_pins(manifest_path.read_text(), manifest.packages, pins),
+            manifest.packages[manifest.primary_package],
+            pins[manifest.primary_package],
+        )
+        manifest_path.write_text(text)
         if formats.load_shim_manifest(manifest_path).packages != pins:
             raise ValueError("rewritten manifest does not match resolved pins")
         paths = [str(manifest_path)]
@@ -406,6 +516,7 @@ def bump(root: Path, name: str, upstream: Sequence[JsonObject]) -> Update | str 
             results.package_changes(manifest.packages, pins),
             grade_changes(old, new, upstream),
             new_red_cells(new, upstream),
+            stale_links,
         )
     except (OSError, ValueError, KeyError) as error:
         git(root, "reset", "--hard", before)

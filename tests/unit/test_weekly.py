@@ -1,5 +1,6 @@
 import json
 import subprocess
+import sys
 from dataclasses import replace
 from pathlib import Path
 
@@ -14,13 +15,16 @@ from wiretruth.weekly import (
     Update,
     changelog_bullet,
     grade_changes,
+    heading_anchors,
     insert_changelog,
+    move_lines,
     new_red_cells,
     parse_compile_output,
     pr_body,
     python_requirements,
     replace_pins,
     select_extras,
+    update_links,
 )
 
 
@@ -238,54 +242,166 @@ def test_changelog_bullet_counts_grade_order_wrap_and_companion_only_update(upda
     assert "Grade changes from 1:" in " ".join(changelog_bullet(update).split())
 
 
-def test_pr_body_lists_pins_skip_drift_blocked_and_actions_run(update):
+def sections(body):
+    parts = body.split("\n## ")
+    return {heading: text.strip() for heading, _, text in (p.partition("\n") for p in parts[1:])}
+
+
+def test_pr_body_lists_exceptions_first(update):
+    fixed = "`finish.other` over `provider` WRONG → PASS ([upstream](https://example.com/1))"
     body = pr_body(
-        [update],
+        [
+            replace(
+                update,
+                changes=(*update.changes, fixed),
+                stale_links=("https://github.com/o/r/blob/1/a.py#L1 (reason)",),
+            )
+        ],
         ["skipped other 3: run exited 1: HARNESS cell"],
         {
-            "sample": PinCheck(
-                "differs",
-                (
-                    "finish.text provider: grade LOSSY, expected PASS",
-                    "packages differ from results/sample/1.json: transitive 1 → 2",
-                ),
-            ),
+            "sample": PinCheck("differs", ("finish.text provider: grade LOSSY, expected PASS",)),
             "other": PinCheck("error", ("cannot build environment",)),
+            "drifted": PinCheck("matches", ("packages differ from results/d/1.json: x 1 → 2",)),
         },
         [],
         "https://example.com/actions/runs/1",
     )
-    for expected in (
-        "sample: 1 → 2; sample-sdk 1 → 2; companion 3 → 4",
-        "LOSSY → WRONG",
-        "sample: `finish.text` over `provider`: WRONG",
-        "labelled `blocked` until each cell has an entry in `results/upstream.json`",
-        "skipped other 3: run exited 1: HARNESS cell",
-        "sample: differs",
-        "packages differ from results/sample/1.json: transitive 1 → 2",
-        "other: error",
-        "cannot build environment",
-        "[Actions run](https://example.com/actions/runs/1)",
-        "version-anchored documentation links",
-        "`docs/validation.md`",
-        "`results/upstream.json` statuses",
-    ):
-        assert expected in body
-    assert "matrix.png" not in body
-    assert "Closes" not in body
+    found = sections(body)
+    assert list(found) == [
+        "Needs review",
+        "Fixed cells",
+        "Upgrades with grade changes",
+        "Package drift with the same grades",
+        "Not updated by this job",
+    ]
+    assert found["Needs review"].splitlines() == [
+        "- sample: `finish.text` over `provider` LOSSY → WRONG",
+        "- sample: `finish.text` over `provider`: WRONG, no upstream report",
+        "- skipped other 3: run exited 1: HARNESS cell",
+        "- sample: committed pins: differs",
+        "  - finish.text provider: grade LOSSY, expected PASS",
+        "- other: committed pins: error",
+        "  - cannot build environment",
+        "- sample: link not updated: https://github.com/o/r/blob/1/a.py#L1 (reason)",
+        "",
+        "The PR is labelled `blocked` until each cell has an entry in `results/upstream.json`.",
+    ]
+    assert found["Fixed cells"] == f"- sample: {fixed}"
+    assert found["Upgrades with grade changes"] == (
+        "- sample: 1 → 2; sample-sdk 1 → 2; companion 3 → 4"
+    )
+    assert found["Package drift with the same grades"] == (
+        "- drifted: packages differ from results/d/1.json: x 1 → 2"
+    )
+    assert "[Actions run](https://example.com/actions/runs/1)" in body
+    assert "matrix.png" not in body and "Closes" not in body
 
 
-def test_pr_body_none_matches_and_up_to_date(update):
+def test_pr_body_routine_run(update):
     update = replace(update, after=update.before, changes=(), red=(), pins=("companion 3 → 4",))
     body = pr_body([update], [], {"sample": PinCheck("matches")}, ["other"], None)
-    assert "sample: 1 → 1; companion 3 → 4" in body
-    assert "- other: up to date" in body
-    assert "## Grade changes\n\n- sample: none" in body
-    assert "## New WRONG / CRASH / HANG cells without an upstream report\n\nnone" in body
-    assert "## Skipped releases\n\nnone" in body
-    assert "- sample: matches" in body
+    found = sections(body)
+    assert found["Needs review"] == found["Fixed cells"] == "none"
+    assert found["Upgrades without grade changes"] == "- sample: 1 → 1; companion 3 → 4"
+    assert found["Up to date"] == "- other"
+    assert "Upgrades with grade changes" not in found and "Package drift" not in body
     assert "blocked" not in body and "Actions run" not in body
-    assert "## Versions\n\nnone" in pr_body([], [], {}, [], None)
+
+
+@pytest.mark.parametrize(
+    ("change", "fixed"),
+    [
+        ("LOSSY → PASS", True),
+        ("HANG → PASS", True),
+        ("WRONG → LOSSY", False),
+        ("PASS → LOSSY", False),
+        ("UNSUPPORTED → PASS", False),
+        ("absent → PASS", False),
+        ("PASS → absent", False),
+    ],
+)
+def test_pr_body_counts_only_a_failing_cell_that_passes_as_fixed(update, change, fixed):
+    old, new = (None if grade == "absent" else grade for grade in change.split(" → "))
+    cell = ("finish.text", "provider")
+    before, after = (saved({cell: grade} if grade else {}) for grade in (old, new))
+    changes = grade_changes(before, after, [])
+    found = sections(pr_body([replace(update, changes=changes, red=())], [], {}, [], None))
+    assert (change in found["Fixed cells"], change in found["Needs review"]) == (fixed, not fixed)
+
+
+def test_pr_body_without_updates_still_reports_skips_and_pins():
+    body = pr_body(
+        [], ["skipped other 3: conflict"], {"a": PinCheck("error", ("boom",))}, ["b"], None
+    )
+    found = sections(body)
+    assert found["Needs review"] == (
+        "- skipped other 3: conflict\n- a: committed pins: error\n  - boom"
+    )
+    assert "Upgrades" not in body
+
+
+OLD_SOURCE = "import a\n\ndef f():\n    return 1\n\ndef g():\n    return 2\n"
+
+
+@pytest.mark.parametrize(
+    ("anchor", "new", "expected"),
+    [
+        ("L3-L4", "# added\n" + OLD_SOURCE, "L4-L5"),
+        ("L3", "# added\n" + OLD_SOURCE, "L4"),
+        ("L3-L4", OLD_SOURCE, "L3-L4"),
+        ("L3-L4", OLD_SOURCE.replace("return 1", "return 3"), None),
+        ("L3-L4", OLD_SOURCE + OLD_SOURCE, None),
+        ("L2", OLD_SOURCE, None),
+        ("L7-L9", OLD_SOURCE, None),
+        ("L4-L3", OLD_SOURCE, None),
+        ("L0", OLD_SOURCE, None),
+        ("usage", OLD_SOURCE, None),
+    ],
+)
+def test_move_lines_needs_the_same_text_exactly_once(anchor, new, expected):
+    assert move_lines(anchor, OLD_SOURCE, new) == expected
+
+
+def test_heading_anchors_follow_github_rules():
+    text = "# The `beta` API, v2\n\n## Usage\n\ntext\n\n### Usage\n#not a heading\n"
+    assert heading_anchors(text) == {"the-beta-api-v2", "usage", "usage-1"}
+
+
+def test_update_links_moves_verified_links_only(monkeypatch):
+    raw = "https://raw.githubusercontent.com/o/r"
+    files = {
+        f"{raw}/v1.2/src/a.py": OLD_SOURCE,
+        f"{raw}/v1.3/src/a.py": "# added\n" + OLD_SOURCE.replace("return 2", "return 3"),
+        f"{raw}/v1.3/README.md": "# Usage\n",
+    }
+    requested = []
+
+    def fetch(url):
+        requested.append(url)
+        if url not in files:
+            raise OSError("HTTP 404")
+        return files[url]
+
+    monkeypatch.setattr(weekly, "fetch_text", fetch)
+    link = "https://github.com/o/r/blob"
+    text, stale = update_links(
+        f"({link}/v1.2/src/a.py#L3-L4), {link}/v1.2/src/a.py. {link}/v1.2/src/a.py#L6-L7 "
+        f"{link}/v1.2/README.md#usage {link}/v1.2/README.md#gone {link}/v1.2/gone.py "
+        f"{link}/v1.2/gone.py {link}/main/src/a.py {link}/v1.20/src/a.py",
+        "1.2",
+        "1.3",
+    )
+    assert text == (
+        f"({link}/v1.3/src/a.py#L4-L5), {link}/v1.3/src/a.py. {link}/v1.2/src/a.py#L6-L7 "
+        f"{link}/v1.3/README.md#usage {link}/v1.2/README.md#gone {link}/v1.2/gone.py "
+        f"{link}/v1.2/gone.py {link}/main/src/a.py {link}/v1.20/src/a.py"
+    )
+    assert stale == (
+        f"{link}/v1.2/src/a.py#L6-L7 (the linked lines changed in v1.3)",
+        f"{link}/v1.2/README.md#gone (no such heading at v1.3)",
+        f"{link}/v1.2/gone.py (can't read the file at v1.3)",
+    )
+    assert len(requested) == len(set(requested))
 
 
 @pytest.fixture
@@ -370,6 +486,33 @@ def test_bump_harness_restores_head_pins_and_results(weekly_repo, monkeypatch, c
     assert weekly.git(root, "status", "--porcelain") == ""
 
 
+def test_bump_updates_links_before_the_run(weekly_repo, monkeypatch):
+    root, _ = weekly_repo
+    path = root / "shims/python/sample/wiretruth-shim.json"
+    link = "https://github.com/o/r/blob"
+    manifest = json.loads(path.read_text())
+    manifest["docs"] = [f"{link}/v1/a.md", f"{link}/v1/b.md"]
+    path.write_text(json.dumps(manifest, indent=2) + "\n")
+    weekly.commit(root, "test: links", str(path))
+
+    def fetch(url):
+        if url.endswith("b.md"):
+            raise OSError("HTTP 404")
+        return "text"
+
+    def run(root, name, flag):
+        assert f"{link}/v2/a.md" in path.read_text()
+        write_weekly_results(root)
+        return subprocess.CompletedProcess([], 0, "", "")
+
+    monkeypatch.setattr(weekly, "fetch_text", fetch)
+    monkeypatch.setattr(weekly, "offline_run", run)
+    outcome = weekly.bump(root, "sample", [])
+    assert isinstance(outcome, Update)
+    assert outcome.stale_links == (f"{link}/v1/b.md (can't read the file at v2)",)
+    assert weekly.git(root, "status", "--porcelain") == ""
+
+
 @pytest.mark.parametrize("success", [True, False], ids=["blocked-results", "skipped-release"])
 def test_main_writes_artifacts_and_outputs(weekly_repo, tmp_path, monkeypatch, success):
     root, _ = weekly_repo
@@ -393,7 +536,7 @@ def test_main_writes_artifacts_and_outputs(weekly_repo, tmp_path, monkeypatch, s
     assert (out / "weekly.bundle").exists() is success
     assert (out / "blocked").exists() is success
     body = (out / "pr-body.md").read_text()
-    assert "- sample: matches" in body
+    assert "committed pins" not in body
     assert summary.read_text() == body
     if success:
         assert "`truncation.text-stream` over `openai-chat`: WRONG" in body
@@ -402,3 +545,38 @@ def test_main_writes_artifacts_and_outputs(weekly_repo, tmp_path, monkeypatch, s
     lines = output.read_text().splitlines()
     assert f"changed={'true' if success else 'false'}" in lines
     assert any(line.startswith("date=") for line in lines)
+
+
+def test_same_run_compares_pins_and_grades_only(weekly_repo):
+    root, _ = weekly_repo
+    script = Path(__file__).resolve().parents[2] / ".github/weekly/same_run.py"
+    manifest = root / "shims/python/sample/wiretruth-shim.json"
+    base = weekly.git(root, "rev-parse", "HEAD")
+
+    def branch(name, *, pin="2", grade="WRONG", note="", results=True):
+        weekly.git(root, "checkout", "--quiet", "-b", name, base)
+        document = json.loads(manifest.read_text())
+        document["packages"]["sample-sdk"] = pin
+        document["config_notes"] = [note]
+        manifest.write_text(json.dumps(document))
+        if results:
+            saved_results = json.loads(write_weekly_results(root).read_text())
+            saved_results["cells"][0]["grade"] = grade
+            (root / f"results/sample/{pin}.json").write_text(json.dumps(saved_results))
+        weekly.commit(root, f"test: {name}", ".")
+
+    def same(new, pending):
+        command = [sys.executable, "-I", str(script), base, new, pending]
+        return subprocess.run(command, cwd=root, check=False).returncode == 0
+
+    branch("new")
+    branch("reviewed", note="edited during review")
+    branch("newer-release", pin="3")
+    branch("other-grade", grade="PASS")
+    branch("no-results", results=False)
+    assert same("new", "reviewed")
+    assert not same("new", "newer-release")
+    assert not same("new", "other-grade")
+    assert not same("new", "no-results")
+    assert not same("new", "missing-branch")
+    assert not same(base, base)
