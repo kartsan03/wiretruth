@@ -40,7 +40,7 @@ defaults:
     shell: bash
 
 env:
-  REVIEW_MODEL: claude-sonnet-5-5
+  REVIEW_MODEL: claude-sonnet-5-6
   REVIEW_DIR: /home/runner/review
   NUMBER: ${{ github.event.issue.number || inputs.number }}
   REPO: ${{ github.repository }}
