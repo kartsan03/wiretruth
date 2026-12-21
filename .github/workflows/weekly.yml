@@ -7,6 +7,9 @@ name: weekly
 # WT_BOT_TOKEN: a fine-grained personal access token for this repository only, with Contents and
 # Pull requests read and write, stored as a secret of the `weekly` environment (deployments from
 # `main` only). The `blocked` label must exist.
+#
+# `open-pr` never touches an existing branch or PR. If an open weekly PR already has the same pins,
+# grades and requirement statuses, it links that PR in the summary instead of opening another one.
 
 on:
   schedule:
@@ -105,6 +108,23 @@ jobs:
               exit 1
             fi
           done < "$RUNNER_TEMP/weekly-paths"
+          # An open weekly PR from this repository with the same pins, grades and statuses is enough.
+          gh pr list --state open --base main --limit 100 --json url,headRefName,isCrossRepository --jq '.[]
+            | select((.isCrossRepository | not) and (.headRefName | startswith("results/weekly-")))
+            | [.headRefName, .url] | @tsv' > "$RUNNER_TEMP/open-weekly" || echo "Couldn't list the open PRs." >&2
+          others=()
+          while IFS=$'\t' read -r ref pending; do
+            # The branch can disappear after the listing, when its PR is merged or closed.
+            git fetch --quiet origin "refs/heads/$ref" || continue
+            if python3 -I .github/weekly/same_run.py HEAD weekly FETCH_HEAD; then
+              echo "$pending already has these pins, grades and requirement statuses, so no new PR." | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            others+=("$pending")
+          done < "$RUNNER_TEMP/open-weekly"
+          if [ "${#others[@]}" -gt 0 ]; then
+            { printf '\n## Other open weekly PRs\n\n'; printf -- '- %s\n' "${others[@]}"; } >> "$artifact/pr-body.md"
+          fi
           branch="results/weekly-${WEEKLY_DATE}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           git push --quiet "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
             "weekly:refs/heads/${branch}"

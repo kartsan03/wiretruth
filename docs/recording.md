@@ -93,7 +93,8 @@ over, after lint passed.
 The `gemini` provider uses [GenerateContent](https://ai.google.dev/api/generate-content), with the model in
 `/v1beta/models/<model>:generateContent`. Streaming uses `:streamGenerateContent?alt=sse` and stores SSE
 events. Replay matches the path without query parameters, including model globs such as
-`/v1beta/models/*:streamGenerateContent`. Both selected models offer a
+`/v1beta/models/*:streamGenerateContent`. google-genai 3.x sends the same requests to `/v1/models/…`, so replay
+serves the `/v1beta` recordings there too. Both selected models offer a
 [free tier](https://ai.google.dev/gemini-api/docs/pricing), subject to availability and quota.
 
 Store `GEMINI_API_KEY` in the same `recording` environment, using

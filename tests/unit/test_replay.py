@@ -187,6 +187,30 @@ def test_exchanges_are_served_in_order_and_the_last_repeats() -> None:
     assert [request.exchange for request in server.request_log] == [0, 1, 1]
 
 
+@pytest.mark.parametrize("version", ["v1beta", "v1"], ids=["google-genai-2", "google-genai-3"])
+def test_gemini_recordings_answer_under_both_api_versions(version: str) -> None:
+    models = f"/{version}/models/gemini-3.5-flash-lite"
+    recorded = "/v1beta/models/gemini-3.5-flash-lite:generateContent"
+    fixture = replace(
+        _sample("derived-retry"), exchanges=(_exchange(recorded, kind="text", data="ok"),)
+    )
+    with ReplayServer(fixture) as server:
+        assert _post(server, f"{models}:countTokens")[0] == 404
+        assert _post(server, f"/{version}/models/other:generateContent")[0] == 404
+        assert _post(server, f"/x/{version}/models/gemini-3.5-flash-lite:generateContent")[0] == 404
+        assert _post(server, "/v2/models/gemini-3.5-flash-lite:generateContent")[0] == 404
+        assert _post(server, f"{models}:generateContent")[0] == 200
+    log = server.request_log
+    assert [request.exchange for request in log] == [None] * 4 + [0]
+    assert log[-1].path == f"{models}:generateContent", "the log keeps the path as sent"
+
+
+def test_only_gemini_has_a_second_path() -> None:
+    exchange = _exchange("/v1beta/models/m:generateContent", kind="text", data="ok")
+    with ReplayServer(_fixture(exchange)) as server:
+        assert _post(server, "/v1/models/m:generateContent")[0] == 404
+
+
 def test_a_request_that_matches_nothing_gets_a_404_and_is_logged() -> None:
     fixture = _fixture(_exchange(CHAT, kind="json", data={"ok": True}))
     with ReplayServer(fixture) as server:

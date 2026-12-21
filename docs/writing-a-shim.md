@@ -71,7 +71,7 @@ provider's clients expect:
 |---|---|---|
 | `openai-chat`, `openai-responses`, `ollama-openai` | `http://127.0.0.1:<port>/v1` | `/chat/completions`, `/responses` |
 | `anthropic` | `http://127.0.0.1:<port>` | `/v1/messages` |
-| `gemini` | `http://127.0.0.1:<port>` | `/v1beta/models/<model>:generateContent` |
+| `gemini` | `http://127.0.0.1:<port>` | `/v1beta/models/<model>:generateContent`, or the same under `/v1` |
 | `ollama` | `http://127.0.0.1:<port>` | `/api/chat` |
 
 If the library wants a different form, say so in the manifest's `providers` entry.
