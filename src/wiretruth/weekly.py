@@ -20,8 +20,9 @@ from wiretruth import envs, formats, results
 from wiretruth.formats import JsonObject, ShimManifest
 from wiretruth.runner import GLYPHS
 
-# google-genai 3.x sends Gemini requests replay cannot match, so every Gemini cell is HARNESS.
-HOLDS = {"google-genai": "<3"}
+# Version limits for companion packages whose latest release the harness can't grade yet, such as
+# {"google-genai": "<3"}.
+HOLDS: Mapping[str, str] = {}
 
 
 @dataclass(frozen=True)

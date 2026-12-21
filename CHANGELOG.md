@@ -12,6 +12,8 @@ finding).
 ## [Unreleased]
 
 ### Changed
+- Replay serves Gemini recordings under `/v1/models/` as well as `/v1beta/models/`, because google-genai 3.x calls
+  the same methods with the same bodies there. The weekly job no longer holds google-genai below 3.
 - The README opens with a truncation example, explains coverage and links directly to the live matrix.
   Weekly results PRs no longer request a screenshot refresh.
 - `docs/validation.md`: the LiteLLM [#46542](https://github.com/BerriAI/litellm/issues/46542) row now includes

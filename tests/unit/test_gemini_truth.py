@@ -441,6 +441,9 @@ def test_request_defaults_registry_auth_and_paths():
     assert stream.headers["Accept"] == "text/event-stream"
     assert gemini.requested_stream(stream.path, stream.body)
     assert gemini.requested_stream(STREAM_PATH, {})
+    assert gemini.requested_stream(STREAM_PATH.replace("/v1beta/", "/v1/"), {})
+    assert not gemini.requested_stream(PATH.replace("/v1beta/", "/v1/"), {})
+    assert not gemini.requested_stream(STREAM_PATH.replace("/v1beta/", "/v2/"), {})
     assert not gemini.requested_stream(PATH, {"stream": True})
     assert not gemini.requested_stream("/v1beta/interactions", {})
 
