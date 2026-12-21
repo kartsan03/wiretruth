@@ -136,8 +136,8 @@ truncation.structured-output openai-responses
   SHOULD text-reported: NOT_OBSERVABLE: text.value=null (absent); truth.text="{\"islands\":[{\"name\":\"Κρήτη\",\"sea\":\"Κρητικό Πέ"
   SHOULD usage-reported: NOT_OBSERVABLE: usage.input=null (absent); truth.usage.input=68; usage.output=null (absent); truth.usage.output=24
 
-any-llm 1.57.0: 16 cells, 15 PASS, 1 LOSSY
-stderr: .wiretruth/runs/20261208T092231.556141Z
+any-llm 1.59.2: 16 cells, 15 PASS, 1 LOSSY
+stderr: .wiretruth/runs/20261221T213100.312289Z
 ```
 
 That LOSSY row is the same cell shown in the Why table above.

@@ -17,6 +17,8 @@ finding).
 - `docs/validation.md`: the LiteLLM [#46542](https://github.com/BerriAI/litellm/issues/46542) row now includes
   the `gemini` cell, fixed by [#53187](https://github.com/BerriAI/litellm/pull/53187) in 1.112.0 (PASS in the
   1.112.2 results).
+- Upstream tracking: LiteLLM [#33678](https://github.com/BerriAI/litellm/issues/33678) is `released` since 1.111.0.
+  Its cell stays WRONG because of [#46543](https://github.com/BerriAI/litellm/issues/46543).
 
 ### Results
 - any-llm 1.59.2: 92 PASS, 1 LOSSY, 6 WRONG and 1 UNSUPPORTED of 100 cells
