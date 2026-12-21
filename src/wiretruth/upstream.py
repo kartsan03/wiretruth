@@ -125,12 +125,18 @@ def assess(
         for url in (entry["issue"], entry["pr"])
         if isinstance(url, str) and url in states and states[url] != "open"
     ]
-    if not facts or (status == "fix-merged" and "merged" in facts[-1]):
+    if not facts:
         return None
+    if status == "fix-merged" and states.get(cast(str, entry["pr"])) == "merged":
+        advice = (
+            "Check whether that release has the fix. If it does, set `released` and `fixed_in`, "
+            "and track what still fails"
+        )
+    else:
+        advice = "This doesn't prove a fix: read why, and don't set `fixed_in`"
     return (
         f"{' and '.join(facts)}, but not every cell passes in {latest.version}: "
-        f"{describe(grades)}. "
-        "This doesn't prove a fix: read why, and don't set `fixed_in`"
+        f"{describe(grades)}. {advice}"
     )
 
 
@@ -164,7 +170,7 @@ def report(root: Path, get: Fetch) -> tuple[str, bool]:
         for other in entries:
             if other["library"] == library and other["status"] != "released":
                 explained |= cells(other)
-        name = f"{library}, {short_name(cast(str, entry['issue'] or entry['pr']))}"
+        name = f"{library}, {short_name(cast(str, entry['issue'] or entry['pr'] or 'no link'))}"
         finding = assess(entry, history[library], states, explained)
         if finding:
             checks.append(f"- {name}: {finding}.")

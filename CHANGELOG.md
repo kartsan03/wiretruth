@@ -12,8 +12,8 @@ finding).
 ## [Unreleased]
 
 ### Added
-- A weekly `upstream` job compares `results/upstream.json` with the linked issues, pull requests and committed
-  results, and lists entries to check in its summary. It never edits a status.
+- An `upstream` job compares `results/upstream.json` with the linked issues, pull requests and committed results,
+  weekly and when results change on main. Its summary lists entries to check. It never edits a status.
 
 ### Changed
 - Weekly results PRs list what needs review first, then fixed cells and routine upgrades. The job moves

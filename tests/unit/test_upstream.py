@@ -76,7 +76,16 @@ def test_a_closed_issue_with_a_failing_cell_is_not_a_fix(state):
 def test_a_merged_pull_request_with_a_failing_cell_is_not_a_fix():
     history, states = [saved("1", "WRONG")], {ISSUE: "open", PULL: "merged"}
     assert "o/r#2 is merged, but not every cell passes" in assess(entry(pr=PULL), history, states)
-    assert assess(entry("fix-merged", pr=PULL), history, states) is None
+
+
+def test_a_merged_fix_is_listed_until_someone_checks_the_release():
+    history, states = [saved("1", "WRONG")], {ISSUE: "closed as completed", PULL: "merged"}
+    finding = assess(entry("fix-merged", pr=PULL), history, states)
+    assert f"o/r#2 is merged, but not every cell passes in 1: {RED}" in finding
+    assert "Check whether that release has the fix" in finding
+    # The issue was closed, but nothing shows that the pull request was merged.
+    finding = assess(entry("fix-merged", pr=PULL), history, {ISSUE: "closed as completed"})
+    assert "don't set `fixed_in`" in finding
 
 
 @pytest.mark.parametrize("state", ["open", "closed as completed"])
@@ -202,6 +211,18 @@ def test_report_lists_a_link_it_does_not_know(repo):
 def test_report_checks_a_disputed_entry(repo):
     text, _ = report(repo(entry("disputed")), lambda url: {"state": "closed"})
     assert "- sample, o/r#1: o/r#1 is closed as completed, but not every cell passes" in text
+
+
+@pytest.mark.parametrize("issue", [ISSUE, None])
+def test_report_flags_a_released_fix_that_fails_again(repo, issue):
+    other = repo() / "results/other"
+    other.mkdir()
+    (other / "1.10.0.json").write_text("{}")
+    # The open report belongs to another library, so it doesn't explain the cell.
+    root = repo(entry("released", issue=issue), entry(library="other"))
+    text, _ = report(root, lambda url: {"state": "open"})
+    name = "o/r#1" if issue else "no link"
+    assert f"- sample, {name}: `released`, but still failing in 1.10.0: {RED}." in text
 
 
 def test_report_skips_settled_entries_and_their_requests(repo):
