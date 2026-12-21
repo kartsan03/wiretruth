@@ -9,6 +9,7 @@ import json
 import os
 import re
 from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Set as AbstractSet
 from http.client import HTTPException
 from pathlib import Path
 from typing import cast
@@ -18,9 +19,11 @@ from wiretruth.formats import JsonObject, load_document
 from wiretruth.results import SavedResults, load_results_grades
 from wiretruth.site.build import _version_key
 
-ITEM = re.compile(r"https://github\.com/([\w.-]+/[\w.-]+)/(?:issues|pull)/(\d+)")
-UNRESOLVED = ("reported", "confirmed", "fix-merged")
+ITEM = re.compile(r"https://github\.com/([\w.-]+/[\w.-]+)/(?:issues|pull)/(\d+)(?:[/?#].*)?")
+UNRESOLVED = ("reported", "confirmed", "fix-merged", "disputed")
+RED = ("WRONG", "CRASH", "HANG")
 
+Cell = tuple[str, str]
 Fetch = Callable[[str], JsonObject]
 
 
@@ -33,16 +36,17 @@ def fetch(url: str) -> JsonObject:
 
 
 def short_name(url: str) -> str:
+    """Return ``owner/repo#number``, or the URL itself if it isn't a GitHub item."""
     match = ITEM.fullmatch(url)
-    if match is None:
-        raise ValueError(f"not a GitHub issue or pull request: {url}")
-    return f"{match[1]}#{match[2]}"
+    return f"{match[1]}#{match[2]}" if match else url
 
 
 def item_state(url: str, get: Fetch) -> str:
     """Return ``open``, ``merged``, ``closed`` (a pull request) or ``closed as <reason>``."""
-    repo, number = short_name(url).split("#")
-    document = get(f"https://api.github.com/repos/{repo}/issues/{number}")
+    match = ITEM.fullmatch(url)
+    if match is None:
+        raise ValueError("not a GitHub issue or pull request")
+    document = get(f"https://api.github.com/repos/{match[1]}/issues/{match[2]}")
     pull = document.get("pull_request")
     if isinstance(pull, dict):
         return "merged" if pull.get("merged_at") else cast(str, document["state"])
@@ -51,7 +55,7 @@ def item_state(url: str, get: Fetch) -> str:
     return f"closed as {cast(str, document.get('state_reason') or 'completed').replace('_', ' ')}"
 
 
-def cells(entry: JsonObject) -> set[tuple[str, str]]:
+def cells(entry: JsonObject) -> set[Cell]:
     return {
         (scenario, provider)
         for scenario in cast(list[str], entry["scenarios"])
@@ -59,13 +63,22 @@ def cells(entry: JsonObject) -> set[tuple[str, str]]:
     }
 
 
-def failing(entry: JsonObject, saved: SavedResults) -> list[str]:
-    """Describe the entry's cells that don't pass in one results file."""
-    return [
-        f"`{scenario}` over `{provider}` {saved.grades[scenario, provider].grade}"
-        for scenario, provider in sorted(cells(entry) & saved.grades.keys())
-        if saved.grades[scenario, provider].grade != "PASS"
-    ]
+def not_passing(entry: JsonObject, saved: SavedResults) -> dict[Cell, str]:
+    """Return the grade of each of the entry's cells that doesn't pass in one results file.
+
+    A cell the file doesn't have counts as ``missing``: nothing shows that it passes.
+    """
+    grades = {
+        cell: saved.grades[cell].grade if cell in saved.grades else "missing"
+        for cell in sorted(cells(entry))
+    }
+    return {cell: grade for cell, grade in grades.items() if grade != "PASS"}
+
+
+def describe(grades: Mapping[Cell, str]) -> str:
+    return "; ".join(
+        f"`{scenario}` over `{provider}` {grade}" for (scenario, provider), grade in grades.items()
+    )
 
 
 def passing_since(
@@ -74,7 +87,7 @@ def passing_since(
     """Return the first tested release of the current all-pass streak and the one before it."""
     first = before = None
     for saved in reversed(history):
-        if failing(entry, saved) or not cells(entry) & saved.grades.keys():
+        if not_passing(entry, saved):
             before = saved
             break
         first = saved
@@ -82,24 +95,27 @@ def passing_since(
 
 
 def assess(
-    entry: JsonObject, history: Sequence[SavedResults], states: Mapping[str, str], covered: bool
+    entry: JsonObject,
+    history: Sequence[SavedResults],
+    states: Mapping[str, str],
+    explained: AbstractSet[Cell] = frozenset(),
 ) -> str | None:
     """Return what to check for one entry, or None.
 
-    ``covered`` means that another entry explains the cells. A ``released`` fix can leave a cell
-    LOSSY, so only WRONG, CRASH and HANG count against it.
+    ``explained`` holds the cells that another entry accounts for. A ``released`` fix can leave a
+    cell LOSSY, so only WRONG, CRASH and HANG count against it.
     """
     latest, status = history[-1], cast(str, entry["status"])
-    red = failing(entry, latest)
+    grades = not_passing(entry, latest)
     if status == "released":
-        red = [cell for cell in red if not cell.endswith(" LOSSY")]
-        if red and not covered:
-            return f"`released`, but still failing in {latest.version}: {'; '.join(red)}"
-        return None
+        red = {cell: g for cell, g in grades.items() if g in RED and cell not in explained}
+        return (
+            f"`released`, but still failing in {latest.version}: {describe(red)}" if red else None
+        )
     since = passing_since(entry, history)
     if since:
         first, before = since
-        change = f" ({'; '.join(failing(entry, before))} in {before.version})" if before else ""
+        change = f" ({describe(not_passing(entry, before))} in {before.version})" if before else ""
         return (
             f"every cell passes since {first.version}{change}. Rule out a changed scenario or "
             "shim, find the release with the fix, then set `released` and `fixed_in`"
@@ -112,7 +128,8 @@ def assess(
     if not facts or (status == "fix-merged" and "merged" in facts[-1]):
         return None
     return (
-        f"{' and '.join(facts)}, but {latest.version} still fails: {'; '.join(red)}. "
+        f"{' and '.join(facts)}, but not every cell passes in {latest.version}: "
+        f"{describe(grades)}. "
         "This doesn't prove a fix: read why, and don't set `fixed_in`"
     )
 
@@ -143,13 +160,12 @@ def report(root: Path, get: Fetch) -> tuple[str, bool]:
         if entry["status"] not in (*UNRESOLVED, "released"):
             continue
         library = cast(str, entry["library"])
-        explained: set[tuple[str, str]] = set()
+        explained: set[Cell] = set()
         for other in entries:
             if other["library"] == library and other["status"] != "released":
                 explained |= cells(other)
-        covered = cells(entry) <= explained
         name = f"{library}, {short_name(cast(str, entry['issue'] or entry['pr']))}"
-        finding = assess(entry, history[library], states, covered)
+        finding = assess(entry, history[library], states, explained)
         if finding:
             checks.append(f"- {name}: {finding}.")
         elif entry["status"] in UNRESOLVED:

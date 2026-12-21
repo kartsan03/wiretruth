@@ -6,23 +6,27 @@ import pytest
 from wiretruth import upstream
 from wiretruth.results import SavedResults
 from wiretruth.runner import ExpectedGrade
-from wiretruth.upstream import assess, item_state, passing_since, report
+from wiretruth.upstream import assess, item_state, passing_since, report, short_name
 
 ISSUE = "https://github.com/o/r/issues/1"
 PULL = "https://github.com/o/r/pull/2"
 CELL = ("stream.utf8", "gemini")
+OTHER = ("stream.utf8", "ollama")
 RED = "`stream.utf8` over `gemini` WRONG"
 
 
-def saved(version, grade, cell=CELL):
-    return SavedResults("sample", version, {}, {cell: ExpectedGrade(grade, {})})
+def saved(version, grade, cell=CELL, **more):
+    grades = {cell: grade} | ({OTHER: more["other"]} if more else {})
+    return SavedResults(
+        "sample", version, {}, {key: ExpectedGrade(value, {}) for key, value in grades.items()}
+    )
 
 
-def entry(status="reported", *, pr=None, issue=ISSUE, library="sample"):
+def entry(status="reported", *, pr=None, issue=ISSUE, library="sample", providers=(CELL[1],)):
     return {
         "library": library,
         "scenarios": [CELL[0]],
-        "providers": [CELL[1]],
+        "providers": list(providers),
         "issue": issue,
         "pr": pr,
         "status": status,
@@ -56,37 +60,61 @@ def test_item_state(document, state):
     assert requested == ["https://api.github.com/repos/o/r/issues/2"]
 
 
+@pytest.mark.parametrize("suffix", ["", "/", "#issuecomment-3", "/files", "?tab=files#diff-1"])
+def test_links_into_an_item_name_the_item(suffix):
+    assert short_name(PULL + suffix) == "o/r#2"
+    assert item_state(PULL + suffix, lambda url: {"state": "open"}) == "open"
+
+
 @pytest.mark.parametrize("state", ["closed as not planned", "closed as completed"])
 def test_a_closed_issue_with_a_failing_cell_is_not_a_fix(state):
-    finding = assess(entry(), [saved("1", "WRONG")], {ISSUE: state}, False)
-    assert f"o/r#1 is {state}, but 1 still fails: {RED}" in finding
+    finding = assess(entry(), [saved("1", "WRONG")], {ISSUE: state})
+    assert f"o/r#1 is {state}, but not every cell passes in 1: {RED}" in finding
     assert "don't set `fixed_in`" in finding
 
 
 def test_a_merged_pull_request_with_a_failing_cell_is_not_a_fix():
     history, states = [saved("1", "WRONG")], {ISSUE: "open", PULL: "merged"}
-    assert "o/r#2 is merged, but 1 still fails" in assess(entry(pr=PULL), history, states, False)
-    assert assess(entry("fix-merged", pr=PULL), history, states, False) is None
+    assert "o/r#2 is merged, but not every cell passes" in assess(entry(pr=PULL), history, states)
+    assert assess(entry("fix-merged", pr=PULL), history, states) is None
 
 
 @pytest.mark.parametrize("state", ["open", "closed as completed"])
 def test_passing_cells_are_found_without_a_linked_fix(state):
     history = [saved("1", "WRONG"), saved("2", "PASS"), saved("3", "PASS")]
-    finding = assess(entry(), history, {ISSUE: state}, False)
+    finding = assess(entry(), history, {ISSUE: state})
     assert f"every cell passes since 2 ({RED} in 1)" in finding
     assert "Rule out a changed scenario or shim" in finding
 
 
 def test_an_open_report_with_a_failing_cell_needs_nothing():
-    assert assess(entry(), [saved("1", "WRONG")], {ISSUE: "open"}, False) is None
+    assert assess(entry(), [saved("1", "WRONG")], {ISSUE: "open"}) is None
+
+
+def test_a_missing_cell_is_not_a_pass():
+    both = entry(providers=[CELL[1], OTHER[1]])
+    assert assess(both, [saved("1", "PASS")], {ISSUE: "open"}) is None
+    finding = assess(both, [saved("1", "PASS")], {ISSUE: "closed as completed"})
+    assert "not every cell passes in 1: `stream.utf8` over `ollama` missing" in finding
+    finding = assess(both, [saved("1", "PASS"), saved("2", "PASS", other="PASS")], {ISSUE: "open"})
+    assert "every cell passes since 2 (`stream.utf8` over `ollama` missing in 1)" in finding
 
 
 @pytest.mark.parametrize(
-    ("grade", "covered", "flagged"),
-    [("WRONG", False, True), ("WRONG", True, False), ("LOSSY", False, False), ("PASS", 0, False)],
+    ("grade", "explained", "flagged"),
+    [
+        ("WRONG", set(), True),
+        ("CRASH", {OTHER}, True),
+        ("WRONG", {CELL}, False),
+        ("LOSSY", set(), False),
+        ("UNSUPPORTED", set(), False),
+        ("HARNESS", set(), False),
+        ("PASS", set(), False),
+    ],
 )
-def test_a_released_fix_is_flagged_only_for_an_unexplained_red_cell(grade, covered, flagged):
-    finding = assess(entry("released"), [saved("2", grade)], {}, covered)
+def test_a_released_fix_is_flagged_only_for_an_unexplained_red_cell(grade, explained, flagged):
+    released = entry("released", providers=[CELL[1], OTHER[1]])
+    finding = assess(released, [saved("2", grade, other="PASS")], {}, explained)
     assert (finding is not None) is flagged
 
 
@@ -139,7 +167,8 @@ def test_report_orders_versions_and_reads_each_item_once(repo):
     text, complete = report(repo(entry(), entry("confirmed")), get)
     assert complete and len(requested) == 1
     assert (
-        text.count("- sample, o/r#1: o/r#1 is closed as not planned, but 1.10.0 still fails") == 2
+        text.count("- sample, o/r#1: o/r#1 is closed as not planned, but not every cell passes")
+        == 2
     )
     assert "## Unresolved, nothing new\n\nnone" in text and "Not read" not in text
 
@@ -160,6 +189,19 @@ def test_report_says_what_it_could_not_read(repo, error):
     text, complete = report(repo(entry()), get)
     assert not complete
     assert f"## Not read\n\n- o/r#1: {error}" in text
+
+
+def test_report_lists_a_link_it_does_not_know(repo):
+    link = "https://example.com/bugs/1"
+    text, complete = report(repo(entry(issue=link)), lambda url: pytest.fail("unexpected request"))
+    assert not complete
+    assert f"- sample, {link}: `reported`" in text
+    assert f"## Not read\n\n- {link}: not a GitHub issue or pull request" in text
+
+
+def test_report_checks_a_disputed_entry(repo):
+    text, _ = report(repo(entry("disputed")), lambda url: {"state": "closed"})
+    assert "- sample, o/r#1: o/r#1 is closed as completed, but not every cell passes" in text
 
 
 def test_report_skips_settled_entries_and_their_requests(repo):
