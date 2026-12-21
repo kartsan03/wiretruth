@@ -27,7 +27,7 @@ HOLDS = {"google-genai": "<3"}
 FIXED = re.compile(r"` (?:LOSSY|WRONG|CRASH|HANG) → PASS\b")
 SOURCE_LINK = re.compile(
     r"https://github\.com/(?P<repo>[\w.-]+/[\w.-]+)/blob/(?P<ref>[\w.+-]+)/"
-    r"(?P<path>[\w./@+-]*\w)(?:#(?P<anchor>[\w-]+))?"
+    r"(?P<path>[\w./@+-]*\w)(?P<query>\?[\w=&-]+)?(?:#(?P<anchor>[\w-]+))?"
 )
 
 
@@ -71,7 +71,10 @@ def heading_anchors(markdown: str) -> set[str]:
 
 
 def move_lines(anchor: str, old: str, new: str) -> str | None:
-    """Return the line anchor of the same text in ``new``, if it occurs exactly once."""
+    """Return the line anchor of the same text in ``new``, if both files have it exactly once.
+
+    With a second copy in ``old``, the one left in ``new`` might not be the linked one.
+    """
     match = re.fullmatch(r"L(\d+)(?:-L(\d+))?", anchor)
     if match is None:
         return None
@@ -80,8 +83,12 @@ def move_lines(anchor: str, old: str, new: str) -> str | None:
     block, lines = old.splitlines()[first - 1 : first - 1 + size], new.splitlines()
     if first < 1 or size < 1 or len(block) != size or not any(line.strip() for line in block):
         return None
-    found = [i + 1 for i in range(len(lines) - size + 1) if lines[i : i + size] == block]
-    if len(found) != 1:
+
+    def starts(source: list[str]) -> list[int]:
+        return [i + 1 for i in range(len(source) - size + 1) if source[i : i + size] == block]
+
+    found = starts(lines)
+    if len(found) != 1 or len(starts(old.splitlines())) != 1:
         return None
     return f"L{found[0]}" + (f"-L{found[0] + size - 1}" if match[2] else "")
 
@@ -92,6 +99,8 @@ def update_links(text: str, old: str, new: str) -> tuple[str, tuple[str, ...]]:
     A linked line range moves only with identical text. Every other link stays on the old
     release, where it's still correct, and is returned for review with the reason.
     """
+    if old == new:
+        return text, ()
     stale: dict[str, None] = {}
     sources: dict[str, str | None] = {}
 
@@ -122,7 +131,7 @@ def update_links(text: str, old: str, new: str) -> tuple[str, tuple[str, ...]]:
         if reason:
             stale[f"{match[0]} ({reason})"] = None
             return match[0]
-        url = f"https://github.com/{repo}/blob/{new_ref}/{path}"
+        url = f"https://github.com/{repo}/blob/{new_ref}/{path}{match['query'] or ''}"
         return url + (f"#{moved}" if moved else "")
 
     return SOURCE_LINK.sub(replace, text), tuple(stale)

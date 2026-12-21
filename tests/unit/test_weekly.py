@@ -352,6 +352,7 @@ OLD_SOURCE = "import a\n\ndef f():\n    return 1\n\ndef g():\n    return 2\n"
         ("L3-L4", OLD_SOURCE, "L3-L4"),
         ("L3-L4", OLD_SOURCE.replace("return 1", "return 3"), None),
         ("L3-L4", OLD_SOURCE + OLD_SOURCE, None),
+        ("L3-L4", "", None),
         ("L2", OLD_SOURCE, None),
         ("L7-L9", OLD_SOURCE, None),
         ("L4-L3", OLD_SOURCE, None),
@@ -361,6 +362,11 @@ OLD_SOURCE = "import a\n\ndef f():\n    return 1\n\ndef g():\n    return 2\n"
 )
 def test_move_lines_needs_the_same_text_exactly_once(anchor, new, expected):
     assert move_lines(anchor, OLD_SOURCE, new) == expected
+
+
+def test_move_lines_does_not_jump_to_another_copy():
+    changed = OLD_SOURCE + OLD_SOURCE.replace("return 1", "return 3")
+    assert move_lines("L10-L11", OLD_SOURCE + OLD_SOURCE, changed) is None
 
 
 def test_heading_anchors_follow_github_rules():
@@ -373,6 +379,27 @@ def test_heading_anchors_skip_comments_in_fenced_code(fence):
     code = f"{fence}python\n# Retries\nclient.run()\n{fence}\n"
     assert heading_anchors(f"# A\n\n{code}\n## B\n\n{code}\n## C\n") == {"a", "b", "c"}
     assert heading_anchors(f"# A\n\n{fence}\n# never closed\n") == {"a"}
+
+
+def test_update_links_checks_the_lines_of_a_link_with_a_query(monkeypatch):
+    new = {"moved.md": "# added\n" + OLD_SOURCE, "changed.md": "other\n"}
+    monkeypatch.setattr(
+        weekly,
+        "fetch_text",
+        lambda url: OLD_SOURCE if "/v1.2/" in url else new[url.rpartition("/")[2]],
+    )
+    link = "https://github.com/o/r/blob"
+    text, stale = update_links(
+        f"{link}/v1.2/moved.md?plain=1#L3-L4 {link}/v1.2/changed.md?plain=1#L3-L4", "1.2", "1.3"
+    )
+    assert text == f"{link}/v1.3/moved.md?plain=1#L4-L5 {link}/v1.2/changed.md?plain=1#L3-L4"
+    assert stale == (f"{link}/v1.2/changed.md?plain=1#L3-L4 (the linked lines changed in v1.3)",)
+
+
+def test_update_links_leaves_a_companion_only_update_alone(monkeypatch):
+    monkeypatch.setattr(weekly, "fetch_text", lambda url: pytest.fail("unexpected download"))
+    link = "https://github.com/o/r/blob/v1.2/a.py#L1"
+    assert update_links(link, "1.2", "1.2") == (link, ())
 
 
 def test_update_links_keeps_a_link_when_the_download_breaks(monkeypatch):
