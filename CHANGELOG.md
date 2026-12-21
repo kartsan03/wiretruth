@@ -11,6 +11,10 @@ finding).
 
 ## [Unreleased]
 
+### Added
+- A weekly `upstream` job compares `results/upstream.json` with the linked issues, pull requests and committed
+  results, and lists entries to check in its summary. It never edits a status.
+
 ### Changed
 - The README opens with a truncation example, explains coverage and links directly to the live matrix.
   Weekly results PRs no longer request a screenshot refresh.
