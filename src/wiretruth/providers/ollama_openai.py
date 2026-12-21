@@ -1,7 +1,8 @@
 """ollama-openai: Ollama's OpenAI-compatible ``POST /v1/chat/completions``.
 
 Truth and transforms use the Chat Completions rules in ``openai_chat``. Requests use
-``max_tokens`` because Ollama ignores ``max_completion_tokens``. No API key is needed.
+``max_tokens`` because Ollama before v0.40.23 ignores ``max_completion_tokens``. No API key is
+needed.
 """
 
 from wiretruth.formats import Call

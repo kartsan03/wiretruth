@@ -21,6 +21,10 @@ finding).
 - Weekly results PRs list what needs review first, then fixed cells and routine upgrades. The job moves
   version-pinned source links in shim manifests when the linked text is unchanged, and doesn't open a second PR
   when an open one already has the same pins, grades and requirement statuses.
+- `request.max-tokens-ollama-openai` accepts the output limit as `max_tokens` or `max_completion_tokens`. Ollama's
+  OpenAI-compatible endpoint applies both since v0.40.23
+  ([ollama/ollama#20513](https://github.com/ollama/ollama/pull/20513)); before that it ignored
+  `max_completion_tokens`. The new `request_field_any_equals` check reads the request.
 - The README opens with a truncation example, explains coverage and links directly to the live matrix.
   Weekly results PRs no longer request a screenshot refresh.
 - `docs/validation.md`: the LiteLLM [#46542](https://github.com/BerriAI/litellm/issues/46542) row now includes
@@ -30,8 +34,10 @@ finding).
   Its cell stays WRONG because of [#46543](https://github.com/BerriAI/litellm/issues/46543), now `confirmed`.
 
 ### Results
-- any-llm 1.59.2: 92 PASS, 1 LOSSY, 6 WRONG and 1 UNSUPPORTED of 100 cells
-  ([results/any-llm/1.59.2.json](results/any-llm/1.59.2.json)). No grade changes from 1.57.0.
+- any-llm 1.59.2: 93 PASS, 1 LOSSY, 5 WRONG and 1 UNSUPPORTED of 100 cells
+  ([results/any-llm/1.59.2.json](results/any-llm/1.59.2.json)). Grade changes from 1.57.0:
+  `request.max-tokens-ollama-openai` over `ollama-openai` WRONG → PASS, because the scenario changed (see above).
+  any-llm sends the same request, and Ollama before v0.40.23 still ignores its limit.
 - litellm 1.114.2: 91 PASS, 8 WRONG and 1 UNSUPPORTED of 100 cells
   ([results/litellm/1.114.2.json](results/litellm/1.114.2.json)). No grade changes from 1.112.2.
 - openai-python 3.74.1: 47 PASS, 3 LOSSY and 50 UNSUPPORTED of 100 cells

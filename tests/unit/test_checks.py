@@ -280,6 +280,62 @@ CASES = [
         {"path": "stream", "value": True},
         "NOT_OBSERVABLE",
     ),
+    (
+        "request_field_any_equals",
+        OBS,
+        TRUTH,
+        (request({"max_tokens": 16}),),
+        {"paths": ["max_tokens", "max_completion_tokens"], "value": 16},
+        "SATISFIED",
+    ),
+    (
+        "request_field_any_equals",
+        OBS,
+        TRUTH,
+        (request({"max_completion_tokens": 16}),),
+        {"paths": ["max_tokens", "max_completion_tokens"], "value": 16},
+        "SATISFIED",
+    ),
+    (
+        "request_field_any_equals",
+        OBS,
+        TRUTH,
+        (request({"max_tokens": 16, "max_completion_tokens": 16}),),
+        {"paths": ["max_tokens", "max_completion_tokens"], "value": 16},
+        "SATISFIED",
+    ),
+    (
+        "request_field_any_equals",
+        OBS,
+        TRUTH,
+        (request({}),),
+        {"paths": ["max_tokens", "max_completion_tokens"], "value": 16},
+        "CONTRADICTED",
+    ),
+    (
+        "request_field_any_equals",
+        OBS,
+        TRUTH,
+        (request({"max_completion_tokens": 32}),),
+        {"paths": ["max_tokens", "max_completion_tokens"], "value": 16},
+        "CONTRADICTED",
+    ),
+    (
+        "request_field_any_equals",
+        OBS,
+        TRUTH,
+        (request({"max_tokens": 16, "max_completion_tokens": 32}),),
+        {"paths": ["max_tokens", "max_completion_tokens"], "value": 16},
+        "CONTRADICTED",
+    ),
+    (
+        "request_field_any_equals",
+        OBS,
+        TRUTH,
+        (request(),),
+        {"paths": ["max_tokens", "max_completion_tokens"], "value": 16},
+        "NOT_OBSERVABLE",
+    ),
     ("request_field_absent", OBS, TRUTH, (request({}),), {"path": "stream"}, "SATISFIED"),
     (
         "request_field_absent",
@@ -329,6 +385,7 @@ def test_registry_and_status_table_are_complete() -> None:
         "outcome_is_returned",
         "stream_not_reported_complete",
         "request_field_equals",
+        "request_field_any_equals",
         "request_field_absent",
         "request_count_at_most",
     }
@@ -383,6 +440,12 @@ def test_unknown_args_are_rejected_before_checking_observation(name: str) -> Non
         ("request_field_equals", {"path": "stream"}),
         ("request_field_equals", {"value": True}),
         ("request_field_absent", {}),
+        *[
+            ("request_field_any_equals", {"paths": value, "value": 16})
+            for value in (None, "a", [], ["a"], ["a", "a"], ["a", 1], ["a", "b."])
+        ],
+        ("request_field_any_equals", {"paths": ["a", "b"]}),
+        ("request_field_any_equals", {"value": 16}),
         *[("request_count_at_most", {"n": value}) for value in (-1, True, 1.0, "1", None)],
         ("request_count_at_most", {}),
     ],
@@ -909,6 +972,25 @@ def test_request_equals_checks_every_request(bodies: list[JsonValue], status: St
     )
     assert result.status == status
     assert "request[0]" in result.evidence and "request[1]" in result.evidence
+
+
+@pytest.mark.parametrize(
+    "bodies,status",
+    [
+        ([{"a": 1}, {"b": 1}], "SATISFIED"),
+        ([{"a": 1}, {}], "CONTRADICTED"),
+        ([None, {"b": 1}], "NOT_OBSERVABLE"),
+        ([None, {"b": 2}], "CONTRADICTED"),
+        ([{"a": 1, "b": None}], "CONTRADICTED"),
+        ([{"a": True}], "CONTRADICTED"),
+        ([], "NOT_OBSERVABLE"),
+    ],
+)
+def test_any_equals_checks_every_request(bodies: list[JsonValue], status: Status) -> None:
+    result = CHECKS["request_field_any_equals"](
+        OBS, TRUTH, tuple(map(request, bodies)), {"paths": ["a", "b"], "value": 1}
+    )
+    assert result.status == status
 
 
 def test_absent_checks_later_requests_and_zero_requests() -> None:

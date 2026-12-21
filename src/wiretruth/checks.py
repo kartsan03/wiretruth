@@ -72,6 +72,16 @@ def _path_arg(args: JsonObject) -> str:
     return value
 
 
+def _paths_arg(args: JsonObject) -> list[str]:
+    value = args["paths"]
+    if not isinstance(value, list) or len(value) < 2:
+        raise ValueError("paths must be a list of at least two dotted paths")
+    paths = [_path_arg({"path": item}) for item in value]
+    if len(set(paths)) != len(paths):
+        raise ValueError("paths must not repeat")
+    return paths
+
+
 def _show(value: object) -> str:
     text = json.dumps(value, ensure_ascii=False)
     return text if len(text) <= 160 else text[:159] + "…"
@@ -522,6 +532,41 @@ def request_field_equals(
     return _fold(results)
 
 
+def request_field_any_equals(
+    obs: Observation, truth: Truth, req_log: Sequence[LoggedRequest], args: JsonObject
+) -> CheckResult:
+    """Every logged request must have the value at one of several dotted paths, and no other value.
+
+    For a provider that reads the same setting from more than one field. A JSON body with none of
+    the paths, or with a different value (``null`` included) at any of them, contradicts. No
+    requests or non-JSON bodies are NOT_OBSERVABLE.
+    """
+    _keys(args, ("paths", "value"))
+    paths = _paths_arg(args)
+    names = " or ".join(paths)
+    if not req_log:
+        return CheckResult(
+            "NOT_OBSERVABLE", f"no logged requests; required {names}={_show(args['value'])}"
+        )
+    results = []
+    for index, request in enumerate(req_log):
+        found = [(path, *_at_path(request.json_body, path)) for path in paths]
+        values = [value for _, present, value in found if present]
+        status: Status = "NOT_OBSERVABLE"
+        if request.json_body is not None:
+            matches = bool(values) and all(_json_equal(value, args["value"]) for value in values)
+            status = "SATISFIED" if matches else "CONTRADICTED"
+        evidence = ", ".join(
+            f"{path}={_show(value) if present else 'absent'}" for path, present, value in found
+        )
+        results.append(
+            CheckResult(
+                status, f"request[{index}].json_body: {evidence}; required={_show(args['value'])}"
+            )
+        )
+    return _fold(results)
+
+
 def request_field_absent(
     obs: Observation, truth: Truth, req_log: Sequence[LoggedRequest], args: JsonObject
 ) -> CheckResult:
@@ -568,6 +613,7 @@ CHECKS: Mapping[str, Check] = MappingProxyType(
             outcome_is_returned,
             stream_not_reported_complete,
             request_field_equals,
+            request_field_any_equals,
             request_field_absent,
             request_count_at_most,
         )
