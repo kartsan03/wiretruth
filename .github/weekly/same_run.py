@@ -1,4 +1,4 @@
-"""Exit 0 if PENDING already has the pins, grades and statuses that the weekly run NEW changed on BASE.
+"""Exit 0 if PENDING already has the pins, grades and statuses that the weekly run NEW changed.
 
     python3 -I .github/weekly/same_run.py BASE NEW PENDING
 
