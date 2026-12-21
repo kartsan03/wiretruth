@@ -85,7 +85,7 @@
     "status": "released",
     "fixed_in": "1.54.0",
     "opened": "2026-11-10",
-    "notes": "A stream that ends before the provider's terminal signal returns the partial chunks normally, with no error and no incomplete flag (reproduced on 1.40.2, 1.50.0, 1.51.0 and 1.53.1). The OpenAI Responses path reports the output item as incomplete and passes. https://github.com/mozilla-ai/any-llm/pull/1645 (merged 2026-11-16) fixes the same case in the messages() bridge only; the shim calls completion(). Fixed for native Ollama by #1661 (merged 2026-11-24, first in 1.54.0): such a stream now raises ProviderError. PASS in the 1.55.0 results (the weekly run went from 1.53.1 to 1.55.0, so 1.54.0 was not tested). The issue is still open upstream."
+    "notes": "A stream that ends before the provider's terminal signal returns the partial chunks normally, with no error and no incomplete flag (reproduced on 1.40.2, 1.50.0, 1.51.0 and 1.53.1). The OpenAI Responses path reports the output item as incomplete and passes. https://github.com/mozilla-ai/any-llm/pull/1645 (merged 2026-11-16) fixes the same case in the messages() bridge only; the shim calls completion(). Fixed for native Ollama by #1661 (merged 2026-11-24, first in 1.54.0): such a stream now raises ProviderError. PASS in the 1.55.0 results (the weekly run went from 1.53.1 to 1.55.0, so 1.54.0 was not tested). The issue was closed as completed on 2026-12-15."
   },
   {
     "library": "any-llm",
@@ -96,7 +96,7 @@
     "status": "released",
     "fixed_in": "1.54.0",
     "opened": "2026-11-10",
-    "notes": "Same report as the native Ollama entry above. Fixed for the OpenAI Chat provider, which the ollama-openai cell also uses by #1666 (merged 2026-11-24, first in 1.54.0): such a stream now raises ProviderError. PASS in the 1.55.0 results (the weekly run went from 1.53.1 to 1.55.0, so 1.54.0 was not tested). The issue is still open upstream."
+    "notes": "Same report as the native Ollama entry above. Fixed for the OpenAI Chat provider, which the ollama-openai cell also uses by #1666 (merged 2026-11-24, first in 1.54.0): such a stream now raises ProviderError. PASS in the 1.55.0 results (the weekly run went from 1.53.1 to 1.55.0, so 1.54.0 was not tested). The issue was closed as completed on 2026-12-15."
   },
   {
     "library": "any-llm",
@@ -107,7 +107,7 @@
     "status": "released",
     "fixed_in": "1.55.0",
     "opened": "2026-11-10",
-    "notes": "Same report as the native Ollama entry above. Fixed for Gemini by #1673 (merged 2026-11-25, first in 1.55.0): such a stream now raises ProviderError. PASS in the 1.55.0 results (the weekly run went from 1.53.1 to 1.55.0, so 1.54.0 was not tested). The issue is still open upstream."
+    "notes": "Same report as the native Ollama entry above. Fixed for Gemini by #1673 (merged 2026-11-25, first in 1.55.0): such a stream now raises ProviderError. PASS in the 1.55.0 results (the weekly run went from 1.53.1 to 1.55.0, so 1.54.0 was not tested). The issue was closed as completed on 2026-12-15."
   },
   {
     "library": "any-llm",
@@ -118,7 +118,7 @@
     "status": "released",
     "fixed_in": "1.55.0",
     "opened": "2026-11-10",
-    "notes": "Same report as the native Ollama entry above. Fixed for Anthropic by #1675 (merged 2026-11-25, first in 1.55.0): such a stream now raises ProviderError. PASS in the 1.55.0 results (the weekly run went from 1.53.1 to 1.55.0, so 1.54.0 was not tested). The issue is still open upstream."
+    "notes": "Same report as the native Ollama entry above. Fixed for Anthropic by #1675 (merged 2026-11-25, first in 1.55.0): such a stream now raises ProviderError. PASS in the 1.55.0 results (the weekly run went from 1.53.1 to 1.55.0, so 1.54.0 was not tested). The issue was closed as completed on 2026-12-15."
   },
   {
     "library": "any-llm",
@@ -151,7 +151,7 @@
     "status": "reported",
     "fixed_in": null,
     "opened": "2026-08-21",
-    "notes": "Existing upstream issue, not opened by wiretruth. LiteLLM deliberately appends __thought__ and the thought signature to the provider's tool-call id for OpenAI client compatibility (https://github.com/BerriAI/litellm/blob/v1.105.1/litellm/litellm_core_utils/prompt_templates/factory.py#L1163-L1179). Both suite cells preserve names, arguments and the second id, but the first id differs from the wire. The issue tracks interoperability failures caused by this encoding; the shim reports the exposed id unchanged. Closed by LiteLLM's stale bot as not planned on 2026-11-27, with no maintainer decision; both cells are still WRONG in 1.111.1, so the entry stays reported."
+    "notes": "Existing upstream issue, not opened by wiretruth. LiteLLM deliberately appends __thought__ and the thought signature to the provider's tool-call id for OpenAI client compatibility (https://github.com/BerriAI/litellm/blob/v1.105.1/litellm/litellm_core_utils/prompt_templates/factory.py#L1163-L1179). Both suite cells preserve names, arguments and the second id, but the first id differs from the wire. The issue tracks interoperability failures caused by this encoding; the shim reports the exposed id unchanged. Closed by LiteLLM's stale bot as not planned on 2026-11-27, with no maintainer decision; both cells are still WRONG in 1.114.2, so the entry stays reported."
   },
   {
     "library": "litellm",
@@ -159,10 +159,10 @@
     "providers": ["ollama"],
     "issue": "https://github.com/BerriAI/litellm/issues/33678",
     "pr": "https://github.com/BerriAI/litellm/pull/49183",
-    "status": "fix-merged",
-    "fixed_in": null,
+    "status": "released",
+    "fixed_in": "1.111.0",
     "opened": "2026-07-17",
-    "notes": "Existing upstream issue, not opened by wiretruth. Native Ollama sends function.index 0 and 1 in separate chunks; LiteLLM does not lift that field to the delta tool-call index. Delta resets its default index to zero for each chunk, so ordinary index-based assembly merges two argument objects into one unparseable call (https://github.com/BerriAI/litellm/blob/v1.105.1/litellm/types/utils.py#L1555-L1573). The Ollama parser also replaces the wire ids with UUIDs, reported separately as https://github.com/BerriAI/litellm/issues/46543. Closed upstream on 2026-11-09: https://github.com/BerriAI/litellm/pull/49183 gives each streamed tool call its own index on main, and the backport https://github.com/BerriAI/litellm/pull/50718 shipped in v1.108.5 on the lts/1.108.x line. v1.109.0, the version tested, was branched from main on 2026-11-02, before #49183 merged, so it contains neither; the status stays fix-merged until a release the shim can use contains the fix. The cell stays WRONG until the replaced ids (https://github.com/BerriAI/litellm/issues/46543) are fixed too. v1.111.0-rc.3 contains #49183; v1.110.2, the version tested on 2026-11-21, does not."
+    "notes": "Existing upstream issue, not opened by wiretruth. Native Ollama sends function.index 0 and 1 in separate chunks; LiteLLM does not lift that field to the delta tool-call index. Delta resets its default index to zero for each chunk, so ordinary index-based assembly merges two argument objects into one unparseable call (https://github.com/BerriAI/litellm/blob/v1.105.1/litellm/types/utils.py#L1555-L1573). The Ollama parser also replaces the wire ids with UUIDs, reported separately as https://github.com/BerriAI/litellm/issues/46543. Closed upstream on 2026-11-09: https://github.com/BerriAI/litellm/pull/49183 gives each streamed tool call its own index on main, and the backport https://github.com/BerriAI/litellm/pull/50718 shipped in v1.108.5 on the lts/1.108.x line. v1.109.0 was branched from main on 2026-11-02, before #49183 merged, so it contains neither. The cell stays WRONG until the replaced ids (https://github.com/BerriAI/litellm/issues/46543) are fixed too. #49183 is first in v1.111.0 (v1.110.2 does not contain it) and is in the tested 1.111.1, 1.112.2 and 1.114.2."
   },
   {
     "library": "litellm",
@@ -192,10 +192,10 @@
     "providers": ["ollama"],
     "issue": "https://github.com/BerriAI/litellm/issues/46543",
     "pr": null,
-    "status": "reported",
+    "status": "confirmed",
     "fixed_in": null,
     "opened": "2026-10-14",
-    "notes": "The native Ollama streaming parser replaces each tool-call id that Ollama sends with a random UUID once the arguments look complete (https://github.com/BerriAI/litellm/blob/v1.105.1/litellm/llms/ollama/chat/transformation.py#L480-L489). Separate from the index-0 merge in https://github.com/BerriAI/litellm/issues/33678; fixing that one alone leaves the ids wrong. 1.111.1 contains the #33678 fix (https://github.com/BerriAI/litellm/pull/49183); the cell is still WRONG there because the ids are still replaced."
+    "notes": "The native Ollama streaming parser replaces each tool-call id that Ollama sends with a random UUID once the arguments look complete (https://github.com/BerriAI/litellm/blob/v1.105.1/litellm/llms/ollama/chat/transformation.py#L480-L489). Separate from the index-0 merge in https://github.com/BerriAI/litellm/issues/33678; fixing that one alone leaves the ids wrong. 1.111.0 and later contain the #33678 fix (https://github.com/BerriAI/litellm/pull/49183); the cell is still WRONG in 1.114.2 because the ids are still replaced. A LiteLLM collaborator reproduced it on main on 2026-12-17; three fix PRs are open (#46587, #46676, #50690)."
   },
   {
     "library": "openai-python",

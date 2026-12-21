@@ -26,8 +26,22 @@ finding).
 - `docs/validation.md`: the LiteLLM [#46542](https://github.com/BerriAI/litellm/issues/46542) row now includes
   the `gemini` cell, fixed by [#53187](https://github.com/BerriAI/litellm/pull/53187) in 1.112.0 (PASS in the
   1.112.2 results).
+- Upstream tracking: LiteLLM [#33678](https://github.com/BerriAI/litellm/issues/33678) is `released` since 1.111.0.
+  Its cell stays WRONG because of [#46543](https://github.com/BerriAI/litellm/issues/46543), now `confirmed`.
 
 ### Results
+- any-llm 1.59.2: 92 PASS, 1 LOSSY, 6 WRONG and 1 UNSUPPORTED of 100 cells
+  ([results/any-llm/1.59.2.json](results/any-llm/1.59.2.json)). No grade changes from 1.57.0.
+- litellm 1.114.2: 91 PASS, 8 WRONG and 1 UNSUPPORTED of 100 cells
+  ([results/litellm/1.114.2.json](results/litellm/1.114.2.json)). No grade changes from 1.112.2.
+- openai-python 3.74.1: 47 PASS, 3 LOSSY and 50 UNSUPPORTED of 100 cells
+  ([results/openai-python/3.74.1.json](results/openai-python/3.74.1.json)). No grade changes from 3.65.0.
+- pydantic-ai 2.83.0: 77 PASS, 6 LOSSY, 2 WRONG and 15 UNSUPPORTED of 100 cells
+  ([results/pydantic-ai/2.83.0.json](results/pydantic-ai/2.83.0.json)). No grade changes from 2.79.0.
+- tanstack-ai 1.15.0: 51 PASS, 1 LOSSY and 48 UNSUPPORTED of 100 cells
+  ([results/tanstack-ai/1.15.0.json](results/tanstack-ai/1.15.0.json)). No grade changes from 1.11.0.
+- vercel-ai 7.1.16: 84 PASS and 16 UNSUPPORTED of 100 cells
+  ([results/vercel-ai/7.1.16.json](results/vercel-ai/7.1.16.json)). No grade changes from 7.1.1.
 - any-llm 1.57.0: 92 PASS, 1 LOSSY, 6 WRONG and 1 UNSUPPORTED of 100 cells
   ([results/any-llm/1.57.0.json](results/any-llm/1.57.0.json)). No grade changes from 1.55.0.
 - litellm 1.112.2: 91 PASS, 8 WRONG and 1 UNSUPPORTED of 100 cells

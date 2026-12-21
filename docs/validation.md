@@ -66,7 +66,7 @@ Replaying fixtures recorded on today's models is fine: the wire shape is what ma
   2026-10-11), [ollama-openai](../suite/fixtures/ollama-openai/truncation.structured-output.json) (`qwen3.5:0.8b`,
   recorded 2026-10-12), [gemini](../suite/fixtures/gemini/truncation.structured-output.json)
   (`gemini-3.5-flash-lite`, recorded 2026-10-13) and [anthropic](../suite/fixtures/anthropic/truncation.structured-output.json)
-  (`claude-sonnet-5-5`, documented). The forced-tool cell stays LOSSY in 2.79.0; the tool-call truncation cells
+  (`claude-sonnet-5-5`, documented). The forced-tool cell stays LOSSY in 2.83.0; the tool-call truncation cells
   are the #14120 row.
 - **pydantic-ai on Ollama #7125:** `ollama-openai`
   [request.max-tokens-ollama-openai](../suite/fixtures/ollama-openai/request.max-tokens-ollama-openai.json)
@@ -77,7 +77,7 @@ Replaying fixtures recorded on today's models is fine: the wire shape is what ma
   (`claude-sonnet-5-5`, derived from documented), [gemini](../suite/fixtures/gemini/stream.missing-finish.json)
   (`gemini-3.5-flash-lite`, derived), and [ollama](../suite/fixtures/ollama/stream.missing-finish.json) and
   [ollama-openai](../suite/fixtures/ollama-openai/stream.missing-finish.json) (both `qwen3.5:0.8b`, derived). The
-  issue is still open upstream.
+  issue was closed as completed on 2026-12-15.
 - **pydantic-ai #10382:** [stream.missing-finish](../suite/fixtures/anthropic/stream.missing-finish.json) over
   `anthropic` (`claude-sonnet-5-5`, derived from documented), [gemini](../suite/fixtures/gemini/stream.missing-finish.json)
   (`gemini-3.5-flash-lite`, derived) and [openai-responses](../suite/fixtures/openai-responses/stream.missing-finish.json)
