@@ -34,8 +34,10 @@ finding).
   Its cell stays WRONG because of [#46543](https://github.com/BerriAI/litellm/issues/46543), now `confirmed`.
 
 ### Results
-- any-llm 1.59.2: 92 PASS, 1 LOSSY, 6 WRONG and 1 UNSUPPORTED of 100 cells
-  ([results/any-llm/1.59.2.json](results/any-llm/1.59.2.json)). No grade changes from 1.57.0.
+- any-llm 1.59.2: 93 PASS, 1 LOSSY, 5 WRONG and 1 UNSUPPORTED of 100 cells
+  ([results/any-llm/1.59.2.json](results/any-llm/1.59.2.json)). Grade changes from 1.57.0:
+  `request.max-tokens-ollama-openai` over `ollama-openai` WRONG → PASS, because the scenario changed (see above).
+  any-llm sends the same request, and Ollama before v0.40.23 still ignores its limit.
 - litellm 1.114.2: 91 PASS, 8 WRONG and 1 UNSUPPORTED of 100 cells
   ([results/litellm/1.114.2.json](results/litellm/1.114.2.json)). No grade changes from 1.112.2.
 - openai-python 3.74.1: 47 PASS, 3 LOSSY and 50 UNSUPPORTED of 100 cells
