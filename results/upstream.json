@@ -192,7 +192,7 @@
     "providers": ["ollama"],
     "issue": "https://github.com/BerriAI/litellm/issues/46543",
     "pr": null,
-    "status": "reported",
+    "status": "confirmed",
     "fixed_in": null,
     "opened": "2026-10-14",
     "notes": "The native Ollama streaming parser replaces each tool-call id that Ollama sends with a random UUID once the arguments look complete (https://github.com/BerriAI/litellm/blob/v1.105.1/litellm/llms/ollama/chat/transformation.py#L480-L489). Separate from the index-0 merge in https://github.com/BerriAI/litellm/issues/33678; fixing that one alone leaves the ids wrong. 1.111.0 and later contain the #33678 fix (https://github.com/BerriAI/litellm/pull/49183); the cell is still WRONG in 1.114.2 because the ids are still replaced. A LiteLLM collaborator reproduced it on main on 2026-12-17; three fix PRs are open (#46587, #46676, #50690)."
