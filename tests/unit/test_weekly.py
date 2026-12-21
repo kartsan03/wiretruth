@@ -127,7 +127,8 @@ def test_select_extras_ignores_extras_for_unconditional_companions(unconditional
     assert select_extras(requirements, ["openai"]) == ()
 
 
-def test_python_requirements_apply_holds_and_selected_extras(manifest):
+def test_python_requirements_apply_holds_and_selected_extras(manifest, monkeypatch):
+    monkeypatch.setattr(weekly, "HOLDS", {"google-genai": "<3"})
     assert python_requirements(
         manifest,
         "5",

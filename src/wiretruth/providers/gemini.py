@@ -145,7 +145,9 @@ def auth_headers(key: str) -> dict[str, str]:
 
 def requested_stream(path: str, body: JsonValue) -> bool:
     path = urlsplit(path).path
-    return path.startswith("/v1beta/models/") and path.endswith(":streamGenerateContent")
+    return path.startswith(("/v1beta/models/", "/v1/models/")) and path.endswith(
+        ":streamGenerateContent"
+    )
 
 
 def returned_model(exchange: Exchange) -> str | None:

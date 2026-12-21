@@ -51,6 +51,10 @@ BASE_PATHS: Mapping[str, str] = {
     "ollama-openai": "/v1",
 }
 
+# (served prefix, recorded prefix): the same API method at a second path, with the same bodies.
+# google-genai 3.x calls GenerateContent under /v1; the fixtures were recorded under /v1beta.
+PATH_ALIASES: Mapping[str, tuple[str, str]] = {"gemini": ("/v1/models/", "/v1beta/models/")}
+
 # Left out of the request log, so credentials and account identifiers never reach results or
 # terminal output. Names are compared in lowercase.
 REDACTED_HEADERS = SECRET_HEADERS
@@ -198,10 +202,14 @@ class ReplayServer:
     def _receive(self, request: LoggedRequest) -> tuple[int, int | None]:
         """Logs the request and picks its exchange in one step, so the two orders agree."""
         exchanges = self.fixture.exchanges
+        paths = {request.path}
+        served, recorded = PATH_ALIASES.get(self.fixture.provider, ("", ""))
+        if served and request.path.startswith(served):
+            paths.add(recorded + request.path.removeprefix(served))
 
         def matches(i: int) -> bool:
             same_method = exchanges[i].method == request.method
-            return same_method and self._paths[i].fullmatch(request.path) is not None
+            return same_method and any(self._paths[i].fullmatch(path) for path in paths)
 
         with self._state:
             chosen: int | None
