@@ -11,6 +11,7 @@ from collections import Counter
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from http.client import HTTPException
 from pathlib import Path
 from typing import Literal, cast
 from urllib.parse import quote
@@ -59,7 +60,10 @@ def heading_anchors(markdown: str) -> set[str]:
     """Return GitHub's anchors for the ``#`` headings of a Markdown file."""
     anchors: set[str] = set()
     counts: Counter[str] = Counter()
-    for title in re.findall(r"^#{1,6}[ \t]+(.+?)[ \t]*$", markdown, re.MULTILINE):
+    text = re.sub(
+        r"^ {0,3}(`{3,}|~{3,}).*?(?:^ {0,3}\1[`~]*[ \t]*$|\Z)", "", markdown, flags=re.M | re.S
+    )
+    for title in re.findall(r"^#{1,6}[ \t]+(.+?)[ \t]*$", text, re.MULTILINE):
         anchor = re.sub(r"[^\w\- ]", "", title.lower()).replace(" ", "-")
         anchors.add(f"{anchor}-{counts[anchor]}" if counts[anchor] else anchor)
         counts[anchor] += 1
@@ -96,7 +100,7 @@ def update_links(text: str, old: str, new: str) -> tuple[str, tuple[str, ...]]:
         if url not in sources:
             try:
                 sources[url] = fetch_text(url)
-            except (OSError, ValueError):
+            except (OSError, ValueError, HTTPException):
                 sources[url] = None
         return sources[url]
 

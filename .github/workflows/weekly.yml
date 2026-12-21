@@ -108,13 +108,14 @@ jobs:
               exit 1
             fi
           done < "$RUNNER_TEMP/weekly-paths"
-          # An open weekly PR from this repository with the same pins and grades is enough. Its branch is only read.
+          # An open weekly PR from this repository with the same pins, grades and statuses is enough.
           gh pr list --state open --base main --limit 100 --json url,headRefName,isCrossRepository --jq '.[]
             | select((.isCrossRepository | not) and (.headRefName | startswith("results/weekly-")))
             | [.headRefName, .url] | @tsv' > "$RUNNER_TEMP/open-weekly"
           others=()
           while IFS=$'\t' read -r ref pending; do
-            git fetch --quiet origin "refs/heads/$ref"
+            # The branch can disappear after the listing, when its PR is merged or closed.
+            git fetch --quiet origin "refs/heads/$ref" || continue
             if python3 -I .github/weekly/same_run.py HEAD weekly FETCH_HEAD; then
               echo "$pending already has these pins and grades, so no new PR." | tee -a "$GITHUB_STEP_SUMMARY"
               exit 0

@@ -14,7 +14,7 @@ finding).
 ### Changed
 - Weekly results PRs list what needs review first, then fixed cells and routine upgrades. The job moves
   version-pinned source links in shim manifests when the linked text is unchanged, and doesn't open a second PR
-  for pins and grades that an open one already has.
+  when an open one already has the same pins, grades and requirement statuses.
 - The README opens with a truncation example, explains coverage and links directly to the live matrix.
   Weekly results PRs no longer request a screenshot refresh.
 - `docs/validation.md`: the LiteLLM [#46542](https://github.com/BerriAI/litellm/issues/46542) row now includes

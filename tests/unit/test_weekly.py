@@ -2,6 +2,7 @@ import json
 import subprocess
 import sys
 from dataclasses import replace
+from http.client import IncompleteRead
 from pathlib import Path
 
 import pytest
@@ -367,6 +368,22 @@ def test_heading_anchors_follow_github_rules():
     assert heading_anchors(text) == {"the-beta-api-v2", "usage", "usage-1"}
 
 
+@pytest.mark.parametrize("fence", ["```", "~~~~"])
+def test_heading_anchors_skip_comments_in_fenced_code(fence):
+    code = f"{fence}python\n# Retries\nclient.run()\n{fence}\n"
+    assert heading_anchors(f"# A\n\n{code}\n## B\n\n{code}\n## C\n") == {"a", "b", "c"}
+    assert heading_anchors(f"# A\n\n{fence}\n# never closed\n") == {"a"}
+
+
+def test_update_links_keeps_a_link_when_the_download_breaks(monkeypatch):
+    def fetch(url):
+        raise IncompleteRead(b"half")
+
+    monkeypatch.setattr(weekly, "fetch_text", fetch)
+    link = "https://github.com/o/r/blob/v1.2/a.py"
+    assert update_links(link, "1.2", "1.3") == (link, (f"{link} (can't read the file at v1.3)",))
+
+
 def test_update_links_moves_verified_links_only(monkeypatch):
     raw = "https://raw.githubusercontent.com/o/r"
     files = {
@@ -547,13 +564,13 @@ def test_main_writes_artifacts_and_outputs(weekly_repo, tmp_path, monkeypatch, s
     assert any(line.startswith("date=") for line in lines)
 
 
-def test_same_run_compares_pins_and_grades_only(weekly_repo):
+def test_same_run_compares_pins_grades_and_statuses(weekly_repo):
     root, _ = weekly_repo
     script = Path(__file__).resolve().parents[2] / ".github/weekly/same_run.py"
     manifest = root / "shims/python/sample/wiretruth-shim.json"
     base = weekly.git(root, "rev-parse", "HEAD")
 
-    def branch(name, *, pin="2", grade="WRONG", note="", results=True):
+    def branch(name, *, pin="2", grade="WRONG", status="CONTRADICTED", note="", results=True):
         weekly.git(root, "checkout", "--quiet", "-b", name, base)
         document = json.loads(manifest.read_text())
         document["packages"]["sample-sdk"] = pin
@@ -562,6 +579,7 @@ def test_same_run_compares_pins_and_grades_only(weekly_repo):
         if results:
             saved_results = json.loads(write_weekly_results(root).read_text())
             saved_results["cells"][0]["grade"] = grade
+            saved_results["cells"][0]["requirements"][0].update(status=status, evidence=note)
             (root / f"results/sample/{pin}.json").write_text(json.dumps(saved_results))
         weekly.commit(root, f"test: {name}", ".")
 
@@ -573,10 +591,12 @@ def test_same_run_compares_pins_and_grades_only(weekly_repo):
     branch("reviewed", note="edited during review")
     branch("newer-release", pin="3")
     branch("other-grade", grade="PASS")
+    branch("other-status", status="NOT_OBSERVABLE")
     branch("no-results", results=False)
     assert same("new", "reviewed")
     assert not same("new", "newer-release")
     assert not same("new", "other-grade")
+    assert not same("new", "other-status")
     assert not same("new", "no-results")
     assert not same("new", "missing-branch")
     assert not same(base, base)

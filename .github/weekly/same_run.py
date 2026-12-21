@@ -1,9 +1,10 @@
-"""Exit 0 if PENDING already has the pins and grades that the weekly run NEW changed on BASE.
+"""Exit 0 if PENDING already has the pins, grades and statuses that the weekly run NEW changed on BASE.
 
     python3 -I .github/weekly/same_run.py BASE NEW PENDING
 
-The arguments are git refs. Only package pins and grades count, so notes edited during review don't
-matter. Any difference, missing file or unreadable document exits 1, and the job opens a new PR.
+The arguments are git refs. Only package pins, grades and requirement statuses count, as in
+``run --check-against``, so notes edited during review don't matter. Any difference, missing file or
+unreadable document exits 1, and the job opens a new PR.
 """
 
 import json
@@ -19,7 +20,13 @@ def content(ref: str, path: str) -> object:
     document = json.loads(git("show", f"{ref}:{path}"))
     if path.startswith("results/"):
         return sorted(
-            (cell["scenario"], cell["provider"], cell["grade"]) for cell in document["cells"]
+            (
+                cell["scenario"],
+                cell["provider"],
+                cell["grade"],
+                sorted((item["id"], item["status"]) for item in cell["requirements"]),
+            )
+            for cell in document["cells"]
         )
     return document["packages"]
 
