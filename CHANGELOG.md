@@ -11,6 +11,10 @@ finding).
 
 ## [Unreleased]
 
+### Added
+- An `upstream` job compares `results/upstream.json` with the linked issues, pull requests and committed results,
+  weekly and when results change on main. Its summary lists entries to check. It never edits a status.
+
 ### Changed
 - Replay serves Gemini recordings under `/v1/models/` as well as `/v1beta/models/`, because google-genai 3.x calls
   the same methods with the same bodies there. The weekly job no longer holds google-genai below 3.
