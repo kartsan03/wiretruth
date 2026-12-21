@@ -222,7 +222,7 @@ All fields are required.
 | Field | Type | Meaning |
 |---|---|---|
 | `match.method` | string | An upper-case HTTP method |
-| `match.path` | string | The request path. `*` matches any run of characters, as in `/v1beta/models/*:generateContent` |
+| `match.path` | string | The request path. `*` matches any run of characters, as in `/v1beta/models/*:generateContent`. For `gemini`, a `/v1beta/models/` path also answers under `/v1/models/` |
 | `response.status` | integer 100–599 | |
 | `response.headers` | object | Only `content-type` and `retry-after`, in lowercase |
 | `response.body` | object | Exactly one of the body forms below |
