@@ -41,7 +41,7 @@
     "status": "released",
     "fixed_in": "Ollama 0.40.23",
     "opened": "2024-10-08",
-    "notes": "Existing upstream issue, not opened by wiretruth. Ollama's OpenAI-compatible endpoint ignored max_completion_tokens before v0.40.23, and any-llm's openai provider sends only that name (providers/openai/base.py), so the limit never applied. The root cause was in Ollama, and so is the fix: the PR listed, which doesn't link the issue, makes the endpoint apply either field. any-llm still sends the same request. The cell was WRONG until the scenario accepted either field; with Ollama older than v0.40.23 the limit is still ignored."
+    "notes": "Existing upstream issue, not opened by wiretruth. Ollama's OpenAI-compatible endpoint ignored max_completion_tokens before v0.40.23, and any-llm's openai provider sends only that name (providers/openai/base.py), so the limit never applied. The root cause was in Ollama, and so is the fix: the PR listed, which doesn't link the issue, makes the endpoint apply either field. any-llm still sends the same request. The cell was WRONG until 2026-12-21, when the scenario began to accept either field. With Ollama older than v0.40.23 the limit is still ignored: upgrade Ollama."
   },
   {
     "library": "any-llm",

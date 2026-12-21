@@ -20,7 +20,7 @@
       "level": "MUST",
       "check": "request_field_any_equals",
       "args": {"paths": ["max_tokens", "max_completion_tokens"], "value": 16},
-      "text": "The request sends the output limit as max_tokens or max_completion_tokens, the fields Ollama applies."
+      "text": "The request sends the output limit as max_tokens or max_completion_tokens. Ollama applies the second one only since v0.40.23."
     }
   ],
   "grading_notes": "Ollama applies max_tokens in every version and max_completion_tokens since v0.40.23 (ollama/ollama#20513), so either field passes; a request with neither, or with another value in one of them, does not. Before v0.40.23 Ollama ignores max_completion_tokens: on v0.40.3 a request for 16 tokens ran to its natural end (about 1 KB, 65 s), while max_tokens stopped at 16. A library that sends only max_completion_tokens passes here but still has no output limit on those older versions. The response is an ordinary one recorded on v0.40.3; the requirement checks the request.",
