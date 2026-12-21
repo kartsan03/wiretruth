@@ -11,6 +11,8 @@ finding).
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-21
+
 ### Added
 - An `upstream` job compares `results/upstream.json` with the linked issues, pull requests and committed results,
   weekly and when results change on main. Its summary lists entries to check. It never edits a status.
@@ -520,7 +522,8 @@ finding).
 - any-llm 1.33.0, the first library results: PASS on all three truncation scenarios on `openai-chat`
   ([results/any-llm/1.33.0.json](results/any-llm/1.33.0.json)).
 
-[Unreleased]: https://github.com/kartsan03/wiretruth/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/kartsan03/wiretruth/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/kartsan03/wiretruth/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/kartsan03/wiretruth/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/kartsan03/wiretruth/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/kartsan03/wiretruth/compare/v0.3.0...v0.4.0

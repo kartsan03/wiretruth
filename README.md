@@ -150,7 +150,7 @@ That LOSSY row is the same cell shown in the Why table above.
 
 Releases are also on [PyPI](https://pypi.org/project/wiretruth/), where `pip install wiretruth` installs only the
 command. The scenarios, fixtures and shims live in the repository, so run it inside a checkout of the matching
-release tag (for example `v0.6.0`); on `main`, use `uv run`.
+release tag (for example `v0.7.0`); on `main`, use `uv run`.
 
 ## Reproduce a cell without wiretruth
 
