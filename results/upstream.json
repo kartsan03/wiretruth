@@ -37,11 +37,11 @@
     "scenarios": ["request.max-tokens-ollama-openai"],
     "providers": ["ollama-openai"],
     "issue": "https://github.com/ollama/ollama/issues/7125",
-    "pr": "https://github.com/ollama/ollama/pull/18604",
-    "status": "reported",
-    "fixed_in": null,
+    "pr": "https://github.com/ollama/ollama/pull/20513",
+    "status": "released",
+    "fixed_in": "Ollama 0.40.23",
     "opened": "2024-10-08",
-    "notes": "Existing upstream issue, not opened by wiretruth. Ollama's OpenAI-compatible endpoint ignores max_completion_tokens (v0.40.3), and any-llm's openai provider sends only that name (providers/openai/base.py), so the limit never applies. The root cause is in Ollama; the PR listed adds the field. The check reads the request any-llm sends, so the cell stays WRONG after Ollama's fix and re-recording does not change it: retire or rewrite the scenario when that release ships."
+    "notes": "Existing upstream issue, not opened by wiretruth. Ollama's OpenAI-compatible endpoint ignored max_completion_tokens before v0.40.23, and any-llm's openai provider sends only that name (providers/openai/base.py), so the limit never applied. The root cause was in Ollama, and so is the fix: the PR listed, which doesn't link the issue, makes the endpoint apply either field. any-llm still sends the same request. The cell was WRONG until the scenario accepted either field; with Ollama older than v0.40.23 the limit is still ignored."
   },
   {
     "library": "any-llm",
@@ -228,7 +228,7 @@
     "status": "released",
     "fixed_in": "2.69.0",
     "opened": "2024-10-08",
-    "notes": "Existing upstream issue, not opened by wiretruth. Ollama's OpenAI-compatible endpoint ignores max_completion_tokens (v0.40.3). Up to 2.68.0 OllamaModel sent only that name (OllamaProvider kept the OpenAI profile default, openai_chat_supports_max_completion_tokens=True), so the limit never applied. The root cause is in Ollama, as for any-llm; the check reads the request. pydantic-ai worked around it in https://github.com/pydantic/pydantic-ai/pull/12552 (2.69.0): OllamaModel now sends the limit as max_tokens, so the cell is PASS on 2.71.0. Ollama's own fix (https://github.com/ollama/ollama/pull/18604) is still open, and the any-llm entry stays."
+    "notes": "Existing upstream issue, not opened by wiretruth. Ollama's OpenAI-compatible endpoint ignored max_completion_tokens before v0.40.23. Up to 2.68.0 OllamaModel sent only that name (OllamaProvider kept the OpenAI profile default, openai_chat_supports_max_completion_tokens=True), so the limit never applied. The root cause was in Ollama, as for any-llm; the check reads the request. pydantic-ai worked around it in https://github.com/pydantic/pydantic-ai/pull/12552 (2.69.0): OllamaModel now sends the limit as max_tokens, so the cell is PASS on 2.71.0. Ollama fixed it in v0.40.23 (https://github.com/ollama/ollama/pull/20513)."
   },
   {
     "library": "pydantic-ai",

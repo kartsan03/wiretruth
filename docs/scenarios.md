@@ -20,7 +20,7 @@ Fixture tiers: `recorded` = real provider bytes; `documented` = transcribed from
 | id | title | bug class | priority | providers | requirements |
 |---|---|---|---|---|---|
 | `request.max-tokens-field` | Output limit uses the supported Chat Completions field | request-fidelity | P1 | openai-chat `recorded` | MUST `limit-field` (request_field_equals)<br>MUST `no-legacy-limit` (request_field_absent)<br>SHOULD `no-temperature` (request_field_absent) |
-| `request.max-tokens-ollama-openai` | Output limit reaches Ollama's OpenAI-compatible endpoint | request-fidelity | P1 | ollama-openai `recorded` | MUST `limit-field` (request_field_equals) |
+| `request.max-tokens-ollama-openai` | Output limit reaches Ollama's OpenAI-compatible endpoint | request-fidelity | P1 | ollama-openai `recorded` | MUST `limit-field` (request_field_any_equals) |
 | `request.no-injected-options` | A minimal call leaves the context size unset | request-fidelity | P0 | ollama `recorded` | MUST `no-context-override` (request_field_absent)<br>SHOULD `one-request` (request_count_at_most) |
 | `request.tools-with-reasoning-chat` | Function tools with the default reasoning effort | request-fidelity | P1 | openai-chat `recorded` | MUST `error-reported` (outcome_is_error) |
 

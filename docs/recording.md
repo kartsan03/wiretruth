@@ -333,5 +333,5 @@ Tool arguments arrive as objects, so truth stores their compact JSON as `argumen
 Timing fields are excluded. A clean NDJSON stream with a done line is complete.
 
 `ollama-openai` uses the Chat Completions truth rules above. Its recorder sends `max_tokens`, because
-Ollama ignores `max_completion_tokens`. Its `message.reasoning` and non-standard `timings` add no answer
+Ollama before v0.40.23 ignores `max_completion_tokens`. Its `message.reasoning` and non-standard `timings` add no answer
 text or canonical usage fields. Streamed usage requires `stream_options.include_usage`.

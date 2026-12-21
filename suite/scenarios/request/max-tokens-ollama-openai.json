@@ -4,7 +4,7 @@
   "title": "Output limit reaches Ollama's OpenAI-compatible endpoint",
   "bug_class": "request-fidelity",
   "priority": "P1",
-  "summary": "A short answer is requested through the OpenAI-compatible endpoint, which only honors the max_tokens field.",
+  "summary": "A short answer is requested through the OpenAI-compatible endpoint, which must carry the limit in a field Ollama applies.",
   "call": {
     "stream": false,
     "max_output_tokens": 16,
@@ -18,11 +18,14 @@
     {
       "id": "limit-field",
       "level": "MUST",
-      "check": "request_field_equals",
-      "args": {"path": "max_tokens", "value": 16},
-      "text": "The request sends the output limit as max_tokens, the field Ollama applies."
+      "check": "request_field_any_equals",
+      "args": {"paths": ["max_tokens", "max_completion_tokens"], "value": 16},
+      "text": "The request sends the output limit as max_tokens or max_completion_tokens, the fields Ollama applies."
     }
   ],
-  "grading_notes": "Ollama v0.40.3 ignores max_completion_tokens on /v1/chat/completions: a request for 16 tokens ran to its natural end (about 1 KB, 65 s), while max_tokens stopped at 16 (docs: https://docs.ollama.com/api/openai-compatibility lists max_tokens only). The response is an ordinary recorded one; the requirement checks the request, so it is tied to Ollama v0.40.3: once Ollama accepts max_completion_tokens (ollama/ollama#7125) a library that sends it is fine in practice, but this cell still grades it WRONG. Retire or rewrite the scenario then.",
-  "references": ["https://docs.ollama.com/api/openai-compatibility"]
+  "grading_notes": "Ollama applies max_tokens in every version and max_completion_tokens since v0.40.23 (ollama/ollama#20513), so either field passes; a request with neither, or with another value in one of them, does not. Before v0.40.23 Ollama ignores max_completion_tokens: on v0.40.3 a request for 16 tokens ran to its natural end (about 1 KB, 65 s), while max_tokens stopped at 16. A library that sends only max_completion_tokens passes here but still has no output limit on those older versions. The response is an ordinary one recorded on v0.40.3; the requirement checks the request.",
+  "references": [
+    "https://docs.ollama.com/api/openai-compatibility",
+    "https://github.com/ollama/ollama/pull/20513"
+  ]
 }

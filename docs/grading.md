@@ -52,6 +52,7 @@ with `ValueError`. That is a scenario bug, not a library grade.
 | `outcome_is_returned` | Outcome is returned with no error object. | Outcome is raised, or returned with an error object, while the wire carried no error. | Unsupported, or the wire carried an error. |
 | `stream_not_reported_complete` | Completion is false, or outcome is raised. | Completion is true without a raised outcome. | No completion signal and no raised outcome. |
 | `request_field_equals(path, value)` | Every request has the path with the expected JSON value. | Any JSON request lacks the path or has a different value there. | No requests, or a non-JSON request with no contradiction elsewhere. |
+| `request_field_any_equals(paths, value)` | Every request has the expected JSON value at one or more of the paths and no other value at the rest. | Any JSON request lacks all of the paths or has a different value at one of them. | No requests, or a non-JSON request with no contradiction elsewhere. |
 | `request_field_absent(path)` | Path absent from every request, including no requests. | Path present in any request, even with a null value. | — |
 | `request_count_at_most(n)` | Number of requests is at most `n`. | Number of requests exceeds `n`. | — |
 

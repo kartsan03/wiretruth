@@ -21,6 +21,10 @@ finding).
 - Weekly results PRs list what needs review first, then fixed cells and routine upgrades. The job moves
   version-pinned source links in shim manifests when the linked text is unchanged, and doesn't open a second PR
   when an open one already has the same pins, grades and requirement statuses.
+- `request.max-tokens-ollama-openai` accepts the output limit as `max_tokens` or `max_completion_tokens`. Ollama's
+  OpenAI-compatible endpoint applies both since v0.40.23
+  ([ollama/ollama#20513](https://github.com/ollama/ollama/pull/20513)); before that it ignored
+  `max_completion_tokens`. The new `request_field_any_equals` check reads the request.
 - The README opens with a truncation example, explains coverage and links directly to the live matrix.
   Weekly results PRs no longer request a screenshot refresh.
 - `docs/validation.md`: the LiteLLM [#46542](https://github.com/BerriAI/litellm/issues/46542) row now includes
