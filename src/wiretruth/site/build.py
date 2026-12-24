@@ -32,6 +32,11 @@ from wiretruth.lint import SetupError
 from wiretruth.runner import GLYPHS
 
 REPO_URL = "https://github.com/kartsan03/wiretruth"
+SITE_URL = "https://kartsan03.github.io/wiretruth"
+TAGLINE = (
+    "Replays real LLM provider responses through LLM SDKs and checks whether each SDK reports "
+    "what actually happened."
+)
 UPSTREAM_URL = f"{REPO_URL}/blob/main/results/upstream.json"
 MEANINGS = {
     "PASS": "Reports what happened: meets every MUST requirement of the scenario.",
@@ -47,6 +52,7 @@ MEANINGS = {
     "HARNESS": "Our problem, not the library's.",
 }
 BAR_GRADES = ("PASS", "LOSSY", "WRONG", "CRASH", "HANG", "HARNESS")
+SEVERITY = {"PASS": 0, "LOSSY": 1, "WRONG": 2, "CRASH": 2, "HANG": 2}
 
 
 class Library(NamedTuple):
@@ -54,6 +60,17 @@ class Library(NamedTuple):
     versions: list[JsonObject]  # newest first
     cells: dict[tuple[str, str], JsonObject]
     manifest: ShimManifest | None
+
+
+class Fix(NamedTuple):
+    """One cell whose grade improved between two consecutive runs that span the fixed release."""
+
+    library: str
+    entry: JsonObject
+    scenario: str
+    provider: str
+    before: JsonObject  # results document
+    after: JsonObject  # results document
 
 
 def _html(source: str, *, fragments: Mapping[str, str] | None = None, **values: object) -> str:
@@ -119,6 +136,67 @@ def _libraries(root: Path) -> list[Library]:
     return libraries
 
 
+def _fix_releases(fixed_in: str) -> list[tuple[str | None, str]]:
+    """Parse ``fixed_in``: a version of the library itself, or ``<package> <version>`` pairs."""
+    version = r"v?(\d+(?:\.\d+)+(?:-?[A-Za-z][\w.-]*)?)"
+    if own := re.match(version, fixed_in):
+        return [(None, own[1])]
+    return re.findall(rf"([@\w/.-]+) {version}", fixed_in)
+
+
+def _spans_fix(before: JsonObject, after: JsonObject, fixed_in: str) -> bool:
+    """Whether a release named in ``fixed_in`` was installed in ``after`` but not in ``before``."""
+
+    def installed(doc: JsonObject, package: str | None) -> str | None:
+        if package is None:
+            return _version(doc)
+        packages = _object(_object(doc["run"]).get("packages") or {})
+        return cast(str | None, packages.get(package))
+
+    for package, release in _fix_releases(fixed_in):
+        old, new = installed(before, package), installed(after, package)
+        if old and new and _version_key(old) < _version_key(release) <= _version_key(new):
+            return True
+    return False
+
+
+def _graded(cell: JsonObject) -> tuple[JsonValue, set[str]]:
+    return cell["fixture"], {
+        _text(requirement, "id") for requirement in _objects(cell, "requirements")
+    }
+
+
+def verified_fixes(libraries: Iterable[Library], upstream: Iterable[JsonObject]) -> list[Fix]:
+    """Return the cells that improved when a released upstream fix arrived.
+
+    A ``released`` status is not enough. The grade must improve between two consecutive runs, and
+    the fixed release must arrive between the same two runs. Both runs must also grade the same
+    fixture and requirement ids. A check rewritten under the same id leaves no trace in the results.
+    """
+    by_name = {library.name: library for library in libraries}
+    fixes = []
+    for entry in upstream:
+        library = by_name.get(_text(entry, "library"))
+        if library is None or entry["status"] != "released" or not entry["fixed_in"]:
+            continue
+        for after, before in zip(library.versions, library.versions[1:], strict=False):
+            if not _spans_fix(before, after, _text(entry, "fixed_in")):
+                continue
+            old, new = _cell_map(before), _cell_map(after)
+            for scenario in cast(list[str], entry["scenarios"]):
+                for provider in cast(list[str], entry["providers"]):
+                    pair = scenario, provider
+                    if pair not in old or pair not in new:
+                        continue
+                    was = SEVERITY.get(_text(old[pair], "grade"))
+                    now = SEVERITY.get(_text(new[pair], "grade"))
+                    if was is None or now is None or now >= was:
+                        continue
+                    if _graded(old[pair]) == _graded(new[pair]):
+                        fixes.append(Fix(library.name, entry, *pair, before, after))
+    return fixes
+
+
 def _label(cell: JsonObject | None) -> str:
     if cell is None:
         return "not covered"
@@ -149,6 +227,7 @@ def _link(href: str, label: str) -> str:
 def _table(headers: Iterable[str], rows: Iterable[Iterable[str]]) -> str:
     headers = list(headers)
     short = {"Level", "Status", "Grade", "Tier", "Provider", "Version", "Check"}
+    short |= {"Library", "Before → after", "Verified", "Reported by", "Upstream"}
     classes = ["short" if label in short else "" for label in headers]
     classes = [
         f"{cls} num" if label == "Version" else cls
@@ -291,7 +370,10 @@ def _filters(groups: Mapping[str, Iterable[str]]) -> str:
 
 
 def _index(
-    families: dict[str, list[Scenario]], fixtures: dict[str, Fixture], libraries: list[Library]
+    families: dict[str, list[Scenario]],
+    fixtures: dict[str, Fixture],
+    libraries: list[Library],
+    bugs: Mapping[tuple[str, str], list[Fix]],
 ) -> str:
     pairs = [
         (scenario.id, provider)
@@ -410,8 +492,104 @@ def _index(
             "columns": "".join(columns),
             "rows": "".join(rows),
             "legend": _legend(),
+            "fixed": _html(
+                '<p><a href="fixed.html">$summary reproduced here and fixed upstream</a></p>',
+                summary=_fixed_summary(bugs),
+            )
+            if bugs
+            else "",
         },
         updated=updated.date().isoformat() if updated else "unavailable",
+    )
+
+
+def _run_date(doc: JsonObject) -> str:
+    return datetime.fromisoformat(_text(_object(doc["run"]), "at")).date().isoformat()
+
+
+def _bugs(fixes: Iterable[Fix]) -> dict[tuple[str, str], list[Fix]]:
+    """Group fixes into bugs: one per library and upstream issue, latest verification first."""
+    bugs: dict[tuple[str, str], list[Fix]] = {}
+    for fix in fixes:
+        link = cast(str | None, fix.entry["issue"] or fix.entry["pr"])
+        # Without a link, only the entry itself tells two bugs apart.
+        key = fix.library, link or f"{fix.entry['scenarios']} {fix.entry['providers']}"
+        bugs.setdefault(key, []).append(fix)
+    newest_first = sorted(
+        bugs, key=lambda key: max(_run_date(fix.after) for fix in bugs[key]), reverse=True
+    )
+    return {key: bugs[key] for key in newest_first}
+
+
+def _count(number: int, noun: str) -> str:
+    return f"{number} {noun}" if number == 1 else f"{number} {noun}s"
+
+
+def _fixed_summary(bugs: Mapping[tuple[str, str], list[Fix]]) -> str:
+    libraries = len({library for library, _ in bugs})
+    return f"{_count(len(bugs), 'bug')} in {_count(libraries, 'SDK')}"
+
+
+def _fixed(bugs: Mapping[tuple[str, str], list[Fix]], titles: Mapping[str, str]) -> str:
+    rows = []
+    for (library, _), fixes in bugs.items():
+        entry = fixes[0].entry
+        steps: dict[tuple[str, str, str, str], list[Fix]] = {}
+        for fix in fixes:
+            pair = fix.scenario, fix.provider
+            was, now = _cell_map(fix.before)[pair], _cell_map(fix.after)[pair]
+            step = _version(fix.before), _grade(was), _version(fix.after), _grade(now)
+            steps.setdefault(step, []).append(fix)
+        pulls = dict.fromkeys(cast(str, fix.entry["pr"]) for fix in fixes if fix.entry["pr"])
+        links = [_link(cast(str, entry["issue"]), "Issue")] if entry["issue"] else []
+        links += [_link(url, f"PR #{url.rsplit('/', 1)[-1]}") for url in pulls]
+        rows.append(
+            [
+                _escaped(library),
+                "".join(
+                    _html(
+                        '<p><a href="scenarios/$id.html">$title</a><small><code>$id</code></small>'
+                        "</p>",
+                        id=scenario,
+                        title=titles[scenario],
+                    )
+                    if scenario in titles  # a retired scenario has no page
+                    else _html("<p><code>$id</code></p>", id=scenario)
+                    for scenario in dict.fromkeys(fix.scenario for fix in fixes)
+                ),
+                "".join(
+                    _html(
+                        "<p>$before $was → $after $now<small>$providers</small></p>",
+                        fragments={"was": was, "now": now},
+                        before=before,
+                        after=after,
+                        providers=", ".join(sorted({fix.provider for fix in step})),
+                    )
+                    for (before, was, after, now), step in steps.items()
+                ),
+                _escaped(max(_run_date(fix.after) for fix in fixes)),
+                _escaped(entry.get("found_by") or "not stated"),
+                "<br>".join(links),
+            ]
+        )
+    reporters = Counter(fixes[0].entry.get("found_by") for fixes in bugs.values())
+    cells = len({(fix.library, fix.scenario, fix.provider) for f in bugs.values() for fix in f})
+    return _template(
+        "fixed.html",
+        fragments={
+            "table": _table(
+                ["Library", "Scenario", "Before → after", "Verified", "Reported by", "Upstream"],
+                rows,
+            )
+            if rows
+            else "<p>These results have no verified fix yet.</p>"
+        },
+        summary=_fixed_summary(bugs),
+        cells=_count(cells, "cell"),
+        ours=reporters["wiretruth"],
+        others=reporters["others"],
+        validation=f"{REPO_URL}/blob/main/docs/validation.md",
+        upstream=UPSTREAM_URL,
     )
 
 
@@ -700,11 +878,13 @@ def _scenario(
     )
 
 
-def _page(title: str, content: str, prefix: str) -> str:
+def _page(title: str, content: str, prefix: str, description: str = TAGLINE) -> str:
     return _template(
         "base.html",
         fragments={"content": content},
         title=title,
+        description=description,
+        site=SITE_URL,
         prefix=prefix,
         repo=REPO_URL,
         upstream=UPSTREAM_URL,
@@ -735,14 +915,29 @@ def build(root: Path, out: Path) -> int:
         )
     families, fixtures = load_suite(root)
     libraries = _libraries(root)
-    bugs = {bug.id: bug for bug in load_bug_classes(root / "suite" / "bug-classes.json")}
+    classes = {bug.id: bug for bug in load_bug_classes(root / "suite" / "bug-classes.json")}
     upstream_path = root / "results" / "upstream.json"
     upstream = (
         cast(list[JsonObject], load_document("upstream", upstream_path))
         if upstream_path.is_file()
         else []
     )
-    pages = {"index.html": _page("wiretruth results", _index(families, fixtures, libraries), "")}
+    bugs = _bugs(verified_fixes(libraries, upstream))
+    titles = {scenario.id: scenario.title for group in families.values() for scenario in group}
+    pages = {
+        "index.html": _page(
+            "Does your LLM SDK tell you the truth? · wiretruth",
+            _index(families, fixtures, libraries, bugs),
+            "",
+        ),
+        "fixed.html": _page(
+            "Fixed upstream · wiretruth",
+            _fixed(bugs, titles),
+            "",
+            f"{_fixed_summary(bugs)} that wiretruth reproduces before the upstream fix and "
+            "verifies after it.",
+        ),
+    }
     pages["method.html"] = _page(
         "Method · wiretruth",
         _template(
@@ -761,8 +956,9 @@ def build(root: Path, out: Path) -> int:
         for scenario in scenarios:
             pages[f"scenarios/{scenario.id}.html"] = _page(
                 f"{scenario.id} · wiretruth",
-                _scenario(scenario, bugs[scenario.bug_class], fixtures, libraries),
+                _scenario(scenario, classes[scenario.bug_class], fixtures, libraries),
                 "../",
+                scenario.summary,
             )
             pairs.update((scenario.id, provider) for provider in scenario.providers)
     for library in libraries:

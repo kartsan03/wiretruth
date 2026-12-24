@@ -66,8 +66,8 @@ body {
   overflow-wrap: anywhere;
 }
 .page { max-width: 1152px; padding: 0 16px; margin: 0 auto; }
-.site-nav { display: flex; justify-content: space-between; gap: 16px; padding: 24px 0; border-bottom: 1px solid var(--rule); }
-.site-nav a { font-size: 14px; text-decoration: none; }
+.site-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding: 24px 0; border-bottom: 1px solid var(--rule); }
+.site-nav a { font-size: 14px; text-decoration: none; white-space: nowrap; }
 .site-nav > div { display: flex; align-items: center; gap: 24px; }
 .site-nav > a:first-child { font-size: 18px; font-weight: 700; }
 a { color: inherit; text-underline-offset: 4px; }

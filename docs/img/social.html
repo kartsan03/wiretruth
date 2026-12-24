@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- Source of src/wiretruth/site/static/social.png. tests/unit/test_site.py checks the table against results/.
+     After an edit, render it at 1280x640 in headless Chromium (screenshot over file://) and replace the PNG. -->
+<meta charset=utf-8><style>
+@font-face{font-family:J;font-weight:200 800;src:url(../../src/wiretruth/site/static/fonts/plus-jakarta-sans-latin-wght-normal.woff2)}
+*{box-sizing:border-box;margin:0}body{width:1280px;height:640px;background:#f7f7f6;color:#17181a;font-family:J;overflow:hidden;position:relative}
+.l{position:absolute;left:64px;top:72px;width:440px}h1{font-size:80px;font-weight:800;letter-spacing:-3px;line-height:1}
+h2{font-size:34px;font-weight:650;line-height:1.25;margin-top:28px}.l p{font-size:21px;line-height:1.45;color:#5c5b56;margin-top:22px}
+.u{position:absolute;left:64px;bottom:60px;font:19px ui-monospace,Menlo,Consolas,"Liberation Mono",monospace}
+.r{position:absolute;left:560px;right:56px;top:72px;bottom:60px;background:#fff;border:1px solid #17181a29;border-radius:20px;padding:26px 32px}
+.r h3{font-size:22px;font-weight:650}.r small{display:block;font-size:16px;color:#5c5b56;margin-top:4px}
+table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;padding:24px 0;border-top:1px solid #17181a1f;font-size:19px;white-space:nowrap}th{font-weight:600;width:176px}
+i{font-style:normal;color:#5c5b56;font-size:16px;display:inline-block;width:68px;font-variant-numeric:tabular-nums}.ar{color:#5c5b56;width:34px}
+.p{display:inline-block;border-radius:16px;padding:4px 12px;font-size:16px;font-weight:600}.pass{background:#009e7326}.lossy{background:#e69f0030}.wrong{background:#d55e0026}
+</style><div class=l><h1>wiretruth</h1><h2>Does your LLM SDK tell you the truth?</h2><p>Provider responses, replayed through LLM SDKs and graded against what the wire said.</p></div>
+<div class=u>kartsan03.github.io/wiretruth</div>
+<div class=r><h3>A Gemini stream ends without a finish signal</h3><small>Derived from a recording. Tested version before the fix → after it</small><table>
+<tr><th>LiteLLM</th><td><i>1.111.1</i><span class="p wrong">✗ WRONG</span></td><td class=ar>→</td><td><i>1.112.2</i><span class="p pass">✓ PASS</span></td></tr>
+<tr><th>Vercel AI SDK</th><td><i>7.0.146</i><span class="p wrong">✗ WRONG</span></td><td class=ar>→</td><td><i>7.0.153</i><span class="p pass">✓ PASS</span></td></tr>
+<tr><th>pydantic-ai</th><td><i>2.71.0</i><span class="p wrong">✗ WRONG</span></td><td class=ar>→</td><td><i>2.77.0</i><span class="p pass">✓ PASS</span></td></tr>
+<tr><th>any-llm</th><td><i>1.53.1</i><span class="p lossy">~ LOSSY</span></td><td class=ar>→</td><td><i>1.55.0</i><span class="p pass">✓ PASS</span></td></tr>
+<tr><th>TanStack AI</th><td><i>1.4.0</i><span class="p lossy">~ LOSSY</span></td><td class=ar>→</td><td><i>1.8.0</i><span class="p pass">✓ PASS</span></td></tr></table></div>

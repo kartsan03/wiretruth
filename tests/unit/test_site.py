@@ -11,7 +11,15 @@ import pytest
 from wiretruth.cli import main
 from wiretruth.formats import load_fixture
 from wiretruth.lint import SetupError
-from wiretruth.site.build import _evidence, _version_key, build
+from wiretruth.site.build import (
+    Fix,
+    _bugs,
+    _evidence,
+    _libraries,
+    _version_key,
+    build,
+    verified_fixes,
+)
 
 REPO = Path(__file__).resolve().parents[2]
 RESULT = REPO / "results" / "any-llm" / "1.40.2.json"
@@ -64,7 +72,7 @@ def _snapshot(out: Path) -> dict[str, bytes]:
 
 
 def test_real_build_pages_and_determinism(built: Path) -> None:
-    expected = {"index.html", "method.html"}
+    expected = {"index.html", "fixed.html", "method.html"}
     for path in (REPO / "suite" / "scenarios").glob("*/*.json"):
         scenario = json.loads(path.read_text())
         expected.add(f"scenarios/{scenario['id']}.html")
@@ -248,6 +256,234 @@ def test_current_history_missing_and_retired_cells(root: Path) -> None:
     assert history.index("1.10.0") < history.index("1.9.0")
     assert "not covered" in history
     assert "<h2>Reproduce</h2>" not in page
+
+
+def _entry(**changes: object) -> dict[str, object]:
+    return {
+        "library": "any-llm",
+        "scenarios": ["finish.unknown-value"],
+        "providers": ["openai-chat"],
+        "issue": "https://github.com/example/library/issues/1",
+        "pr": "https://github.com/example/library/pull/2",
+        "status": "released",
+        "fixed_in": "1.38.0",
+        "opened": "2026-10-12",
+        "found_by": "wiretruth",
+        "notes": "",
+        **changes,
+    }
+
+
+def _fixes(root: Path, grades: list[str], **changes: object) -> list[Fix]:
+    """Write one results file per grade (1.37.0, 1.38.0, …) and return the verified fixes."""
+    document = json.loads(RESULT.read_text())
+    cell = next(
+        cell
+        for cell in document["cells"]
+        if (cell["scenario"], cell["provider"]) == ("finish.unknown-value", "openai-chat")
+    )
+    shutil.rmtree(root / "results")
+    for minor, grade in enumerate(grades, 37):
+        document["library"]["version"] = f"1.{minor}.0"
+        document["run"]["packages"] = {"any-llm-sdk": f"1.{minor}.0", "helper": f"2.{minor}.0"}
+        cell["grade"] = grade
+        _write(root / "results" / "any-llm" / f"1.{minor}.0.json", document)
+    return verified_fixes(_libraries(root), [_entry(**changes)])  # type: ignore[list-item]
+
+
+@pytest.mark.parametrize(
+    "fixed_in",
+    [
+        "1.38.0",
+        "1.37.1",
+        "v1.38.0",
+        "1.38.0 (also 1.36.5)",
+        "1.38.0-beta.1",
+        "helper 2.38.0",
+        "helper 2.38.0-beta.1",
+        "x 9.0 (helper 2.37.4)",
+    ],
+)
+def test_a_fix_is_verified_when_its_release_arrives_with_the_better_grade(
+    root: Path, fixed_in: str
+) -> None:
+    [fix] = _fixes(root, ["WRONG", "PASS", "PASS"], fixed_in=fixed_in)
+    assert fix[2:4] == ("finish.unknown-value", "openai-chat")
+    assert [doc["library"]["version"] for doc in (fix.before, fix.after)] == ["1.37.0", "1.38.0"]  # type: ignore[index, call-overload]
+
+
+@pytest.mark.parametrize(
+    ("grades", "changes"),
+    [
+        (["WRONG", "PASS"], {"status": "fix-merged"}),
+        (["WRONG", "PASS"], {"fixed_in": "1.37.0"}),  # already installed: something else changed
+        (["WRONG", "PASS"], {"fixed_in": "1.39.0"}),  # not installed yet
+        (["WRONG", "PASS"], {"fixed_in": "Helper 2.38.0"}),  # a server, not an installed package
+        (["WRONG", "WRONG", "PASS"], {}),  # the fix arrived, the grade changed a run later
+        (["WRONG", "CRASH"], {}),
+        (["LOSSY", "WRONG"], {}),
+        (["UNSUPPORTED", "PASS"], {}),
+        (["WRONG", "PASS"], {"providers": ["gemini-missing"]}),
+        (["WRONG", "PASS"], {"library": "missing"}),
+    ],
+)
+def test_other_grade_changes_are_not_verified_fixes(
+    root: Path, grades: list[str], changes: dict[str, object]
+) -> None:
+    assert _fixes(root, grades, **changes) == []
+
+
+@pytest.mark.parametrize("change", ["fixture", "requirements"])
+def test_a_cell_graded_against_something_else_is_not_a_verified_fix(
+    root: Path, change: str
+) -> None:
+    _fixes(root, ["WRONG", "PASS"])
+    path = root / "results" / "any-llm" / "1.37.0.json"
+    document = json.loads(path.read_text())
+    for cell in document["cells"]:
+        if change == "fixture":
+            cell["fixture"] += "@2026-01-01"
+        else:
+            cell["requirements"] = cell["requirements"][1:]
+    _write(path, document)
+    assert verified_fixes(_libraries(root), [_entry()]) == []  # type: ignore[list-item]
+
+
+def test_a_fix_for_a_retired_scenario_is_listed_without_a_link(root: Path, tmp_path: Path) -> None:
+    _fixes(root, ["WRONG", "PASS"])
+    entry = _entry()
+    del entry["found_by"]
+    _write(root / "results" / "upstream.json", [entry])
+    (root / "suite" / "scenarios" / "finish" / "unknown-value.json").unlink()
+    for path in (root / "suite" / "fixtures").glob("*/finish.unknown-value.json"):
+        path.unlink()
+    build(root, tmp_path / "out")
+    page = (tmp_path / "out" / "fixed.html").read_text()
+    assert "<code>finish.unknown-value</code>" in page
+    assert "scenarios/finish.unknown-value.html" not in page
+    assert (
+        "not stated" in page and "reported 0 of them; other people had already reported 0" in page
+    )
+
+
+def test_fixed_page_rows(root: Path, tmp_path: Path) -> None:
+    _fixes(root, ["WRONG", "LOSSY", "PASS"])
+    path = root / "results" / "any-llm" / "1.39.0.json"
+    document = json.loads(path.read_text())
+    document["run"]["at"] = "2030-02-03T00:00:00Z"
+    _write(path, document)
+    other = {"issue": "https://github.com/example/library/issues/9", "found_by": "others"}
+    silent = {"issue": None, "pr": None, "found_by": "others", "fixed_in": "1.39.0"}
+    entries = [_entry(), _entry(**other, fixed_in="1.39.0"), _entry(**silent)]
+    _write(root / "results" / "upstream.json", entries)
+    build(root, tmp_path / "out")
+    page = (tmp_path / "out" / "fixed.html").read_text()
+    text = " ".join(re.sub(r"<[^>]+>", " ", page).split())
+    assert "3 bugs in 1 SDK reproduce" in text and "across 1 cell." in text
+    assert "wiretruth reported 1 of them; other people had already reported 2." in text
+    newer = "1.38.0 ~ LOSSY → 1.39.0 ✓ PASS openai-chat 2030-02-03 others Issue PR #2"
+    older = "1.37.0 ✗ WRONG → 1.38.0 ~ LOSSY openai-chat"
+    assert text.index(newer) < text.index(older)
+    assert text.index(older) < text.index("wiretruth Issue PR #2")
+
+
+SDK_NAMES = {
+    "any-llm": "any-llm",
+    "litellm": "LiteLLM",
+    "openai-python": "OpenAI",
+    "pydantic-ai": "pydantic-ai",
+    "tanstack-ai": "TanStack AI",
+    "vercel-ai": "Vercel AI SDK",
+}
+
+
+def _committed_grade(library: str, version: str, scenario: str, provider: str) -> str:
+    document = json.loads((REPO / "results" / library / f"{version}.json").read_text())
+    [grade] = [
+        cell["grade"]
+        for cell in document["cells"]
+        if (cell["scenario"], cell["provider"]) == (scenario, provider)
+    ]
+    return str(grade)
+
+
+def _committed_bugs() -> dict[tuple[str, str], list[Fix]]:
+    entries = json.loads((REPO / "results" / "upstream.json").read_text())
+    return _bugs(verified_fixes(_libraries(REPO), entries))
+
+
+def test_readme_claims_only_verified_fixes(built: Path) -> None:
+    """A weekly run may verify another fix before the prose mentions it, so only overclaims fail."""
+    bugs = _committed_bugs()
+    libraries = {library for library, _ in bugs}
+    reported = sum(fixes[0].entry.get("found_by") == "wiretruth" for fixes in bugs.values())
+    [claim] = re.findall(
+        r"\[(\d+) bugs in (\d+) SDKs\]\([^)]+fixed\.html\) \((.+?)\).+?wiretruth reported (\d+) of",
+        (REPO / "README.md").read_text(),
+        re.DOTALL,
+    )
+    names = " ".join(claim[2].split())
+    named = {library for library, name in SDK_NAMES.items() if name in names}
+    assert int(claim[0]) <= len(bugs) and int(claim[3]) <= reported
+    assert len(named) == int(claim[1]) and named <= libraries
+    assert (built / "fixed.html").read_text().count("<tr>") == len(bugs) + 1
+    assert f"{len(bugs)} bugs in {len(libraries)} SDKs" in (built / "index.html").read_text()
+
+
+def test_validation_page_rows_match_verified_fixes() -> None:
+    bugs = _committed_bugs()
+    table = (REPO / "docs" / "validation.md").read_text().split("## Reproduction fixtures")[0]
+    rows = [line for line in table.splitlines() if line.startswith("| ")][1:]
+    assert rows
+    for row in rows:
+        bug, found_by, cells, before, after, files = row.strip("| ").split(" | ")
+        issue = re.search(r"https://\S+/issues/\d+", bug)
+        library = re.search(r"\.\./results/([\w-]+)/", files)
+        assert issue and library, row
+        fixes = bugs[library[1], issue[0]]
+        assert (found_by == "wiretruth") == (fixes[0].entry.get("found_by") == "wiretruth"), row
+        listed = set()
+        for part in cells.split("; "):
+            scenarios, providers = (re.findall(r"`([^`]+)`", side) for side in part.split(": "))
+            listed |= {(scenario, provider) for scenario in scenarios for provider in providers}
+        assert listed <= {(fix.scenario, fix.provider) for fix in fixes}, row
+        step = r"(\d+\.\d+\.\d+)(?: \([^)]*\))? → ([A-Z]+)"
+        exceptions = {
+            provider: (version, grade)
+            for provider, version, grade in re.findall(rf"`([\w-]+)`: {step}", after)
+        }
+        [old], new = re.findall(step, before), re.findall(step, after)[0]
+        for scenario, provider in listed:
+            for version, grade in (old, exceptions.get(provider, new)):
+                assert _committed_grade(library[1], version, scenario, provider) == grade, row
+
+
+def test_preview_image_source_matches_the_results() -> None:
+    source = (REPO / "docs" / "img" / "social.html").read_text()
+    text = re.sub(r"<[^>]+>", " ", source)
+    libraries = {name: library for library, name in SDK_NAMES.items()}
+    step = r"(\d+\.\d+\.\d+)\s+\S (PASS|LOSSY|WRONG)"
+    rows = re.findall(rf"(\S[^\n]*?)\s+{step}\s+→\s+{step}", text)
+    assert len(rows) == source.count("<tr>") == 5
+    for name, before, was, after, now in rows:
+        for version, grade in ((before, was), (after, now)):
+            cell = libraries[name.strip()], version, "stream.missing-finish", "gemini"
+            assert _committed_grade(*cell) == grade, name
+
+
+def test_a_site_without_verified_fixes_says_so(root: Path, tmp_path: Path) -> None:
+    build(root, tmp_path / "out")
+    assert "no verified fix yet" in (tmp_path / "out" / "fixed.html").read_text()
+    assert "fixed upstream</a>" not in (tmp_path / "out" / "index.html").read_text()
+
+
+def test_pages_have_a_description_and_an_existing_preview_image(built: Path) -> None:
+    for path in built.rglob("*.html"):
+        page = path.read_text()
+        assert re.search(r'<meta name="description" content="[^"]+">', page), path
+        [image] = re.findall(r'<meta property="og:image" content="([^"]+)">', page)
+        name = image.removeprefix("https://kartsan03.github.io/wiretruth/")
+        assert (built / name).is_file(), image
 
 
 def test_tooltip_uses_first_applicable_must_evidence() -> None:

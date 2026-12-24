@@ -11,6 +11,13 @@ finding).
 
 ## [Unreleased]
 
+### Added
+- The site has a [Fixed upstream](https://kartsan03.github.io/wiretruth/fixed.html) page, generated from
+  `results/`. It lists a bug only when the grade improves between two consecutive runs and the release with the fix
+  arrives between them. The README and the site's front page link to it.
+- `results/upstream.json` entries can say who reported the bug first (`found_by`).
+- Site pages have a description and a preview image for links shared elsewhere.
+
 ## [0.7.0] - 2026-12-21
 
 ### Added

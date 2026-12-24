@@ -4,11 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>$title</title>
+  <meta name="description" content="$description">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="wiretruth">
+  <meta property="og:title" content="$title">
+  <meta property="og:description" content="$description">
+  <meta property="og:image" content="$site/static/social.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="${prefix}static/style.css">
 </head>
 <body>
   <div class="page">
-    <nav class="site-nav" aria-label="Site"><a href="${prefix}index.html">wiretruth</a><div><a href="${prefix}method.html">Method</a><a href="$repo">GitHub</a></div></nav>
+    <nav class="site-nav" aria-label="Site"><a href="${prefix}index.html">wiretruth</a><div><a href="${prefix}fixed.html">Fixed upstream</a><a href="${prefix}method.html">Method</a><a href="$repo">GitHub</a></div></nav>
     <main>$content</main>
     <footer>
       <div><a href="${prefix}method.html">Method</a><a href="$repo">Repository</a><a href="$upstream">Upstream reports</a></div>

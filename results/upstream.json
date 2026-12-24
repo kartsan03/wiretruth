@@ -8,6 +8,7 @@
     "status": "released",
     "fixed_in": "1.38.0",
     "opened": "2026-10-12",
+    "found_by": "wiretruth",
     "notes": "A finish_reason outside OpenAI's five values raises a pydantic ValidationError (ChatCompletion.model_validate), so the response is lost. Also reproduced on 1.33.3. The same error reaches provider='openai' pointed at Ollama's OpenAI-compatible endpoint (ollama-openai). Fixed by a third-party PR (#1504); both cells PASS on 1.38.0."
   },
   {
@@ -19,6 +20,7 @@
     "status": "reported",
     "fixed_in": null,
     "opened": "2026-05-18",
+    "found_by": "others",
     "notes": "Existing upstream issue, not opened by wiretruth. Ollama sends an id on each tool call, but the ollama Python client (0.6.5, latest) has no field for it, so any-llm's native provider generates UUIDs instead (providers/ollama/utils.py)."
   },
   {
@@ -41,6 +43,7 @@
     "status": "released",
     "fixed_in": "Ollama 0.40.23",
     "opened": "2024-10-08",
+    "found_by": "others",
     "notes": "Existing upstream issue, not opened by wiretruth. Ollama's OpenAI-compatible endpoint ignored max_completion_tokens before v0.40.23, and any-llm's openai provider sends only that name (providers/openai/base.py), so the limit never applied. The root cause was in Ollama, and so is the fix: the PR listed, which doesn't link the issue, makes the endpoint apply either field. any-llm still sends the same request. The cell was WRONG until 2026-12-21, when the scenario began to accept either field. With Ollama older than v0.40.23 the limit is still ignored: upgrade Ollama."
   },
   {
@@ -63,6 +66,7 @@
     "status": "released",
     "fixed_in": "1.38.0",
     "opened": "2026-10-13",
+    "found_by": "wiretruth",
     "notes": "any-llm's Gemini provider builds call_{hash(function_call.name)}_{n} ids (providers/gemini/utils.py, non-stream and stream converters) and never reads FunctionCall.id, which google-genai exposes and Gemini sends. The ids also differ between processes because str hash() is salted. Reproduced on 1.33.0 and on main at 18ed82b. PR #1514 fixed the ids in 1.38.0 without linking this issue; the issue was closed on 2026-10-20."
   },
   {
@@ -85,6 +89,7 @@
     "status": "released",
     "fixed_in": "1.54.0",
     "opened": "2026-11-10",
+    "found_by": "wiretruth",
     "notes": "A stream that ends before the provider's terminal signal returns the partial chunks normally, with no error and no incomplete flag (reproduced on 1.40.2, 1.50.0, 1.51.0 and 1.53.1). The OpenAI Responses path reports the output item as incomplete and passes. https://github.com/mozilla-ai/any-llm/pull/1645 (merged 2026-11-16) fixes the same case in the messages() bridge only; the shim calls completion(). Fixed for native Ollama by #1661 (merged 2026-11-24, first in 1.54.0): such a stream now raises ProviderError. PASS in the 1.55.0 results (the weekly run went from 1.53.1 to 1.55.0, so 1.54.0 was not tested). The issue was closed as completed on 2026-12-15."
   },
   {
@@ -96,6 +101,7 @@
     "status": "released",
     "fixed_in": "1.54.0",
     "opened": "2026-11-10",
+    "found_by": "wiretruth",
     "notes": "Same report as the native Ollama entry above. Fixed for the OpenAI Chat provider, which the ollama-openai cell also uses by #1666 (merged 2026-11-24, first in 1.54.0): such a stream now raises ProviderError. PASS in the 1.55.0 results (the weekly run went from 1.53.1 to 1.55.0, so 1.54.0 was not tested). The issue was closed as completed on 2026-12-15."
   },
   {
@@ -107,6 +113,7 @@
     "status": "released",
     "fixed_in": "1.55.0",
     "opened": "2026-11-10",
+    "found_by": "wiretruth",
     "notes": "Same report as the native Ollama entry above. Fixed for Gemini by #1673 (merged 2026-11-25, first in 1.55.0): such a stream now raises ProviderError. PASS in the 1.55.0 results (the weekly run went from 1.53.1 to 1.55.0, so 1.54.0 was not tested). The issue was closed as completed on 2026-12-15."
   },
   {
@@ -118,6 +125,7 @@
     "status": "released",
     "fixed_in": "1.55.0",
     "opened": "2026-11-10",
+    "found_by": "wiretruth",
     "notes": "Same report as the native Ollama entry above. Fixed for Anthropic by #1675 (merged 2026-11-25, first in 1.55.0): such a stream now raises ProviderError. PASS in the 1.55.0 results (the weekly run went from 1.53.1 to 1.55.0, so 1.54.0 was not tested). The issue was closed as completed on 2026-12-15."
   },
   {
@@ -129,6 +137,7 @@
     "status": "confirmed",
     "fixed_in": null,
     "opened": "2025-07-22",
+    "found_by": "others",
     "notes": "Existing upstream issue in a dependency, not opened by wiretruth. any-llm's OpenAI provider calls self.client.responses.parse(text_format=...) (https://github.com/mozilla-ai/any-llm/blob/1.53.1/src/any_llm/providers/openai/base.py#L334), so it inherits the OpenAI SDK's behavior (the openai-python entry): a ValidationError with no finish reason and no usage."
   },
   {
@@ -140,6 +149,7 @@
     "status": "documented-behavior",
     "fixed_in": null,
     "opened": "2026-02-16",
+    "found_by": "others",
     "notes": "LiteLLM deliberately normalizes unfamiliar finish reasons to stop with a warning. The upstream issue requested that fallback and is closed as completed; 1.105.1 implements it in https://github.com/BerriAI/litellm/blob/v1.105.1/litellm/litellm_core_utils/core_helpers.py#L253-L258. Gemini and the OpenAI Chat path retain the original in choices[0].provider_specific_fields.native_finish_reason; Anthropic and native Ollama normalize before assigning the choice and lose the original. A raw original does not change the contradictory primary stop."
   },
   {
@@ -151,6 +161,7 @@
     "status": "reported",
     "fixed_in": null,
     "opened": "2026-08-21",
+    "found_by": "others",
     "notes": "Existing upstream issue, not opened by wiretruth. LiteLLM deliberately appends __thought__ and the thought signature to the provider's tool-call id for OpenAI client compatibility (https://github.com/BerriAI/litellm/blob/v1.105.1/litellm/litellm_core_utils/prompt_templates/factory.py#L1163-L1179). Both suite cells preserve names, arguments and the second id, but the first id differs from the wire. The issue tracks interoperability failures caused by this encoding; the shim reports the exposed id unchanged. Closed by LiteLLM's stale bot as not planned on 2026-11-27, with no maintainer decision; both cells are still WRONG in 1.114.2, so the entry stays reported."
   },
   {
@@ -162,6 +173,7 @@
     "status": "released",
     "fixed_in": "1.111.0",
     "opened": "2026-07-17",
+    "found_by": "others",
     "notes": "Existing upstream issue, not opened by wiretruth. Native Ollama sends function.index 0 and 1 in separate chunks; LiteLLM does not lift that field to the delta tool-call index. Delta resets its default index to zero for each chunk, so ordinary index-based assembly merges two argument objects into one unparseable call (https://github.com/BerriAI/litellm/blob/v1.105.1/litellm/types/utils.py#L1555-L1573). The Ollama parser also replaces the wire ids with UUIDs, reported separately as https://github.com/BerriAI/litellm/issues/46543. Closed upstream on 2026-11-09: https://github.com/BerriAI/litellm/pull/49183 gives each streamed tool call its own index on main, and the backport https://github.com/BerriAI/litellm/pull/50718 shipped in v1.108.5 on the lts/1.108.x line. v1.109.0 was branched from main on 2026-11-02, before #49183 merged, so it contains neither. The cell stays WRONG until the replaced ids (https://github.com/BerriAI/litellm/issues/46543) are fixed too. #49183 is first in v1.111.0 (v1.110.2 does not contain it) and is in the tested 1.111.1, 1.112.2 and 1.114.2."
   },
   {
@@ -173,6 +185,7 @@
     "status": "released",
     "fixed_in": "1.109.0",
     "opened": "2026-10-14",
+    "found_by": "wiretruth",
     "notes": "A stream that ends cleanly without any finish reason is reported with finish_reason stop. CustomStreamWrapper.finish_reason_handler falls back to stop when no finish reason was received (https://github.com/BerriAI/litellm/blob/v1.105.1/litellm/litellm_core_utils/streaming_handler.py#L1715-L1727). The Responses path keeps the missing finish and passes. Fixed by #47665, which doesn't link the issue: from 1.109.0 such a stream raises MidStreamFallbackError (\"Stream ended before a finish_reason was received\"). Gemini was fixed later, by #53187 (next entry)."
   },
   {
@@ -184,6 +197,7 @@
     "status": "released",
     "fixed_in": "1.112.0",
     "opened": "2026-10-14",
+    "found_by": "wiretruth",
     "notes": "Still reported as stop in 1.109.0. The Gemini stream parser gives every chunk without finishReason finish_reason stop (_check_finish_reason falls back to stop: https://github.com/BerriAI/litellm/blob/v1.109.0/litellm/llms/vertex_ai/gemini/vertex_and_google_ai_studio_gemini.py#L2477-L2490), so the wrapper sees a finish reason on every chunk and the end-of-stream check from #47665 never runs. Still stop in 1.110.2 and 1.111.1. Fixed by https://github.com/BerriAI/litellm/pull/53187 (merged 2026-11-21, first in 1.112.0; it doesn't link the issue, but the maintainer who closed the issue as completed on 2026-11-21 named it with #47665): such a stream now raises MidStreamFallbackError (\"Stream ended before a finish_reason was received\"). PASS in the 1.112.2 results (the weekly run went from 1.111.1 to 1.112.2, so 1.112.0 and 1.112.1 were not tested)."
   },
   {
@@ -195,6 +209,7 @@
     "status": "confirmed",
     "fixed_in": null,
     "opened": "2026-10-14",
+    "found_by": "wiretruth",
     "notes": "The native Ollama streaming parser replaces each tool-call id that Ollama sends with a random UUID once the arguments look complete (https://github.com/BerriAI/litellm/blob/v1.105.1/litellm/llms/ollama/chat/transformation.py#L480-L489). Separate from the index-0 merge in https://github.com/BerriAI/litellm/issues/33678; fixing that one alone leaves the ids wrong. 1.111.0 and later contain the #33678 fix (https://github.com/BerriAI/litellm/pull/49183); the cell is still WRONG in 1.114.2 because the ids are still replaced. A LiteLLM collaborator reproduced it on main on 2026-12-17; three fix PRs are open (#46587, #46676, #50690)."
   },
   {
@@ -206,6 +221,7 @@
     "status": "confirmed",
     "fixed_in": null,
     "opened": "2025-07-22",
+    "found_by": "others",
     "notes": "Existing upstream issue, not opened by wiretruth. client.responses.parse(text_format=...) parses output_text without checking the response status, so a response cut at max_output_tokens raises pydantic's ValidationError (EOF while parsing) and the Response, with its status, incomplete_details and usage, never reaches the caller (https://github.com/openai/openai-python/blob/v3.57.0/src/openai/lib/_parsing/_responses.py#L75). Chat Completions' parse() raises LengthFinishReasonError instead (https://github.com/openai/openai-python/blob/v3.57.0/src/openai/lib/_parsing/_completions.py#L109-L110), so those cells pass. An OpenAI maintainer scoped the fix on 2026-09-21, together with the streaming case; outside PRs #3378, #3427 and #3538 are open. Reproduced on 3.57.0 with the recorded fixture: https://github.com/openai/openai-python/issues/2486#issuecomment-7059282522."
   },
   {
@@ -217,6 +233,7 @@
     "status": "documented-behavior",
     "fixed_in": null,
     "opened": "2026-07-20",
+    "found_by": "others",
     "notes": "Existing upstream issue, not opened by wiretruth. PR #7096 added opt-in openai_chat_streaming_requires_finish_reason, deliberately retaining the default stop fallback for OpenAI-compatible APIs. In 2.56.0 the suite's default OpenAIProvider and OllamaProvider paths leave that flag false; clean EOF without a finish reason returns stop and a complete ModelResponse. The shim reads the library's response.state, without enabling the optional profile flag. See https://github.com/pydantic/pydantic-ai/blob/v2.56.0/pydantic_ai_slim/pydantic_ai/profiles/openai.py#L244-L249 and models/openai.py:4502-4513. This is not a default-path fix; the issue was opened on July 20 and the opt-in PR merged on September 2, 2026."
   },
   {
@@ -228,6 +245,7 @@
     "status": "released",
     "fixed_in": "2.69.0",
     "opened": "2024-10-08",
+    "found_by": "others",
     "notes": "Existing upstream issue, not opened by wiretruth. Ollama's OpenAI-compatible endpoint ignored max_completion_tokens before v0.40.23. Up to 2.68.0 OllamaModel sent only that name (OllamaProvider kept the OpenAI profile default, openai_chat_supports_max_completion_tokens=True), so the limit never applied. The root cause was in Ollama, as for any-llm; the check reads the request. pydantic-ai worked around it in https://github.com/pydantic/pydantic-ai/pull/12552 (2.69.0): OllamaModel now sends the limit as max_tokens, so the cell is PASS on 2.71.0. Ollama fixed it in v0.40.23 (https://github.com/ollama/ollama/pull/20513)."
   },
   {
@@ -239,6 +257,7 @@
     "status": "released",
     "fixed_in": "2.61.0",
     "opened": "2026-08-27",
+    "found_by": "others",
     "notes": "Existing upstream issue, not opened by wiretruth; wiretruth's report, #10381, was closed as its duplicate. Up to 2.60.0, OpenAIChatModel re-validated the response with the strict ChatCompletion model (_validate_completion, models/openai.py), so a finish_reason outside OpenAI's five values raised UnexpectedModelBehavior and the text and usage were lost. OllamaModel inherits it. Since #11119 (2.61.0) the response is kept with finish_reason None and the raw value in provider_details['finish_reason'], so both cells move WRONG → LOSSY, the same as AnthropicModel, GoogleModel and OpenAIResponsesModel."
   },
   {
@@ -250,6 +269,7 @@
     "status": "released",
     "fixed_in": "2.77.0",
     "opened": "2026-10-15",
+    "found_by": "wiretruth",
     "notes": "A stream that ends cleanly before the provider's terminal event finishes with ModelResponse.state 'complete' and finish_reason None, although the docs define 'incomplete' as a streamed response stopped before completion. Responses marks the response incomplete, but _ContinuationStreamedResponse.get() replaces it with complete once iteration ends; the Anthropic and Google adapters never set incomplete. The Chat Completions case is #6610 (documented-behavior). pydantic-ai's triage bot reproduced all three adapters and labelled the issue p:2-high and needs-maintainer-discussion (2026-10-25): the open question is whether a stream that ends before the provider's terminal event should report state 'incomplete'. On 2026-11-20 a maintainer chose to report state 'incomplete' without raising on Responses, Anthropic and Google; fixed by https://github.com/pydantic/pydantic-ai/pull/14086 (merged 2026-11-27, first in 2.77.0): such a stream now ends with state 'incomplete', so the three cells are PASS in the 2.77.0 results."
   },
   {
@@ -261,6 +281,7 @@
     "status": "released",
     "fixed_in": "2.68.0",
     "opened": "2026-11-03",
+    "found_by": "others",
     "notes": "Existing upstream issue, opened by a maintainer, not by wiretruth. Up to 2.66.0, cut-off structured output was retried, then failed with UnexpectedModelBehavior('Exceeded maximum output retries'); the length finish was only in the captured messages. Since 2.68.0 (https://github.com/pydantic/pydantic-ai/pull/12406 and https://github.com/pydantic/pydantic-ai/pull/12407) it raises OutputTokenLimitExceeded right away. The partial text and usage stay in the captured messages only, which the SHOULD requirements note."
   },
   {
@@ -272,6 +293,7 @@
     "status": "confirmed",
     "fixed_in": null,
     "opened": "2026-11-03",
+    "found_by": "others",
     "notes": "Existing upstream issue, opened by a maintainer, not by wiretruth. Structured output through a forced tool goes through the output-tool path. https://github.com/pydantic/pydantic-ai/pull/13125 (2.70.0) raises IncompleteToolCall right away when cut-off output tool arguments don't parse, and keeps the retry for arguments that parse but fail the schema; its test test_output_tool_args_that_parse_but_are_rejected_with_finish_reason_length_are_retried covers a finish_reason 'length' response whose arguments parse, and its recording notes say Anthropic returns a cut-off tool input as a parsed object. This Anthropic fixture's input parses and fails the schema, so on 2.71.0 the run still ends in UnexpectedModelBehavior('Exceeded maximum output retries (1)'), not a token-limit error: https://github.com/kartsan03/wiretruth/blob/main/results/pydantic-ai/2.71.0.json. The maintainers haven't said whether this case is intended."
   },
   {
@@ -283,6 +305,7 @@
     "status": "released",
     "fixed_in": "2.73.0",
     "opened": "2026-11-21",
+    "found_by": "wiretruth",
     "notes": "Tool-call arguments cut off at the token limit (JSON that doesn't parse) in an external (deferred) tool call end in the per-tool retry limit (UnexpectedModelBehavior: Tool 'create_event' exceeded max retries count of 0), not in IncompleteToolCall: _collect_deferred_calls re-raises without the check_incomplete_tool_call() that the function-tool path has (https://github.com/pydantic/pydantic-ai/blob/v2.71.0/pydantic_ai_slim/pydantic_ai/_tool_execution.py#L776-L779). First reported on 2026-11-10 in a comment on the token-limit issue (https://github.com/pydantic/pydantic-ai/issues/12399#issuecomment-6780480981, 2.66.0); unchanged on 2.71.0. Fixed by https://github.com/pydantic/pydantic-ai/pull/14125 (merged 2026-11-23, first in 2.73.0): deferred calls with cut-off arguments now raise IncompleteToolCall. PASS in the 2.77.0 results (2.73.0 to 2.76.0 were not tested)."
   },
   {
@@ -294,6 +317,7 @@
     "status": "released",
     "fixed_in": "2.73.0",
     "opened": "2026-11-21",
+    "found_by": "wiretruth",
     "notes": "Same report as the entry above, for the streamed Anthropic cell (the non-streamed Anthropic cell passes). Fixed by the same PR, first in 2.73.0; PASS in the 2.77.0 results."
   },
   {
@@ -305,6 +329,7 @@
     "status": "released",
     "fixed_in": "@ai-sdk/openai 4.0.100, @ai-sdk/anthropic 4.0.86, @ai-sdk/google 4.0.103 (ai 7.0.149)",
     "opened": "2026-10-16",
+    "found_by": "wiretruth",
     "notes": "A stream that ends cleanly before the provider's terminal event yields a normal finish part with finishReason 'other' and no error: the @ai-sdk/openai (Chat and Responses), @ai-sdk/anthropic and @ai-sdk/google adapters start from 'other' and emit it from flush(). vercel/ai#19165 fixed the same case in @ai-sdk/openai-compatible (an InvalidResponseDataError, then finish 'error'), so ollama-openai passes. Fixed by #23778, which adds an 'interrupted' finish reason in ai 7.0.149, and #23814, which makes the four adapters emit it when the stream ends without the provider's completion signal. The shim maps 'interrupted' to finish none and stream.completed false; all four cells pass on ai 7.0.153."
   },
   {
@@ -316,6 +341,7 @@
     "status": "released",
     "fixed_in": "@ai-sdk/google 4.0.99",
     "opened": "2026-10-16",
+    "found_by": "wiretruth",
     "notes": "@ai-sdk/google's stream chunk schema has no error field, so an {\"error\": ...} SSE event after some content parses as an empty chunk: no error part, and the stream finishes with 'other'. Google's python-genai raises on such a chunk. Fixed by #23459 in @ai-sdk/google 4.0.99; the derived Gemini fixture passes on ai 7.0.146 (no live in-stream Gemini error has been observed)."
   },
   {
@@ -327,6 +353,7 @@
     "status": "confirmed",
     "fixed_in": null,
     "opened": "2026-10-21",
+    "found_by": "wiretruth",
     "notes": "The cause is in @google/genai, which @tanstack/ai-gemini streams through: processStreamResponse checks for an error object with JSON.parse on the raw network read, before the SSE data: prefix is removed, so an error event never matches; generateContentResponseFromMldev then drops the error field. chat() yields the partial text and ends with no RUN_ERROR or RUN_FINISHED. A bare JSON error body does throw ApiError. Google reproduced it on 2026-10-22 and opened #2094. The Gemini error-event fixture is derived (an error object injected into a recorded stream); no live mid-stream Gemini error has been observed. Still unfixed in @google/genai 2.30.0. Since @tanstack/ai-gemini 1.2.3 (https://github.com/TanStack/ai/pull/2124) the stream that ends after the dropped event is reported as RUN_ERROR (truncated-stream), but that error isn't the provider's: stream.error-midstream requires the provider's message, so the cell is LOSSY on the 1.8.0 results."
   },
   {
@@ -338,6 +365,7 @@
     "status": "released",
     "fixed_in": "@tanstack/ai-ollama 1.1.1",
     "opened": "2026-10-21",
+    "found_by": "wiretruth",
     "notes": "Before 1.1.1, @tanstack/ai-ollama set the streamed RUN_FINISHED finishReason from whether tool calls were emitted (packages/ai-ollama/src/adapters/text.ts) and never read done_reason, so done_reason \"length\" finishes as stop. structuredOutput() already checks done_reason (TanStack/ai#1548). Fixed by #2077 (@tanstack/ai-ollama 1.1.1): done_reason \"length\" now finishes as length; the cell is PASS on the 1.4.0 results."
   },
   {
@@ -349,6 +377,7 @@
     "status": "released",
     "fixed_in": "@tanstack/openai-base 1.0.0 (@tanstack/ai-openai 1.0.0)",
     "opened": "2026-10-21",
+    "found_by": "wiretruth",
     "notes": "@tanstack/openai-base Chat Completions picks tool_calls over a pending finish_reason \"length\" once TOOL_CALL_END was emitted for the unfinished arguments. The core then treats the arguments as a parse failure and the agent loop sends the conversation back to the model: 5 requests in the fixture replay. Fixed by #1874: a pending 'length' now wins over the tool-call flag, so 1.0.0 reports length and sends one request."
   },
   {
@@ -360,6 +389,7 @@
     "status": "released",
     "fixed_in": "@tanstack/ai-gemini 1.2.3",
     "opened": "2026-11-10",
+    "found_by": "wiretruth",
     "notes": "The Gemini adapter emits RUN_FINISHED only for a chunk with finishReason; a stream that ends without one stops with no terminal event and no error (@tanstack/ai-gemini 1.2.1). The Anthropic adapter got a terminal outcome for the same case in @tanstack/ai-anthropic 1.1.1 (https://github.com/TanStack/ai/pull/2042). Fixed by https://github.com/TanStack/ai/pull/2124 (@tanstack/ai-gemini 1.2.3), an outside PR that doesn't link the issue: such a stream now ends with RUN_ERROR (truncated-stream, \"Gemini stream ended without a finishReason\"); the cell is PASS on the 1.8.0 results."
   }
 ]
