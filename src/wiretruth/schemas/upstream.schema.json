@@ -54,6 +54,10 @@
         "type": ["string", "null"]
       },
       "opened": { "$ref": "common.schema.json#/$defs/date" },
+      "found_by": {
+        "description": "Who reported the bug first: this project, or others before it.",
+        "enum": ["wiretruth", "others"]
+      },
       "notes": { "type": "string" }
     }
   }

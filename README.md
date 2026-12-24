@@ -6,6 +6,10 @@ Some SDKs preserve the reason a JSON response stopped halfway through. Others su
 that leaves you guessing whether to raise the token limit. wiretruth replays the same provider response
 through different SDKs so you can compare what reaches your application.
 
+It has caught real bugs: [14 bugs in 5 SDKs](https://kartsan03.github.io/wiretruth/fixed.html) (any-llm, LiteLLM,
+pydantic-ai, TanStack AI and the Vercel AI SDK) reproduce here before an upstream fix and improve after it.
+wiretruth reported 11 of them.
+
 [Explore the results](https://kartsan03.github.io/wiretruth/) ·
 [Compare truncated responses](https://kartsan03.github.io/wiretruth/scenarios/truncation.structured-output.html) ·
 [Reproduce a cell](#reproduce-a-cell-without-wiretruth)

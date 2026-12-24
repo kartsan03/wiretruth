@@ -3,7 +3,9 @@
 These bugs reproduce in committed results before an upstream fix and improve after it. The fixes provide
 independent confirmation of the findings: library maintainers agreed there was a problem and changed the
 library. Each grade below comes from the linked results files; the versions are the tested releases, which can
-be later than the first release containing the fix.
+be later than the first release containing the fix. The site's
+[Fixed upstream](https://kartsan03.github.io/wiretruth/fixed.html) page is generated from the same files and lists
+the same bugs.
 
 | Bug and fix | Found by | Scenario and providers | Before → grade | After → grade | Results files |
 |---|---|---|---|---|---|

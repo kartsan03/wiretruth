@@ -386,9 +386,18 @@ dependency of the library or in the provider, `issue` links that project's exist
 | `status` | `reported`, `confirmed`, `fix-merged`, `released`, `wontfix`, `disputed` or `documented-behavior` | |
 | `fixed_in` | string or `null` | The first library version with the fix |
 | `opened` | date | |
+| `found_by` | `wiretruth` or `others` | Optional. Who reported the bug first |
 | `notes` | string | |
 
-All fields are required.
+All fields except `found_by` are required.
+
+The site's [Fixed upstream](https://kartsan03.github.io/wiretruth/fixed.html) page lists a `released` entry only when
+the results confirm it: the grade improves between two consecutive results files, and a release named in `fixed_in`
+arrives between the same two files. `fixed_in` is read as a version of the library itself (`1.38.0`) or as package
+and version pairs (`@ai-sdk/google 4.0.99`) that are looked up in `run.packages`. Both files must grade the same
+fixture and requirement ids. Two limits: a check rewritten under the same id in the same period can't be told apart
+from a fix, and a fix that arrives with a companion package alone can be missed, because that run replaces the
+library version's file.
 
 ## Bug classes
 
