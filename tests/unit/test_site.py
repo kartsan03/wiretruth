@@ -366,27 +366,109 @@ def test_a_fix_for_a_retired_scenario_is_listed_without_a_link(root: Path, tmp_p
     )
 
 
-def test_readme_and_validation_page_claim_only_verified_fixes(built: Path) -> None:
-    """A weekly run may verify another fix before the prose mentions it, so only overclaims fail."""
+def test_fixed_page_rows(root: Path, tmp_path: Path) -> None:
+    _fixes(root, ["WRONG", "LOSSY", "PASS"])
+    path = root / "results" / "any-llm" / "1.39.0.json"
+    document = json.loads(path.read_text())
+    document["run"]["at"] = "2030-02-03T00:00:00Z"
+    _write(path, document)
+    other = {"issue": "https://github.com/example/library/issues/9", "found_by": "others"}
+    silent = {"issue": None, "pr": None, "found_by": "others", "fixed_in": "1.39.0"}
+    entries = [_entry(), _entry(**other, fixed_in="1.39.0"), _entry(**silent)]
+    _write(root / "results" / "upstream.json", entries)
+    build(root, tmp_path / "out")
+    page = (tmp_path / "out" / "fixed.html").read_text()
+    text = " ".join(re.sub(r"<[^>]+>", " ", page).split())
+    assert "3 bugs in 1 SDK reproduce" in text and "across 1 cell." in text
+    assert "wiretruth reported 1 of them; other people had already reported 2." in text
+    newer = "1.38.0 ~ LOSSY → 1.39.0 ✓ PASS openai-chat 2030-02-03 others Issue PR #2"
+    older = "1.37.0 ✗ WRONG → 1.38.0 ~ LOSSY openai-chat"
+    assert text.index(newer) < text.index(older)
+    assert text.index(older) < text.index("wiretruth Issue PR #2")
+
+
+SDK_NAMES = {
+    "any-llm": "any-llm",
+    "litellm": "LiteLLM",
+    "openai-python": "OpenAI",
+    "pydantic-ai": "pydantic-ai",
+    "tanstack-ai": "TanStack AI",
+    "vercel-ai": "Vercel AI SDK",
+}
+
+
+def _committed_grade(library: str, version: str, scenario: str, provider: str) -> str:
+    document = json.loads((REPO / "results" / library / f"{version}.json").read_text())
+    [grade] = [
+        cell["grade"]
+        for cell in document["cells"]
+        if (cell["scenario"], cell["provider"]) == (scenario, provider)
+    ]
+    return str(grade)
+
+
+def _committed_bugs() -> dict[tuple[str, str], list[Fix]]:
     entries = json.loads((REPO / "results" / "upstream.json").read_text())
-    bugs = _bugs(verified_fixes(_libraries(REPO), entries))
-    reporters = [fixes[0].entry.get("found_by") for fixes in bugs.values()]
-    assert set(reporters) == {"wiretruth", "others"}
+    return _bugs(verified_fixes(_libraries(REPO), entries))
+
+
+def test_readme_claims_only_verified_fixes(built: Path) -> None:
+    """A weekly run may verify another fix before the prose mentions it, so only overclaims fail."""
+    bugs = _committed_bugs()
     libraries = {library for library, _ in bugs}
-    readme = (REPO / "README.md").read_text()
-    claim = re.search(r"\[(\d+) bugs in (\d+) SDKs\]\([^)]+fixed\.html\)", readme)
-    credit = re.search(r"wiretruth reported (\d+) of them\.", readme)
-    assert claim and credit
-    assert int(claim[1]) <= len(bugs) and int(claim[2]) <= len(libraries)
-    assert int(credit[1]) <= reporters.count("wiretruth")
-    table = (REPO / "docs" / "validation.md").read_text().split("## Reproduction fixtures")[0]
-    rows = [line for line in table.splitlines() if line.startswith("| ") and "/issues/" in line]
-    issues = [re.search(r"https://\S+/issues/\d+", row) for row in rows]
-    listed = {match[0] for match in issues if match}
-    assert len(listed) == len(rows) and listed <= {issue for _, issue in bugs}
-    page = (built / "fixed.html").read_text()
-    assert page.count("<tr>") == len(bugs) + 1
+    reported = sum(fixes[0].entry.get("found_by") == "wiretruth" for fixes in bugs.values())
+    [claim] = re.findall(
+        r"\[(\d+) bugs in (\d+) SDKs\]\([^)]+fixed\.html\) \((.+?)\).+?wiretruth reported (\d+) of",
+        (REPO / "README.md").read_text(),
+        re.DOTALL,
+    )
+    names = " ".join(claim[2].split())
+    named = {library for library, name in SDK_NAMES.items() if name in names}
+    assert int(claim[0]) <= len(bugs) and int(claim[3]) <= reported
+    assert len(named) == int(claim[1]) and named <= libraries
+    assert (built / "fixed.html").read_text().count("<tr>") == len(bugs) + 1
     assert f"{len(bugs)} bugs in {len(libraries)} SDKs" in (built / "index.html").read_text()
+
+
+def test_validation_page_rows_match_verified_fixes() -> None:
+    bugs = _committed_bugs()
+    table = (REPO / "docs" / "validation.md").read_text().split("## Reproduction fixtures")[0]
+    rows = [line for line in table.splitlines() if line.startswith("| ")][1:]
+    assert rows
+    for row in rows:
+        bug, found_by, cells, before, after, files = row.strip("| ").split(" | ")
+        issue = re.search(r"https://\S+/issues/\d+", bug)
+        library = re.search(r"\.\./results/([\w-]+)/", files)
+        assert issue and library, row
+        fixes = bugs[library[1], issue[0]]
+        assert (found_by == "wiretruth") == (fixes[0].entry.get("found_by") == "wiretruth"), row
+        listed = set()
+        for part in cells.split("; "):
+            scenarios, providers = (re.findall(r"`([^`]+)`", side) for side in part.split(": "))
+            listed |= {(scenario, provider) for scenario in scenarios for provider in providers}
+        assert listed <= {(fix.scenario, fix.provider) for fix in fixes}, row
+        step = r"(\d+\.\d+\.\d+)(?: \([^)]*\))? → ([A-Z]+)"
+        exceptions = {
+            provider: (version, grade)
+            for provider, version, grade in re.findall(rf"`([\w-]+)`: {step}", after)
+        }
+        [old], new = re.findall(step, before), re.findall(step, after)[0]
+        for scenario, provider in listed:
+            for version, grade in (old, exceptions.get(provider, new)):
+                assert _committed_grade(library[1], version, scenario, provider) == grade, row
+
+
+def test_preview_image_source_matches_the_results() -> None:
+    source = (REPO / "docs" / "img" / "social.html").read_text()
+    text = re.sub(r"<[^>]+>", " ", source)
+    libraries = {name: library for library, name in SDK_NAMES.items()}
+    step = r"(\d+\.\d+\.\d+)\s+\S (PASS|LOSSY|WRONG)"
+    rows = re.findall(rf"(\S[^\n]*?)\s+{step}\s+→\s+{step}", text)
+    assert len(rows) == source.count("<tr>") == 5
+    for name, before, was, after, now in rows:
+        for version, grade in ((before, was), (after, now)):
+            cell = libraries[name.strip()], version, "stream.missing-finish", "gemini"
+            assert _committed_grade(*cell) == grade, name
 
 
 def test_a_site_without_verified_fixes_says_so(root: Path, tmp_path: Path) -> None:

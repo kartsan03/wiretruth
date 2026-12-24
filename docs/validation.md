@@ -5,7 +5,7 @@ independent confirmation of the findings: library maintainers agreed there was a
 library. Each grade below comes from the linked results files; the versions are the tested releases, which can
 be later than the first release containing the fix. The site's
 [Fixed upstream](https://kartsan03.github.io/wiretruth/fixed.html) page is generated from the same files and lists
-the same bugs.
+every fix they verify, which can include fixes not described here yet.
 
 | Bug and fix | Found by | Scenario and providers | Before → grade | After → grade | Results files |
 |---|---|---|---|---|---|

@@ -511,7 +511,9 @@ def _bugs(fixes: Iterable[Fix]) -> dict[tuple[str, str], list[Fix]]:
     """Group fixes into bugs: one per library and upstream issue, latest verification first."""
     bugs: dict[tuple[str, str], list[Fix]] = {}
     for fix in fixes:
-        key = fix.library, cast(str | None, fix.entry["issue"] or fix.entry["pr"]) or ""
+        link = cast(str | None, fix.entry["issue"] or fix.entry["pr"])
+        # Without a link, only the entry itself tells two bugs apart.
+        key = fix.library, link or f"{fix.entry['scenarios']} {fix.entry['providers']}"
         bugs.setdefault(key, []).append(fix)
     newest_first = sorted(
         bugs, key=lambda key: max(_run_date(fix.after) for fix in bugs[key]), reverse=True
