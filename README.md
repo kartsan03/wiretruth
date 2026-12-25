@@ -11,6 +11,7 @@ pydantic-ai, TanStack AI and the Vercel AI SDK) reproduce here before an upstrea
 wiretruth reported 11 of them.
 
 [Explore the results](https://kartsan03.github.io/wiretruth/) ·
+[Watch a stream die](https://kartsan03.github.io/wiretruth/replay.html) ·
 [Compare truncated responses](https://kartsan03.github.io/wiretruth/scenarios/truncation.structured-output.html) ·
 [Reproduce a cell](#reproduce-a-cell-without-wiretruth)
 

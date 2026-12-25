@@ -4,18 +4,22 @@ import shutil
 from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
+from typing import cast
 from urllib.parse import unquote, urlsplit
 
 import pytest
 
 from wiretruth.cli import main
-from wiretruth.formats import load_fixture
+from wiretruth.formats import JsonObject, load_fixture
 from wiretruth.lint import SetupError
 from wiretruth.site.build import (
     Fix,
     _bugs,
     _evidence,
+    _excerpt,
     _libraries,
+    _steps,
+    _told,
     _version_key,
     build,
     verified_fixes,
@@ -72,7 +76,7 @@ def _snapshot(out: Path) -> dict[str, bytes]:
 
 
 def test_real_build_pages_and_determinism(built: Path) -> None:
-    expected = {"index.html", "fixed.html", "method.html"}
+    expected = {"index.html", "fixed.html", "method.html", "replay.html"}
     for path in (REPO / "suite" / "scenarios").glob("*/*.json"):
         scenario = json.loads(path.read_text())
         expected.add(f"scenarios/{scenario['id']}.html")
@@ -475,6 +479,124 @@ def test_a_site_without_verified_fixes_says_so(root: Path, tmp_path: Path) -> No
     build(root, tmp_path / "out")
     assert "no verified fix yet" in (tmp_path / "out" / "fixed.html").read_text()
     assert "fixed upstream</a>" not in (tmp_path / "out" / "index.html").read_text()
+
+
+def _missing_finish_fixtures() -> list[Path]:
+    return sorted((REPO / "suite" / "fixtures").glob("*/stream.missing-finish.json"))
+
+
+def test_replay_counts_match_the_results_files(built: Path) -> None:
+    counts = []
+    for newest in (False, True):
+        missed = supported = 0
+        for directory in filter(Path.is_dir, (REPO / "results").iterdir()):
+            files = sorted(
+                directory.glob("*.json"), key=lambda p: tuple(map(int, p.stem.split(".")))
+            )
+            for cell in json.loads(files[-1 if newest else 0].read_text())["cells"]:
+                if cell["scenario"] == "stream.missing-finish" and cell["grade"] != "UNSUPPORTED":
+                    supported += 1
+                    missed += cell["grade"] != "PASS"
+        counts.append(f"{missed} of {supported}")
+    page = " ".join((built / "replay.html").read_text().split())
+    assert f"first versions tested, {counts[0]} SDK and API pairs" in page
+    assert f"On the newest, {counts[1]}." in page
+
+
+@pytest.mark.parametrize("path", _missing_finish_fixtures(), ids=lambda path: path.parent.name)
+def test_replay_steps_rebuild_the_graded_text(path: Path, built: Path) -> None:
+    fixture = load_fixture(path)
+    steps = _steps(fixture)
+    assert tuple(event for event, _ in steps) == fixture.exchanges[0].body.parts
+    assert "".join(text for _, text in steps) == fixture.truth.text
+    for event, text in filter(lambda step: step[1], steps):
+        shown = re.search(rf":\s*{re.escape(json.dumps(text))}", _excerpt(event, text))
+        assert shown and shown.start() <= 23
+
+    section = (built / "replay.html").read_text().split(f'<section id="{fixture.provider}"')[1]
+    section = section.split("</section>")[0]
+    assert fixture.derived_from is not None
+    source = load_fixture(REPO / "suite" / "fixtures" / f"{fixture.derived_from.fixture}.json")
+    assert section.count("<del>") == len(source.exchanges[0].body.parts) - len(steps) > 0
+    assert source.truth.raw_finish and source.truth.raw_finish in section.split("<del>", 1)[1]
+
+
+def _observed(grade: str = "PASS", **observation: object) -> JsonObject:
+    blank = {"outcome": "returned", "error": None}
+    blank |= {"finish": {"value": None}, "stream": {"completed": None}}
+    return cast(JsonObject, {"grade": grade, "observation": blank | observation})
+
+
+@pytest.mark.parametrize(
+    ("cell", "told"),
+    [
+        (_observed("UNSUPPORTED", outcome="unsupported"), "Doesn't support this API."),
+        (
+            _observed(outcome="raised", error={"type": "a.b.<Broken>"}),
+            "Raised <code>&lt;Broken&gt;</code>.",
+        ),
+        (_observed(error={"type": "cut"}), "Reported the error <code>cut</code>."),
+        (
+            _observed(finish={"value": "none"}, stream={"completed": False}),
+            "Lets the caller see that the stream is incomplete.",
+        ),
+        (
+            _observed("WRONG", finish={"value": "stop"}, stream={"completed": False}),
+            "Reported finish reason <code>stop</code>, but also an incomplete stream.",
+        ),
+        (_observed(finish={"value": "stop"}), "Reported finish reason <code>stop</code>."),
+        (
+            _observed(finish={"value": "stop"}, stream={"completed": True}),
+            "Reported a complete stream with finish reason <code>stop</code>.",
+        ),
+        (_observed(stream={"completed": True}), "Reported a complete stream."),
+        (_observed(), "Ended normally, with no finish reason and no error."),
+        ({"grade": "HANG", "observation": None, "notes": ["<no> answer"]}, "&lt;no&gt; answer"),
+    ],
+)
+def test_replay_says_what_the_caller_learned(cell: JsonObject, told: str) -> None:
+    assert _told(cell) == told
+
+
+@pytest.mark.parametrize(
+    ("grade", "requirements", "credited"),
+    [("PASS", True, True), ("WRONG", True, False), ("HANG", False, False)],
+)
+def test_replay_after_a_regression(
+    root: Path, tmp_path: Path, grade: str, requirements: bool, credited: bool
+) -> None:
+    shutil.copy(REPO / "results" / "upstream.json", root / "results" / "upstream.json")
+    for version in ("7.0.142", "7.1.16"):
+        document = json.loads((REPO / "results" / "vercel-ai" / f"{version}.json").read_text())
+        for cell in document["cells"]:
+            if (cell["scenario"], cell["provider"]) != ("stream.missing-finish", "gemini"):
+                continue
+            assert cell["grade"] == ("WRONG" if version == "7.0.142" else "PASS")
+            if version == "7.1.16":
+                cell["grade"] = grade
+                if not requirements:
+                    cell |= {"requirements": [], "observation": None, "notes": ["no answer"]}
+        _write(root / "results" / "vercel-ai" / f"{version}.json", document)
+    build(root, tmp_path / "out")
+    page = (tmp_path / "out" / "replay.html").read_text()
+    section = page.split('<section id="gemini"')[1].split("</section>")[0]
+    row = section.split("<tr>")[-1]
+    assert "vercel-ai" in row
+    first, newest = row.split('<p class="told">')[1:]
+    assert "7.0.142" in first and "WRONG" in first
+    assert "7.1.16" in newest and grade in newest
+    assert ("Fixed upstream in" in newest) is credited
+
+
+def test_a_suite_without_the_replayed_stream_says_so(root: Path, tmp_path: Path) -> None:
+    for path in (root / "suite").rglob("*missing-finish.json"):
+        path.unlink()
+    result = root / "results" / "any-llm" / "1.40.2.json"
+    document = json.loads(result.read_text())
+    document["cells"] = [c for c in document["cells"] if c["scenario"] != "stream.missing-finish"]
+    _write(result, document)
+    build(root, tmp_path / "out")
+    assert "no stream to replay" in (tmp_path / "out" / "replay.html").read_text()
 
 
 def test_pages_have_a_description_and_an_existing_preview_image(built: Path) -> None:

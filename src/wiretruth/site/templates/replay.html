@@ -1,0 +1,65 @@
+<header class="intro">
+  <h1>A stream dies. What does your SDK say?</h1>
+  <p>This response stops before the provider says why it finished. Every SDK gets the same bytes. A caller who can't
+    tell that something is missing will treat half an answer as a whole one.</p>
+  <p>On the first versions tested, $first SDK and API pairs gave the caller no clear sign. On the
+    newest, $newest.</p>
+</header>
+<form class="replay-controls" hidden aria-label="Replay">
+  <fieldset><legend>Wire API</legend><div class="toggle-track">$providers</div></fieldset>
+  <button type="submit">Play the stream</button>
+</form>
+<p class="sr-only" role="status"></p>
+$streams
+<section><h2>About this replay</h2>
+  <p>The events are the ones the suite replays. The playback speed is not: fixtures don't store timing. Finish reasons
+    use wiretruth's common names, so an SDK's own spelling can differ. The
+    <a href="scenarios/$scenario.html">scenario page</a> has the requirements behind each grade.</p></section>
+<script>
+const controls = document.querySelector('.replay-controls');
+const streams = Array.from(document.querySelectorAll('.stream'));
+const announce = document.querySelector('[role="status"]');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let timer;
+const show = () => {
+  clearTimeout(timer);
+  announce.textContent = '';
+  document.querySelectorAll('.pending').forEach(item => item.classList.remove('pending'));
+  streams.forEach(stream => { stream.hidden = stream.id !== controls.elements.provider.value; });
+};
+const pickFromHash = () => {
+  const option = Array.from(controls.querySelectorAll('input')).find(input => input.value === location.hash.slice(1));
+  if (option) option.checked = true;
+  show();
+};
+controls.addEventListener('change', () => {
+  history.replaceState(null, '', '#' + controls.elements.provider.value);
+  show();
+});
+controls.addEventListener('submit', event => {
+  event.preventDefault();
+  show();
+  const stream = streams.find(item => !item.hidden);
+  const scroll = item => item.scrollIntoView({block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth'});
+  const words = stream.querySelectorAll('.reply span');
+  const events = Array.from(stream.querySelectorAll('.reply + .events li'), (item, index) => [item, words[index]]);
+  const verdicts = Array.from(stream.querySelectorAll('tbody tr'), row => [row]);
+  const frames = [...events, [stream.querySelector('.ending')], ...verdicts];
+  const pace = Math.min(700, 2600 / events.length);
+  frames.flat().forEach(item => item.classList.add('pending'));
+  const step = index => {
+    frames[index].forEach(item => item.classList.remove('pending'));
+    if (index === events.length + 1) scroll(stream.querySelector('table'));
+    if (index === events.length) announce.textContent = 'The stream ended without a finish signal.';
+    if (index + 1 < frames.length) timer = setTimeout(step, index < events.length ? pace : 450, index + 1);
+  };
+  scroll(stream.querySelector('.replay'));
+  timer = setTimeout(step, 500, 0);
+});
+addEventListener('hashchange', pickFromHash);
+if (streams.length) {
+  controls.hidden = false;
+  streams.forEach(stream => stream.querySelector('h2').classList.add('sr-only'));
+  pickFromHash();
+}
+</script>

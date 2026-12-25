@@ -7,6 +7,7 @@ import re
 import shutil
 from collections import Counter
 from collections.abc import Iterable, Mapping
+from dataclasses import replace
 from datetime import datetime
 from html import escape
 from importlib import resources
@@ -29,6 +30,7 @@ from wiretruth.formats import (
 )
 from wiretruth.grading import RULES, Grade
 from wiretruth.lint import SetupError
+from wiretruth.providers import PROVIDERS
 from wiretruth.runner import GLYPHS
 
 REPO_URL = "https://github.com/kartsan03/wiretruth"
@@ -52,6 +54,7 @@ MEANINGS = {
     "HARNESS": "Our problem, not the library's.",
 }
 BAR_GRADES = ("PASS", "LOSSY", "WRONG", "CRASH", "HANG", "HARNESS")
+REPLAY_SCENARIO = "stream.missing-finish"
 SEVERITY = {"PASS": 0, "LOSSY": 1, "WRONG": 2, "CRASH": 2, "HANG": 2}
 
 
@@ -593,6 +596,212 @@ def _fixed(bugs: Mapping[tuple[str, str], list[Fix]], titles: Mapping[str, str])
     )
 
 
+def _first_tested(library: Library, pair: tuple[str, str]) -> JsonObject | None:
+    """Return the oldest results that grade this cell against what the newest results use.
+
+    A run without an observation, such as a HANG, has no requirements to compare.
+    """
+    if pair not in library.cells:
+        return None
+    fixture, requirements = _graded(library.cells[pair])
+    for doc in reversed(library.versions):
+        if cell := _cell_map(doc).get(pair):
+            old_fixture, old = _graded(cell)
+            if old_fixture == fixture and (not old or not requirements or old == requirements):
+                return doc
+    return None
+
+
+def _holds(fix: Fix, newest: JsonObject) -> bool:
+    """Whether the newest grade is still at least as good as the one the fix brought."""
+    fixed = _text(_cell_map(fix.after)[fix.scenario, fix.provider], "grade")
+    now = SEVERITY.get(_text(newest, "grade"))
+    return now is not None and now <= SEVERITY[fixed]
+
+
+def _told(cell: JsonObject) -> str:
+    """Say in one sentence what the caller of the library learned about the end of the stream."""
+    observation = _object(cell.get("observation") or {})
+    if cell["grade"] == "UNSUPPORTED":
+        return "Doesn't support this API."
+    if observation.get("outcome") not in {"returned", "raised"}:
+        return _escaped(_evidence(cell))
+    if observation.get("error"):
+        raised = observation["outcome"] == "raised"
+        return _html(
+            "$verb <code>$name</code>.",
+            verb="Raised" if raised else "Reported the error",
+            name=_text(_object(observation["error"]), "type").rsplit(".", 1)[-1],
+        )
+    finish = _object(observation["finish"])["value"]
+    completed = _object(observation["stream"])["completed"]
+    if completed is False:
+        if finish and finish != "none":
+            return _html(
+                "Reported finish reason <code>$finish</code>, but also an incomplete stream.",
+                finish=finish,
+            )
+        return "Lets the caller see that the stream is incomplete."
+    if finish:
+        ending = "a complete stream with finish reason" if completed else "finish reason"
+        return _html("Reported $ending <code>$finish</code>.", ending=ending, finish=finish)
+    if completed:
+        return "Reported a complete stream."
+    return "Ended normally, with no finish reason and no error."
+
+
+def _steps(fixture: Fixture) -> list[tuple[str, str]]:
+    """Pair each event with the text it adds, read by the parser that grades the libraries."""
+    exchange = fixture.exchanges[0]
+    steps, seen = [], ""
+    for index, event in enumerate(exchange.body.parts, 1):
+        partial = replace(exchange, body=replace(exchange.body, parts=exchange.body.parts[:index]))
+        truth = PROVIDERS[fixture.provider].extract_truth([partial], fixture.provenance.request)
+        text = cast(str | None, truth["text"]) or ""
+        steps.append((event, text.removeprefix(seen)))
+        seen = text
+    return steps
+
+
+def _excerpt(event: str, value: str | None) -> str:
+    """Put an event on one line that starts just before the string ``value``, if it has it."""
+    line = " ".join(event.splitlines()).strip()
+    # The colon keeps a value such as "," from matching the gap between two other strings.
+    quoted = re.escape(json.dumps(value, ensure_ascii=False))
+    found = re.search(rf":\s*{quoted}", line) if value else None
+    start = max(0, found.start() - 22) if found else 0
+    return ("…" if start else "") + line[start:]
+
+
+def _stream(
+    provider: str, fixtures: Mapping[str, Fixture], libraries: list[Library], fixes: list[Fix]
+) -> str:
+    fixture = fixtures[f"{provider}/{REPLAY_SCENARIO}"]
+    pair = REPLAY_SCENARIO, provider
+    steps = _steps(fixture)
+    source = fixtures.get(fixture.derived_from.fixture) if fixture.derived_from else None
+    removed: tuple[str, ...] = ()
+    if source and source.exchanges[0].body.parts[: len(steps)] == fixture.exchanges[0].body.parts:
+        removed = source.exchanges[0].body.parts[len(steps) :]
+    rows = []
+    for library in libraries:
+        first, newest = _first_tested(library, pair), library.cells.get(pair)
+        if first is None or newest is None:
+            rows.append([_escaped(library.name), _grade(None), _grade(None)])
+            continue
+        pulls = dict.fromkeys(
+            cast(str, fix.entry["pr"])
+            for fix in fixes
+            if (fix.library, fix.scenario, fix.provider) == (library.name, *pair)
+            and fix.entry["pr"]
+            and _holds(fix, newest)
+        )
+        cells = []
+        for doc in (first, library.versions[0]):
+            cell = _cell_map(doc)[pair]
+            is_newest = doc is library.versions[0]
+            grade = _grade(cell)
+            if is_newest:
+                href = _cell_path(library.name, *pair)
+                grade = _html('<a href="$href">$grade</a>', fragments={"grade": grade}, href=href)
+            links = ", ".join(_link(url, f"#{url.rsplit('/', 1)[-1]}") for url in pulls)
+            cells.append(
+                _html(
+                    '<p class="told"><span>$version</span> $grade</p><p>$told</p>$fixed',
+                    fragments={
+                        "grade": grade,
+                        "told": _told(cell),
+                        "fixed": f"<small>Fixed upstream in {links}</small>"
+                        if is_newest and links
+                        else "",
+                    },
+                    version=_version(doc),
+                )
+            )
+        rows.append([_escaped(library.name), *cells])
+    return _html(
+        '<section id="$provider" class="stream"><h2>$provider</h2><div class="replay">'
+        '<div class="comparison-panel"><h3>What the provider sent</h3>'
+        '<p class="reply">$reply</p><ol class="events">$events</ol>'
+        '<div class="ending"><p><strong>The response ends here.</strong> The connection closes '
+        "normally. No finish signal, no error.</p>$removed</div></div>"
+        '<div class="comparison-panel"><h3>What each SDK told its caller</h3>$table</div>'
+        "</div></section>",
+        fragments={
+            "reply": "".join(_html("<span>$text</span>", text=text) for _, text in steps),
+            "events": "".join(
+                _html("<li><code>$event</code></li>", event=_excerpt(event, text))
+                for event, text in steps
+            ),
+            "removed": _html(
+                '<p class="muted">Cut from the $tier response for this test:</p>'
+                '<ul class="events">$items</ul>',
+                fragments={
+                    "items": "".join(
+                        _html(
+                            "<li><del><code>$event</code></del></li>",
+                            event=_excerpt(event, source.truth.raw_finish),
+                        )
+                        for event in removed
+                    )
+                },
+                tier=source.tier,
+            )
+            if source and removed
+            else "",
+            "table": _table(["Library", "First tested", "Newest tested"], rows),
+        },
+        provider=provider,
+    )
+
+
+def _replay(
+    scenario: Scenario | None,
+    fixtures: Mapping[str, Fixture],
+    libraries: list[Library],
+    fixes: list[Fix],
+) -> str:
+    providers = [
+        provider
+        for provider in (scenario.providers if scenario else ())
+        if f"{provider}/{REPLAY_SCENARIO}" in fixtures
+    ]
+    first, newest = Counter[str](), Counter[str]()
+    for library in libraries:
+        for provider in providers:
+            pair = REPLAY_SCENARIO, provider
+            if doc := _first_tested(library, pair):
+                first[_text(_cell_map(doc)[pair], "grade")] += 1
+                newest[_text(library.cells[pair], "grade")] += 1
+
+    def missed(counts: Counter[str]) -> str:
+        return f"{sum(counts[grade] for grade in SEVERITY if grade != 'PASS')} of " + str(
+            sum(counts[grade] for grade in SEVERITY)
+        )
+
+    return _template(
+        "replay.html",
+        fragments={
+            "providers": "".join(
+                _html(
+                    '<label class="toggle"><input type="radio" name="provider" value="$provider"'
+                    " $checked><span>$provider</span></label>",
+                    provider=provider,
+                    checked="" if index else "checked",
+                )
+                for index, provider in enumerate(providers)
+            ),
+            "streams": "".join(
+                _stream(provider, fixtures, libraries, fixes) for provider in providers
+            )
+            or "<p>This suite has no stream to replay.</p>",
+        },
+        first=missed(first),
+        newest=missed(newest),
+        scenario=REPLAY_SCENARIO,
+    )
+
+
 def _json(value: object) -> str:
     return json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True)
 
@@ -922,8 +1131,12 @@ def build(root: Path, out: Path) -> int:
         if upstream_path.is_file()
         else []
     )
-    bugs = _bugs(verified_fixes(libraries, upstream))
+    fixes = verified_fixes(libraries, upstream)
+    bugs = _bugs(fixes)
     titles = {scenario.id: scenario.title for group in families.values() for scenario in group}
+    replayed = next(
+        (s for group in families.values() for s in group if s.id == REPLAY_SCENARIO), None
+    )
     pages = {
         "index.html": _page(
             "Does your LLM SDK tell you the truth? · wiretruth",
@@ -938,6 +1151,13 @@ def build(root: Path, out: Path) -> int:
             "verifies after it.",
         ),
     }
+    pages["replay.html"] = _page(
+        "A stream dies. What does your SDK say? · wiretruth",
+        _replay(replayed, fixtures, libraries, fixes),
+        "",
+        "Watch a provider stream end without its finish signal, then see what each LLM SDK told "
+        "its caller.",
+    )
     pages["method.html"] = _page(
         "Method · wiretruth",
         _template(
