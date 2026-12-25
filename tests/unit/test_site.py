@@ -15,8 +15,10 @@ from wiretruth.lint import SetupError
 from wiretruth.site.build import (
     Fix,
     _bugs,
+    _context,
     _evidence,
     _excerpt,
+    _first_tested,
     _libraries,
     _steps,
     _told,
@@ -518,7 +520,12 @@ def test_replay_steps_rebuild_the_graded_text(path: Path, built: Path) -> None:
     assert fixture.derived_from is not None
     source = load_fixture(REPO / "suite" / "fixtures" / f"{fixture.derived_from.fixture}.json")
     assert section.count("<del>") == len(source.exchanges[0].body.parts) - len(steps) > 0
-    assert source.truth.raw_finish and source.truth.raw_finish in section.split("<del>", 1)[1]
+    cut = [unescape(event) for event in re.findall(r"<del><code>(.*?)</code></del>", section)]
+    assert source.truth.raw_finish
+    value = re.escape(json.dumps(source.truth.raw_finish))
+    assert any(
+        (found := re.search(rf":\s*{value}", event)) and found.start() <= 23 for event in cut
+    )
 
 
 def _observed(grade: str = "PASS", **observation: object) -> JsonObject:
@@ -536,6 +543,19 @@ def _observed(grade: str = "PASS", **observation: object) -> JsonObject:
             "Raised <code>&lt;Broken&gt;</code>.",
         ),
         (_observed(error={"type": "cut"}), "Reported the error <code>cut</code>."),
+        (
+            _observed(
+                "WRONG",
+                error={"type": "cut"},
+                finish={"value": "stop"},
+                stream={"completed": True},
+            ),
+            "Reported the error <code>cut</code>, but also finish reason <code>stop</code>.",
+        ),
+        (
+            _observed("WRONG", error={"type": "cut"}, stream={"completed": True}),
+            "Reported the error <code>cut</code>, but also a complete stream.",
+        ),
         (
             _observed(finish={"value": "none"}, stream={"completed": False}),
             "Lets the caller see that the stream is incomplete.",
@@ -588,6 +608,45 @@ def test_replay_after_a_regression(
     assert ("Fixed upstream in" in newest) is credited
 
 
+def test_first_tested_skips_runs_graded_on_other_requirements(root: Path) -> None:
+    path = root / "results" / "any-llm" / "1.40.2.json"
+    document = json.loads(path.read_text())
+    pair = "stream.missing-finish", "gemini"
+    for version, extra in (("1.0.0", True), ("1.20.0", False)):
+        document["library"]["version"] = version
+        [cell] = [c for c in document["cells"] if (c["scenario"], c["provider"]) == pair]
+        kept = cell["requirements"]
+        if extra:
+            cell["requirements"] = [*kept, {**kept[0], "id": "retired-requirement"}]
+        _write(path.with_name(f"{version}.json"), document)
+        cell["requirements"] = kept
+    [library] = _libraries(root)
+    assert len(library.versions) == 3
+    first = _first_tested(library, pair)
+    assert first is library.versions[1]
+    assert _first_tested(library, ("stream.missing-finish", "no-such-api")) is None
+
+
+def test_replay_shows_a_fix_and_the_documented_rest() -> None:
+    pair = "stream.missing-finish", "gemini"
+
+    def results(grade: str) -> JsonObject:
+        cell = {"scenario": pair[0], "provider": pair[1], "grade": grade}
+        return cast(JsonObject, {"cells": [cell]})
+
+    entry = {"library": "sdk", "scenarios": [pair[0]], "providers": [pair[1]], "issue": None}
+    fixed = cast(JsonObject, {**entry, "status": "released", "pr": "https://example.org/pull/1"})
+    rest = cast(
+        JsonObject, {**entry, "status": "documented-behavior", "pr": "https://example.org/pull/2"}
+    )
+    fix = Fix("sdk", fixed, *pair, results("WRONG"), results("LOSSY"))
+    lossy, passing = cast(JsonObject, {"grade": "LOSSY"}), cast(JsonObject, {"grade": "PASS"})
+    both = _context("sdk", pair, lossy, [fix], [fixed, rest])
+    assert "Fixed upstream in" in both and "#1</a>" in both
+    assert "document this as intended" in both and "#2</a>" in both
+    assert "document this as intended" not in _context("sdk", pair, passing, [fix], [fixed, rest])
+
+
 def test_replay_notes_documented_behavior_only_where_a_cell_does_not_pass(built: Path) -> None:
     documented = {
         (entry["library"], provider)
@@ -627,7 +686,10 @@ def test_a_suite_without_the_replayed_stream_says_so(root: Path, tmp_path: Path)
     document["cells"] = [c for c in document["cells"] if c["scenario"] != "stream.missing-finish"]
     _write(result, document)
     build(root, tmp_path / "out")
-    assert "no stream to replay" in (tmp_path / "out" / "replay.html").read_text()
+    page = tmp_path / "out" / "replay.html"
+    assert "no stream to replay" in page.read_text() and "0 of 0" not in page.read_text()
+    links = [link for link in Page(page.read_text()).links if "://" not in link]
+    assert all((page.parent / link).is_file() for link in links), links
 
 
 def test_pages_have_a_description_and_an_existing_preview_image(built: Path) -> None:

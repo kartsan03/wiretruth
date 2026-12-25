@@ -626,15 +626,22 @@ def _told(cell: JsonObject) -> str:
         return "Doesn't support this API."
     if observation.get("outcome") not in {"returned", "raised"}:
         return _escaped(_evidence(cell))
-    if observation.get("error"):
-        raised = observation["outcome"] == "raised"
-        return _html(
-            "$verb <code>$name</code>.",
-            verb="Raised" if raised else "Reported the error",
-            name=_text(_object(observation["error"]), "type").rsplit(".", 1)[-1],
-        )
     finish = _object(observation["finish"])["value"]
     completed = _object(observation["stream"])["completed"]
+    if observation.get("error"):
+        name = _text(_object(observation["error"]), "type").rsplit(".", 1)[-1]
+        if observation["outcome"] == "raised":
+            return _html("Raised <code>$name</code>.", name=name)
+        contradiction = ""
+        if finish == "stop":
+            contradiction = ", but also finish reason <code>stop</code>"
+        elif completed:
+            contradiction = ", but also a complete stream"
+        return _html(
+            "Reported the error <code>$name</code>$contradiction.",
+            fragments={"contradiction": contradiction},
+            name=name,
+        )
     if completed is False:
         if finish and finish != "none":
             return _html(
@@ -684,7 +691,8 @@ def _context(
     fixes: list[Fix],
     upstream: list[JsonObject],
 ) -> str:
-    """Say what upstream did about the newest cell: fixed it, or documented it as intended."""
+    """Say what upstream did about the newest cell: fixed it, documented it as intended, or both."""
+    notes = []
     if pulls := _numbered(
         cast(str, fix.entry["pr"])
         for fix in fixes
@@ -692,21 +700,20 @@ def _context(
         and fix.entry["pr"]
         and _holds(fix, cell)
     ):
-        return f"<small>Fixed upstream in {pulls}</small>"
-    if not SEVERITY.get(_text(cell, "grade")):
-        return ""
+        notes.append(f"<small>Fixed upstream in {pulls}</small>")
     scenario, provider = pair
     for entry in upstream:
         if (
-            entry["library"] == library
+            SEVERITY.get(_text(cell, "grade"))
+            and entry["library"] == library
             and entry["status"] == "documented-behavior"
             and scenario in cast(list[str], entry["scenarios"])
             and provider in cast(list[str], entry["providers"])
         ):
             links = _numbered(cast(str, entry[key]) for key in ("issue", "pr") if entry[key])
             see = f": {links}" if links else ""
-            return f"<small>The maintainers document this as intended{see}</small>"
-    return ""
+            notes.append(f"<small>The maintainers document this as intended{see}</small>")
+    return "".join(notes)
 
 
 def _stream(
@@ -799,6 +806,11 @@ def _replay(
         for provider in (scenario.providers if scenario else ())
         if f"{provider}/{REPLAY_SCENARIO}" in fixtures
     ]
+    if not providers:
+        return (
+            '<header class="intro"><h1>Replay</h1>'
+            "<p>This suite has no stream to replay.</p></header>"
+        )
     first, newest = Counter[str](), Counter[str]()
     for library in libraries:
         for provider in providers:
@@ -826,8 +838,7 @@ def _replay(
             ),
             "streams": "".join(
                 _stream(provider, fixtures, libraries, fixes, upstream) for provider in providers
-            )
-            or "<p>This suite has no stream to replay.</p>",
+            ),
         },
         first=missed(first),
         newest=missed(newest),

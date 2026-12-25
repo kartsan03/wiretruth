@@ -13,7 +13,8 @@
 $streams
 <section><h2>About this replay</h2>
   <p>The events are the ones the suite replays. The playback speed is not: fixtures don't store timing. Finish reasons
-    use wiretruth's common names, so an SDK's own spelling can differ. The
+    use wiretruth's common names, so an SDK's own spelling can differ. "First tested" is the oldest version graded on
+    the same stream and requirements as the newest. The
     <a href="scenarios/$scenario.html">scenario page</a> has the requirements behind each grade.</p></section>
 <script>
 const controls = document.querySelector('.replay-controls');
@@ -57,9 +58,10 @@ controls.addEventListener('submit', event => {
   timer = setTimeout(step, 500, 0);
 });
 addEventListener('hashchange', pickFromHash);
-if (streams.length) {
-  controls.hidden = false;
-  streams.forEach(stream => stream.querySelector('h2').classList.add('sr-only'));
-  pickFromHash();
-}
+controls.hidden = false;
+streams.forEach(stream => {
+  stream.querySelector('h2').classList.add('sr-only');
+  stream.style.scrollMarginTop = '100vh';  // a link to one API keeps the heading and controls in view
+});
+pickFromHash();
 </script>
