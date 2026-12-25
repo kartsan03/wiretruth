@@ -588,6 +588,37 @@ def test_replay_after_a_regression(
     assert ("Fixed upstream in" in newest) is credited
 
 
+def test_replay_notes_documented_behavior_only_where_a_cell_does_not_pass(built: Path) -> None:
+    documented = {
+        (entry["library"], provider)
+        for entry in json.loads((REPO / "results" / "upstream.json").read_text())
+        if entry["status"] == "documented-behavior"
+        and "stream.missing-finish" in entry["scenarios"]
+        for provider in entry["providers"]
+    }
+    page = (built / "replay.html").read_text()
+    noted = set()
+    for section in page.split('<section id="')[1:]:
+        for row in section.split("</section>")[0].split("<tr>")[2:]:
+            newest = row.split('<p class="told">')[-1]
+            if "document this as intended" in newest:
+                assert "PASS" not in newest and 'href="https://github.com/' in newest
+                library = re.sub(r"<[^>]+>", " ", row).split()[0]
+                noted.add((library, section.split('"')[0]))
+            assert "document this as intended" not in row.removesuffix(newest)
+    assert noted == {
+        (library, provider)
+        for library, provider in documented
+        if _newest_replayed_grade(library, provider) not in {"PASS", "UNSUPPORTED"}
+    }
+
+
+def _newest_replayed_grade(library: str, provider: str) -> str:
+    files = (REPO / "results" / library).glob("*.json")
+    newest = max(files, key=lambda path: tuple(map(int, path.stem.split("."))))
+    return _committed_grade(library, newest.stem, "stream.missing-finish", provider)
+
+
 def test_a_suite_without_the_replayed_stream_says_so(root: Path, tmp_path: Path) -> None:
     for path in (root / "suite").rglob("*missing-finish.json"):
         path.unlink()

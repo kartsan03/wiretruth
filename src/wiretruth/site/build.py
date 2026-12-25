@@ -673,8 +673,48 @@ def _excerpt(event: str, value: str | None) -> str:
     return ("…" if start else "") + line[start:]
 
 
+def _numbered(urls: Iterable[str]) -> str:
+    return ", ".join(_link(url, f"#{url.rsplit('/', 1)[-1]}") for url in dict.fromkeys(urls))
+
+
+def _context(
+    library: str,
+    pair: tuple[str, str],
+    cell: JsonObject,
+    fixes: list[Fix],
+    upstream: list[JsonObject],
+) -> str:
+    """Say what upstream did about the newest cell: fixed it, or documented it as intended."""
+    if pulls := _numbered(
+        cast(str, fix.entry["pr"])
+        for fix in fixes
+        if (fix.library, fix.scenario, fix.provider) == (library, *pair)
+        and fix.entry["pr"]
+        and _holds(fix, cell)
+    ):
+        return f"<small>Fixed upstream in {pulls}</small>"
+    if not SEVERITY.get(_text(cell, "grade")):
+        return ""
+    scenario, provider = pair
+    for entry in upstream:
+        if (
+            entry["library"] == library
+            and entry["status"] == "documented-behavior"
+            and scenario in cast(list[str], entry["scenarios"])
+            and provider in cast(list[str], entry["providers"])
+        ):
+            links = _numbered(cast(str, entry[key]) for key in ("issue", "pr") if entry[key])
+            see = f": {links}" if links else ""
+            return f"<small>The maintainers document this as intended{see}</small>"
+    return ""
+
+
 def _stream(
-    provider: str, fixtures: Mapping[str, Fixture], libraries: list[Library], fixes: list[Fix]
+    provider: str,
+    fixtures: Mapping[str, Fixture],
+    libraries: list[Library],
+    fixes: list[Fix],
+    upstream: list[JsonObject],
 ) -> str:
     fixture = fixtures[f"{provider}/{REPLAY_SCENARIO}"]
     pair = REPLAY_SCENARIO, provider
@@ -689,13 +729,6 @@ def _stream(
         if first is None or newest is None:
             rows.append([_escaped(library.name), _grade(None), _grade(None)])
             continue
-        pulls = dict.fromkeys(
-            cast(str, fix.entry["pr"])
-            for fix in fixes
-            if (fix.library, fix.scenario, fix.provider) == (library.name, *pair)
-            and fix.entry["pr"]
-            and _holds(fix, newest)
-        )
         cells = []
         for doc in (first, library.versions[0]):
             cell = _cell_map(doc)[pair]
@@ -704,15 +737,14 @@ def _stream(
             if is_newest:
                 href = _cell_path(library.name, *pair)
                 grade = _html('<a href="$href">$grade</a>', fragments={"grade": grade}, href=href)
-            links = ", ".join(_link(url, f"#{url.rsplit('/', 1)[-1]}") for url in pulls)
             cells.append(
                 _html(
-                    '<p class="told"><span>$version</span> $grade</p><p>$told</p>$fixed',
+                    '<p class="told"><span>$version</span> $grade</p><p>$told</p>$context',
                     fragments={
                         "grade": grade,
                         "told": _told(cell),
-                        "fixed": f"<small>Fixed upstream in {links}</small>"
-                        if is_newest and links
+                        "context": _context(library.name, pair, cell, fixes, upstream)
+                        if is_newest
                         else "",
                     },
                     version=_version(doc),
@@ -760,6 +792,7 @@ def _replay(
     fixtures: Mapping[str, Fixture],
     libraries: list[Library],
     fixes: list[Fix],
+    upstream: list[JsonObject],
 ) -> str:
     providers = [
         provider
@@ -792,7 +825,7 @@ def _replay(
                 for index, provider in enumerate(providers)
             ),
             "streams": "".join(
-                _stream(provider, fixtures, libraries, fixes) for provider in providers
+                _stream(provider, fixtures, libraries, fixes, upstream) for provider in providers
             )
             or "<p>This suite has no stream to replay.</p>",
         },
@@ -1153,7 +1186,7 @@ def build(root: Path, out: Path) -> int:
     }
     pages["replay.html"] = _page(
         "A stream dies. What does your SDK say? · wiretruth",
-        _replay(replayed, fixtures, libraries, fixes),
+        _replay(replayed, fixtures, libraries, fixes, upstream),
         "",
         "Watch a provider stream end without its finish signal, then see what each LLM SDK told "
         "its caller.",
