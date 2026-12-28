@@ -21,6 +21,20 @@ finding).
 - `results/upstream.json` entries can say who reported the bug first (`found_by`).
 - Site pages have a description and a preview image for links shared elsewhere.
 
+### Results
+- any-llm 1.59.3: 93 PASS, 1 LOSSY, 5 WRONG and 1 UNSUPPORTED of 100 cells
+  ([results/any-llm/1.59.3.json](results/any-llm/1.59.3.json)). No grade changes from 1.59.2.
+- litellm 1.115.1: 91 PASS, 8 WRONG and 1 UNSUPPORTED of 100 cells
+  ([results/litellm/1.115.1.json](results/litellm/1.115.1.json)). No grade changes from 1.114.2.
+- openai-python 3.76.1: 47 PASS, 3 LOSSY and 50 UNSUPPORTED of 100 cells
+  ([results/openai-python/3.76.1.json](results/openai-python/3.76.1.json)). No grade changes from 3.74.1.
+- pydantic-ai 2.84.0: 77 PASS, 6 LOSSY, 2 WRONG and 15 UNSUPPORTED of 100 cells
+  ([results/pydantic-ai/2.84.0.json](results/pydantic-ai/2.84.0.json)). No grade changes from 2.83.0.
+- tanstack-ai 1.16.0: 51 PASS, 1 LOSSY and 48 UNSUPPORTED of 100 cells
+  ([results/tanstack-ai/1.16.0.json](results/tanstack-ai/1.16.0.json)). No grade changes from 1.15.0.
+- vercel-ai 7.1.21: 84 PASS and 16 UNSUPPORTED of 100 cells
+  ([results/vercel-ai/7.1.21.json](results/vercel-ai/7.1.21.json)). No grade changes from 7.1.16.
+
 ## [0.7.0] - 2026-12-21
 
 ### Added
